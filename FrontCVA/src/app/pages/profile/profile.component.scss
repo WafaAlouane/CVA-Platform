@@ -1,0 +1,116 @@
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.profile-avatar {
+  margin-bottom: 2rem;
+  position: relative;
+  
+  .avatar-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #3366ff;
+    object-fit: cover;
+  }
+  
+  .avatar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    
+    nb-icon {
+      color: white;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    
+    span {
+      color: white;
+      font-size: 12px;
+    }
+    
+    &:hover {
+      opacity: 1;
+    }
+  }
+  
+  &:hover .avatar-overlay {
+    opacity: 1;
+  }
+}
+
+.profile-info {
+  width: 100%;
+  max-width: 400px;
+  
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    label {
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    
+    span {
+      color: #ffffff;
+    }
+  }
+}
+
+.profile-edit {
+  width: 100%;
+  max-width: 400px;
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+    
+    .label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+  }
+  
+  .button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+}
+
+.no-user {
+  text-align: center;
+  padding: 2rem;
+  color: #8f9bb3;
+}

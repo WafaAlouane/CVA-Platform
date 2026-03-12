@@ -1,0 +1,94 @@
+<!-- Stats Card -->
+<div class="stats-card" *ngIf="!loading && !selectedType">
+  <div class="stat-item">
+    <span class="stat-value">{{ totalCountries }}</span>
+    <span class="stat-label">PAYS</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-value">{{ totalRegions }}</span>
+    <span class="stat-label">RÉGIONS</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-value">{{ totalCommunes }}</span>
+    <span class="stat-label">COMMUNES</span>
+  </div>
+</div>
+
+<nb-card>
+  <nb-card-body>
+    <!-- En-tête -->
+    <div class="header-container">
+      <h5 class="page-title">Territoires</h5>
+      <div class="header-actions">
+        <nb-select placeholder="Filtrer par type" [(selected)]="selectedType" (selectedChange)="onTypeChange($event)">
+          <nb-option [value]="null">Tous</nb-option>
+          <nb-option *ngFor="let type of territoryTypes" [value]="type">{{ getTypeLabel(type) }}</nb-option>
+        </nb-select>
+      </div>
+    </div>
+
+    <!-- Chargement -->
+    <div *ngIf="loading" class="loading-container">
+      <nb-spinner status="primary" size="large"></nb-spinner>
+      <p>Chargement des territoires...</p>
+    </div>
+
+    <!-- Tableau -->
+    <table *ngIf="!loading && territories.length > 0" class="territories-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Nom</th>
+          <th>Type</th>
+          <th>Parent</th>
+          <th class="text-right">Population</th>
+          <th class="text-right">Superficie</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let territory of territories"
+            [class.country-row]="territory.type === 'COUNTRY'"
+            [class.region-row]="territory.type === 'REGION'">
+
+          <td>
+            <span class="code-badge"
+              [class.code-country]="territory.type === 'COUNTRY'"
+              [class.code-region]="territory.type === 'REGION'"
+              [class.code-commune]="territory.type === 'COMMUNE'">
+              {{ territory.code }}
+            </span>
+          </td>
+
+          <td class="name-cell">
+            <strong *ngIf="territory.type === 'COUNTRY'">{{ territory.name }}</strong>
+            <span *ngIf="territory.type !== 'COUNTRY'">{{ territory.name }}</span>
+          </td>
+
+          <td>
+            <span class="type-pill"
+              [class.type-country]="territory.type === 'COUNTRY'"
+              [class.type-region]="territory.type === 'REGION'"
+              [class.type-commune]="territory.type === 'COMMUNE'">
+              <span class="type-dot"></span>
+              {{ getTypeLabel(territory.type) }}
+            </span>
+          </td>
+
+          <td class="parent-cell">{{ territory.parentCode || '—' }}</td>
+          <td class="text-right">{{ formatNumber(territory.population) }}</td>
+          <td class="text-right">{{ formatSuperficie(territory.superficie) }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Vide -->
+    <div *ngIf="!loading && territories.length === 0" class="no-data">
+      <nb-icon icon="map-outline" class="no-data-icon"></nb-icon>
+      <p>Aucun territoire trouvé</p>
+      <small>Les territoires sont chargés automatiquement au démarrage de l'application</small>
+    </div>
+  </nb-card-body>
+</nb-card>
+

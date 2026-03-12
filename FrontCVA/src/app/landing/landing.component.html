@@ -1,0 +1,291 @@
+<!-- ════ NAV ════ -->
+<nav id="topnav">
+  <a (click)="navigateToDashboard()" class="nav-logo" style="cursor: pointer;">
+    <img src="assets/images/logocva.png" alt="CVA Logo" class="logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">ACCUEIL</a></li>
+    <li><a href="#features">FONCTIONNALITÉS</a></li>
+    <li><a href="#standards">STANDARDS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://docs.anme.tn" target="_blank" class="btn-sm btn-ghost">Documentation</a>
+    <a (click)="navigateToLogin()" class="btn-sm btn-green" style="cursor: pointer;">Connexion →</a>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-hex-overlay"></div>
+  <div class="hero-blob"></div>
+
+  <!-- Social -->
+  <div class="hero-social">
+    <a href="https://twitter.com/anme_tn" target="_blank" class="social-icon">𝕏</a>
+    <a href="https://linkedin.com" target="_blank" class="social-icon">in</a>
+    <a href="mailto:contact@anme.tn" class="social-icon">@</a>
+    <a href="https://youtube.com" target="_blank" class="social-icon">▶</a>
+  </div>
+
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <span>Solution Nationale d'Inventaire GES</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="t-white">Plateforme</span>
+        <span class="t-outline">d'Inventaire</span>
+        <span class="t-neon">Carbone</span>
+      </h1>
+
+      <p class="hero-desc">
+        <strong>CVA Platform</strong> est la solution centralisée pour la collecte, validation et 
+        reporting des <strong>émissions de gaz à effet de serre</strong> 
+        conformément aux standards <strong>IPCC/CCNUCC/BTR</strong>.
+      </p>
+
+      <div class="hero-btns">
+        <button (click)="navigateToDashboard()" class="btn-lg btn-lg-primary">
+          Accéder à la plateforme →
+        </button>
+        <button (click)="navigateToLogin()" class="btn-lg btn-lg-secondary">
+          Connexion sécurisée
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-val">6+</div>
+          <div class="stat-lbl">SECTEURS IPCC</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">BTR</div>
+          <div class="stat-lbl">CONFORMITÉ CCNUCC</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">TRAÇABILITÉ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — Globes -->
+    <div class="hero-right">
+      <div class="globe-main">
+        <img src="assets/images/landing/globe-main.png" 
+             alt="Globe principal"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="globe-sm-1">
+        <img src="assets/images/landing/globe-dots.png" 
+             alt="Globe dots"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="globe-sm-2">
+        <img src="assets/images/landing/globe-solid.png" 
+             alt="Globe solid"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="orbit orbit-1">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="orbit orbit-2">
+        <div class="orbit-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- ════ MARQUEE ════ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Énergie <span class="m-dot"></span></span>
+    <span class="marquee-item">Industrie <span class="m-dot"></span></span>
+    <span class="marquee-item">Agriculture <span class="m-dot"></span></span>
+    <span class="marquee-item">UTCATF <span class="m-dot"></span></span>
+    <span class="marquee-item">Déchets <span class="m-dot"></span></span>
+    <span class="marquee-item">Énergie <span class="m-dot"></span></span>
+    <span class="marquee-item">Industrie <span class="m-dot"></span></span>
+    <span class="marquee-item">Agriculture <span class="m-dot"></span></span>
+    <span class="marquee-item">UTCATF <span class="m-dot"></span></span>
+    <span class="marquee-item">Déchets <span class="m-dot"></span></span>
+    <span class="marquee-item">Énergie <span class="m-dot"></span></span>
+    <span class="marquee-item">Industrie <span class="m-dot"></span></span>
+    <span class="marquee-item">Agriculture <span class="m-dot"></span></span>
+    <span class="marquee-item">UTCATF <span class="m-dot"></span></span>
+    <span class="marquee-item">Déchets <span class="m-dot"></span></span>
+  </div>
+</div>
+
+<!-- ════ FEATURES ════ -->
+<div class="sec sec-features" id="features">
+  <div class="sec-inner">
+    <div class="sec-head sec-head-split rv">
+      <div class="sec-left">
+        <div class="sec-tag">FONCTIONNALITES CLES</div>
+        <h2 class="sec-title">Conçue pour la <span class="hl">rigueur<br>climatique</span></h2>
+      </div>
+      <div class="sec-right">
+        <p class="sec-desc">
+          CVA Platform intègre les meilleures pratiques de gouvernance climatique pour garantir des inventaires GES fiables, auditables et conformes aux exigences internationales de la CCNUCC.
+        </p>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat-card rv">
+        <div class="feat-icon">
+          <img src="assets/images/landing/molecule.png" alt="Molecule" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22%3E%3Ctext y=%2230%22 font-size=%2230%22%3E🧬%3C/text%3E%3C/svg%3E'">
+        </div>
+        <h3 class="feat-title">Collecte Multi-Sectorielle</h3>
+        <p class="feat-desc">
+          Agrégation des données d'activité depuis tous les secteurs — énergie, industrie, agriculture, déchets — via des interfaces dédiées par flux.
+        </p>
+      </div>
+
+      <div class="feat-card rv">
+        <div class="feat-icon">
+          <img src="assets/images/landing/dna.png" alt="DNA" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22%3E%3Ctext y=%2230%22 font-size=%2230%22%3E🔬%3C/text%3E%3C/svg%3E'">
+        </div>
+        <h3 class="feat-title">Ventilation Multi-Dimensionnelle</h3>
+        <p class="feat-desc">
+          Désagrégation par territoire, secteur, technologie et installation pour une granularité maximale et une traçabilité complète.
+        </p>
+      </div>
+
+      <div class="feat-card rv">
+        <div class="feat-icon">✓</div>
+        <h3 class="feat-title">Validation & QA/QC</h3>
+        <p class="feat-desc">
+          Contrôle qualité intégré conforme aux directives IPCC 2006. Alertes automatiques pour les anomalies et incohérences méthodologiques.
+        </p>
+      </div>
+
+      <div class="feat-card rv">
+        <div class="feat-icon">📊</div>
+        <h3 class="feat-title">Reporting BTR</h3>
+        <p class="feat-desc">
+          Génération automatique des rapports conformes au Bilan de Transparence Renforcé (BTR), prêts pour soumission nationale.
+        </p>
+      </div>
+
+      <div class="feat-card rv">
+        <div class="feat-icon">🗺️</div>
+        <h3 class="feat-title">Campagnes Annuelles</h3>
+        <p class="feat-desc">
+          Organisation des données par années de reporting avec suivi de l'avancement, validation par étapes et historique complet des révisions.
+        </p>
+      </div>
+
+      <div class="feat-card rv">
+        <div class="feat-icon">🔐</div>
+        <h3 class="feat-title">Architecture Sécurisée</h3>
+        <p class="feat-desc">
+          Gestion des rôles granulaire, authentification renforcée, audit trail complet et conformité pour les données sensibles.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ VISUAL BREAK ════ -->
+<div class="sec-visual rv">
+  <div class="visual-bg"></div>
+  <div class="visual-overlay"></div>
+  <div class="visual-inner">
+    <div class="visual-stat">
+      <div class="vstat-val">2024</div>
+      <div class="vstat-lbl">Année de référence actuelle</div>
+    </div>
+    <div class="visual-stat">
+      <div class="vstat-val">~350</div>
+      <div class="vstat-lbl">Territoires (pays, régions, communes)</div>
+    </div>
+    <div class="visual-stat">
+      <div class="vstat-val">CCNUCC</div>
+      <div class="vstat-lbl">Conforme Convention Climat ONU</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ STANDARDS ════ -->
+<div class="sec sec-std" id="standards">
+  <div class="sec-inner">
+    <div class="std-layout rv">
+      <div class="std-left">
+        <div class="sec-tag">CONFORMITE INTERNATIONALE</div>
+        <h2 class="std-title">Standards & <span class="hl">Référentiels</span></h2>
+        <p class="std-intro">
+          CVA Platform est conçue en conformité totale avec les cadres méthodologiques internationaux pour l'inventaire des GES et le reporting climatique national.
+        </p>
+        <div class="std-btns">
+          <a href="https://docs.anme.tn" target="_blank" class="btn-std btn-std-primary">Documentation →</a>
+        </div>
+      </div>
+      <div class="std-right">
+        <div class="std-cards">
+          <div class="std-card rv">
+            <div class="std-badge">IPCC</div>
+            <h3 class="std-name">Directives 2006 du GIEC pour les inventaires nationaux de GES</h3>
+          </div>
+          <div class="std-card rv">
+            <div class="std-badge">CCNUCC</div>
+            <h3 class="std-name">Convention-Cadre des Nations Unies sur les Changements Climatiques</h3>
+          </div>
+          <div class="std-card rv">
+            <div class="std-badge">BTR</div>
+            <h3 class="std-name">Bilan de Transparence Renforcé — Cadre de transparence de l'Accord de Paris</h3>
+          </div>
+          <div class="std-card rv">
+            <div class="std-badge">NDC</div>
+            <h3 class="std-name">Contribution Déterminée au niveau National — Suivi & reporting</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SECTORS ════ -->
+<div class="sec sec-sectors">
+  <div class="sec-inner">
+    <div class="sectors-tag">SECTEURS COUVERTS</div>
+    <div class="sectors-grid">
+      <div class="sector-badge">Énergie</div>
+      <div class="sector-badge">Industrie & PIUP</div>
+      <div class="sector-badge active">Agriculture</div>
+      <div class="sector-badge">Utilisation des Terres (AFAT)</div>
+      <div class="sector-badge">Déchets</div>
+      <div class="sector-badge">Transport</div>
+      <div class="sector-badge">Bâtiments</div>
+      <div class="sector-badge">Produits fluorés</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ CTA ════ -->
+<div class="sec sec-cta" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-glow"></div>
+  <div class="cta-inner rv">
+    <div class="cta-badge">REJOINDRE LA PLATEFORME</div>
+    <h2 class="cta-title">Renforçons ensemble la <span class="hl">transparence climatique</span></h2>
+    <p class="cta-desc">Accédez à une plateforme nationale sécurisée, conforme aux standards internationaux et conçue pour garantir la pérennité de votre système d'inventaire des émissions de GES.</p>
+    <div class="cta-btns">
+      <button (click)="navigateToLogin()" class="btn-cta btn-cta-primary">Demander un accès →</button>
+      <a href="mailto:contact@anme.tn" class="btn-cta btn-cta-secondary">Nous contacter</a>
+    </div>
+  </div>
+</div>

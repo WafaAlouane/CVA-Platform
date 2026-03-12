@@ -1,0 +1,129 @@
+<div class="users-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Gestion des Utilisateurs</h1>
+      <p class="page-subtitle">Consultez et gérez les comptes utilisateurs de la plateforme</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-wrap" *ngIf="loading">
+    <nb-spinner status="success" size="large"></nb-spinner>
+    <p>Chargement des utilisateurs...</p>
+  </div>
+
+  <!-- Table -->
+  <nb-card *ngIf="!loading" class="table-card">
+    <nb-card-header class="card-header-row">
+      <span>{{ users.length }} utilisateur(s) enregistré(s)</span>
+    </nb-card-header>
+    <nb-card-body>
+      <div class="table-responsive">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom complet</th>
+              <th>E-mail</th>
+              <th>Téléphone</th>
+              <th>Rôle</th>
+              <th>Statut</th>
+              <th>Date création</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users; let i = index">
+              <td class="col-id">{{ i + 1 }}</td>
+              <td class="col-name">
+                <div class="user-avatar">{{ user.firstName[0] }}{{ user.lastName[0] }}</div>
+                <span>{{ user.firstName }} {{ user.lastName }}</span>
+              </td>
+              <td class="col-email">{{ user.email }}</td>
+              <td class="col-phone">{{ user.phone || '—' }}</td>
+              <td class="col-role">
+                <span class="role-badge" [ngClass]="getRoleBadgeClass(user.role)">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td class="col-status">
+                <span class="status-badge" [ngClass]="user.active ? 'active' : 'inactive'">
+                  {{ user.active ? 'Actif' : 'Inactif' }}
+                </span>
+              </td>
+              <td class="col-date">
+                {{ user.createdAt ? (user.createdAt | date:'dd/MM/yyyy') : '—' }}
+              </td>
+              <td class="col-actions">
+                <button class="btn-action btn-edit" (click)="openEdit(user)" nbTooltip="Modifier">
+                  ✏️
+                </button>
+                <button
+                  class="btn-action"
+                  [ngClass]="user.active ? 'btn-deactivate' : 'btn-activate'"
+                  (click)="toggleActive(user)"
+                  [nbTooltip]="user.active ? 'Désactiver' : 'Activer'"
+                >
+                  {{ user.active ? '🔴' : '🟢' }}
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="users.length === 0">
+              <td colspan="8" class="empty-row">Aucun utilisateur trouvé.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </nb-card-body>
+  </nb-card>
+</div>
+
+<!-- Modal Édition -->
+<div class="modal-overlay" *ngIf="showEditModal" (click)="closeEdit()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Modifier l'utilisateur</h3>
+      <button class="modal-close" (click)="closeEdit()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label>Prénom</label>
+        <input nbInput fullWidth [(ngModel)]="editingUser.firstName" placeholder="Prénom" />
+      </div>
+
+      <div class="form-group">
+        <label>Nom</label>
+        <input nbInput fullWidth [(ngModel)]="editingUser.lastName" placeholder="Nom" />
+      </div>
+
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input nbInput fullWidth [(ngModel)]="editingUser.phone" placeholder="Téléphone" />
+      </div>
+
+      <div class="form-group">
+        <label>Rôle</label>
+        <nb-select [(ngModel)]="editingUser.role" fullWidth>
+          <nb-option *ngFor="let r of roles" [value]="r">{{ r }}</nb-option>
+        </nb-select>
+      </div>
+
+      <div class="form-group">
+        <label>Statut</label>
+        <nb-select [(ngModel)]="editingUser.active" fullWidth>
+          <nb-option [value]="true">Actif</nb-option>
+          <nb-option [value]="false">Inactif</nb-option>
+        </nb-select>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button nbButton status="basic" (click)="closeEdit()">Annuler</button>
+      <button nbButton status="success" [disabled]="savingUser" (click)="saveUser()">
+        <nb-spinner *ngIf="savingUser" size="tiny"></nb-spinner>
+        <span *ngIf="!savingUser">Enregistrer</span>
+      </button>
+    </div>
+  </div>
+</div>

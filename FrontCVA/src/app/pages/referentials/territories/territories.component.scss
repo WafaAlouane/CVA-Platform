@@ -1,0 +1,574 @@
+// CVA Light Theme — Territories
+$navy:         #0c2340;
+$green:        #16a34a;
+$green-dk:     #166534;
+$green-light:  #f0fdf4;
+$green-mid:    #bbf7d0;
+$blue:         #1d6fa4;
+$text-dark:    #1e293b;
+$text-mid:     #334155;
+$text-muted:   #64748b;
+$border:       #e2e8f0;
+$bg-row-alt:   #f8fafc;
+
+// ── STATS CARD (au-dessus du tableau) ──────────────
+.stats-card {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.25rem 2rem;
+  background: $green-light;
+  border: 1.5px solid $green-mid;
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.08);
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: $navy;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: $text-muted;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: $green-mid;
+    flex-shrink: 0;
+  }
+}
+
+// ── NB-CARD ────────────────────────────────────
+:host ::ng-deep nb-card {
+  background: #ffffff !important;
+  border: 1.5px solid $border !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.07) !important;
+
+  nb-card-body {
+    padding: 1.5rem !important;
+  }
+}
+
+// ── EN-TÊTE ────────────────────────────────────
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  .page-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $navy;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+// nb-select (Filtrer par type)
+:host ::ng-deep nb-select {
+  min-width: 180px;
+
+  button {
+    background: #ffffff !important;
+    border: 1.5px solid $border !important;
+    color: $text-mid !important;
+    border-radius: 10px !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    padding: 6px 40px 6px 14px !important;
+
+    &:hover {
+      border-color: $green !important;
+      color: $navy !important;
+    }
+  }
+}
+
+// Bouton + Créer
+.btn-create {
+  background: linear-gradient(135deg, $navy 0%, $green-dk 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+// ── TABLEAU ────────────────────────────────────
+.territories-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  th {
+    background: $green-light;
+    color: $navy;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid $green-mid;
+    white-space: nowrap;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  td {
+    padding: 10px 14px;
+    text-align: left;
+    color: $text-dark;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    transition: background-color 0.18s;
+
+    &:nth-child(even) td {
+      background: $bg-row-alt;
+    }
+
+    &:hover td {
+      background: $green-light;
+      cursor: pointer;
+    }
+  }
+
+  .name-cell strong {
+    color: $navy;
+    font-weight: 700;
+  }
+
+  .parent-cell {
+    color: $text-muted;
+    font-size: 0.85rem;
+  }
+}
+
+// ── CODE BADGES ────────────────────────────────
+.code-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  white-space: nowrap;
+
+  &.code-country {
+    background: rgba(12, 35, 64, 0.07);
+    color: $navy;
+    border: 1.5px solid rgba(12, 35, 64, 0.18);
+  }
+
+  &.code-region {
+    background: rgba(13, 148, 136, 0.07);
+    color: #0d7070;
+    border: 1.5px solid rgba(13, 148, 136, 0.28);
+  }
+
+  &.code-commune {
+    background: rgba(29, 111, 164, 0.07);
+    color: $blue;
+    border: 1.5px solid rgba(29, 111, 164, 0.25);
+  }
+}
+
+// ── TYPE PILLS ────────────────────────────────
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  .type-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &.type-country {
+    background: rgba(12, 35, 64, 0.08);
+    color: $navy;
+    .type-dot { background: $navy; }
+  }
+
+  &.type-region {
+    background: rgba(22, 163, 74, 0.1);
+    color: $green-dk;
+    .type-dot { background: $green; }
+  }
+
+  &.type-commune {
+    background: rgba(29, 111, 164, 0.08);
+    color: $blue;
+    .type-dot { background: $blue; }
+  }
+}
+
+// ── BOUTON VOIR ──────────────────────────────
+.btn-voir {
+  background: #ffffff;
+  border: 1.5px solid $border;
+  color: $text-mid;
+  border-radius: 8px;
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+
+  &:hover {
+    border-color: $green;
+    color: $navy;
+    background: $green-light;
+  }
+}
+
+// ── CHARGEMENT ─────────────────────────────
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+
+  p {
+    margin: 0;
+    color: $text-muted;
+  }
+}
+
+// ── VIDE ─────────────────────────────────────
+.no-data {
+  text-align: center;
+  padding: 3rem;
+
+  .no-data-icon {
+    font-size: 4rem;
+    color: rgba($green, 0.3);
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    color: $text-mid;
+    font-size: 1.1rem;
+  }
+
+  small {
+    color: $text-muted;
+  }
+}
+
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .title-section {
+    h5 {
+      margin: 0;
+      color: $navy;
+    }
+
+    .subtitle {
+      margin: 0.25rem 0 0;
+      font-size: 0.85rem;
+      color: $text-muted;
+    }
+  }
+
+  .filter-container {
+    nb-select {
+      min-width: 200px;
+
+      button {
+        background: #ffffff !important;
+        border: 1.5px solid $border !important;
+        color: $text-mid !important;
+        border-radius: 10px !important;
+        font-weight: 500 !important;
+
+        &:hover {
+          border-color: $green !important;
+          color: $navy !important;
+        }
+      }
+    }
+  }
+}
+
+.stats-container {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid $border;
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: $navy;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: $text-muted;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+
+  p {
+    margin: 0;
+    color: $text-muted;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1.5px solid $border;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.08);
+  overflow: hidden;
+
+  th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+  }
+
+  th {
+    background: $green-light;
+    color: $navy;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid $green-mid;
+  }
+
+  .text-right {
+    text-align: right;
+  }
+
+  td {
+    border-bottom: 1px solid #f1f5f9;
+    color: $text-mid;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    code {
+      background: rgba($navy, 0.07);
+      border: 1.5px solid rgba($navy, 0.14);
+      color: $navy;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+  }
+
+  tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:nth-child(even) td {
+      background: $bg-row-alt;
+    }
+
+    &:hover td {
+      background: $green-light;
+      cursor: pointer;
+    }
+
+    &.country-row {
+      background: rgba($green, 0.04);
+      font-weight: 600;
+    }
+
+    &.region-row {
+      background: #ffffff;
+    }
+  }
+}
+
+.no-data {
+  text-align: center;
+  padding: 3rem;
+
+  .no-data-icon {
+    font-size: 4rem;
+    color: rgba($green, 0.3);
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    color: $text-mid;
+    font-size: 1.1rem;
+  }
+
+  small {
+    color: $text-muted;
+  }
+}
+
+// ── BADGES & TYPE TAGS ──────────────────────
+.badge-code,
+.territory-code {
+  background: rgba($navy, 0.07) !important;
+  color: $navy !important;
+  border: 1.5px solid rgba($navy, 0.14) !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  padding: 4px 12px !important;
+  border-radius: 6px !important;
+}
+
+.badge-region,
+.type-badge {
+  background: linear-gradient(135deg, $navy, $green) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 6px 16px !important;
+  font-size: 0.82rem !important;
+}
+
+// ── NB-CARD WRAPPER ─────────────────────────
+:host ::ng-deep {
+  nb-card {
+    background: #ffffff !important;
+    border: 1.5px solid $border !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(22, 163, 74, 0.08) !important;
+  }
+
+  // En-têtes nb-tree-grid
+  nb-tree-grid [nbTreeGridHeaderRow] th,
+  nb-tree-grid-header-cell {
+    background: $green-light !important;
+    color: $navy !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    border-bottom: 2px solid $green-mid !important;
+  }
+
+  // Cellules nb-tree-grid
+  nb-tree-grid [nbTreeGridRow] td,
+  nb-tree-grid-cell {
+    color: $text-dark !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  // Lignes alternées
+  nb-tree-grid [nbTreeGridRow]:nth-child(even) td {
+    background: $bg-row-alt !important;
+  }
+
+  // Hover
+  nb-tree-grid [nbTreeGridRow]:hover td {
+    background: $green-light !important;
+    cursor: pointer;
+  }
+
+  // Code badges dans nb-tree-grid
+  nb-tree-grid td code,
+  nb-tree-grid td .badge,
+  nb-tree-grid td .badge-code {
+    background: rgba($navy, 0.07) !important;
+    border: 1.5px solid rgba($navy, 0.14) !important;
+    color: $navy !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+    padding: 3px 10px !important;
+  }
+
+  // nb-select (dropdown filtre)
+  nb-select button {
+    background: #ffffff !important;
+    border: 1.5px solid $border !important;
+    color: $text-mid !important;
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+
+    &:hover {
+      border-color: $green !important;
+      color: $navy !important;
+    }
+  }
+}

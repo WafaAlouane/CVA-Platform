@@ -1,0 +1,73 @@
+<nb-card>
+  <nb-card-header>
+    <div class="d-flex justify-content-between align-items-center">
+      <span>Campagnes</span>
+      <button nbButton status="primary" size="small" (click)="openForm()">
+        <nb-icon icon="plus-outline"></nb-icon> Ajouter
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div *ngIf="loading" class="text-center p-4">Chargement...</div>
+    
+    <table class="table" *ngIf="!loading && !showForm">
+      <thead>
+        <tr>
+          <th>Année</th>
+          <th>Nom</th>
+          <th>Statut</th>
+          <th>Description</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let campaign of campaigns">
+          <td><strong>{{ campaign.year }}</strong></td>
+          <td>{{ campaign.name }}</td>
+          <td><nb-badge [text]="campaign.status" [status]="getStatusClass(campaign.status)"></nb-badge></td>
+          <td>{{ campaign.description }}</td>
+          <td class="text-right">
+            <button nbButton ghost status="info" size="tiny" [routerLink]="['/pages/referentials/campaigns', campaign.id, 'activity-data']" title="Données d'activité">
+              <nb-icon icon="bar-chart-outline"></nb-icon>
+            </button>
+            <button nbButton ghost status="primary" size="tiny" (click)="openForm(campaign)" title="Modifier">
+              <nb-icon icon="edit-outline"></nb-icon>
+            </button>
+            <button nbButton ghost status="danger" size="tiny" (click)="delete(campaign.id)" title="Supprimer">
+              <nb-icon icon="trash-2-outline"></nb-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Form -->
+    <div *ngIf="showForm" class="form-container">
+      <h6>{{ editingId ? 'Modifier' : 'Ajouter' }} une campagne</h6>
+      <div class="row">
+        <div class="col-md-3">
+          <label class="label">Année</label>
+          <input type="number" nbInput fullWidth [(ngModel)]="formData.year" placeholder="2024">
+        </div>
+        <div class="col-md-3">
+          <label class="label">Nom</label>
+          <input type="text" nbInput fullWidth [(ngModel)]="formData.name" placeholder="Campagne 2024">
+        </div>
+        <div class="col-md-3">
+          <label class="label">Statut</label>
+          <nb-select fullWidth [(ngModel)]="formData.status">
+            <nb-option *ngFor="let status of statuses" [value]="status">{{ status }}</nb-option>
+          </nb-select>
+        </div>
+        <div class="col-md-3">
+          <label class="label">Description</label>
+          <input type="text" nbInput fullWidth [(ngModel)]="formData.description">
+        </div>
+      </div>
+      <div class="mt-3">
+        <button nbButton status="primary" (click)="save()">Enregistrer</button>
+        <button nbButton status="basic" class="ml-2" (click)="closeForm()">Annuler</button>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

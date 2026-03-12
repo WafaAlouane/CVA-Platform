@@ -1,0 +1,136 @@
+<div class="login-page">
+
+  <!-- BULLES FOND FLOU -->
+  <div class="bubble bubble-bg-1"></div>
+  <div class="bubble bubble-bg-2"></div>
+  <div class="bubble bubble-bg-3"></div>
+
+  <!-- BULLES MOYENNES -->
+  <div class="bubble bubble-mid-1"></div>
+  <div class="bubble bubble-mid-2"></div>
+  <div class="bubble bubble-mid-3"></div>
+  <div class="bubble bubble-mid-4"></div>
+
+  <!-- PETITES BULLES -->
+  <div class="bubble bubble-sm-1"></div>
+  <div class="bubble bubble-sm-2"></div>
+  <div class="bubble bubble-sm-3"></div>
+  <div class="bubble bubble-sm-4"></div>
+
+  <div class="login-card">
+
+    <!-- PANNEAU GAUCHE -->
+    <div class="panel-left">
+      <div class="panel-left-top">
+        <div class="logo-row">
+          <img src="assets/images/logocva.png" alt="CVA" class="logo-img" />
+          <span class="logo-name">CVA Platform</span>
+        </div>
+        <h1 class="panel-title">
+          Gouvernance<br>
+          <span>Climatique</span><br>
+          Nationale
+        </h1>
+        <p class="panel-desc">
+          Plateforme nationale dédiée à la collecte
+          et validation des données GES.
+        </p>
+        <div class="tag-row">
+          <span class="tag">IPCC 2006</span>
+          <span class="tag">BTR / CCNUCC</span>
+          <span class="tag">MDC Tunisie</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANNEAU DROIT -->
+    <div class="panel-right">
+      <div class="form-wrap">
+        <h2 class="form-title">Connexion</h2>
+        <p class="form-subtitle">Accédez à votre espace CVA Platform</p>
+
+        <!-- Error Message -->
+        <div class="error-alert" *ngIf="errorMessage">
+          <span>⚠ {{ errorMessage }}</span>
+        </div>
+
+        <!-- Form Angular -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label">Adresse E-mail</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉</span>
+              <input
+                type="email"
+                class="form-input"
+                formControlName="email"
+                placeholder="admin@cva.tn"
+                autocomplete="email"
+                [class.invalid]="emailControl?.invalid && emailControl?.touched"
+              >
+            </div>
+            <span class="field-error" *ngIf="emailControl?.invalid && emailControl?.touched">
+              <ng-container *ngIf="emailControl?.errors?.['required']">L'e-mail est requis.</ng-container>
+              <ng-container *ngIf="emailControl?.errors?.['email']">Format d'e-mail invalide.</ng-container>
+            </span>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-input"
+                formControlName="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                [class.invalid]="passwordControl?.invalid && passwordControl?.touched"
+              >
+              <button type="button" class="toggle-pw" (click)="togglePassword()">
+                {{ showPassword ? '🙈' : '👁' }}
+              </button>
+            </div>
+            <span class="field-error" *ngIf="passwordControl?.invalid && passwordControl?.touched">
+              Le mot de passe doit contenir au moins 6 caractères.
+            </span>
+          </div>
+
+          <!-- Remember + Forgot -->
+          <div class="form-row">
+            <label class="remember-me">
+              <input type="checkbox" formControlName="rememberMe">
+              Se souvenir de moi
+            </label>
+            <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn-login"
+            [class.loading]="isLoading"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="!isLoading">Connexion →</span>
+            <span *ngIf="isLoading" class="spinner"></span>
+          </button>
+
+          <!-- Lien création de compte -->
+          <div class="register-link">
+            <span>Pas encore de compte ?</span>
+            <a routerLink="/auth/register" class="link-register">Créer un compte</a>
+          </div>
+
+        </form>
+
+
+
+      </div>
+    </div>
+
+  </div>
+</div>

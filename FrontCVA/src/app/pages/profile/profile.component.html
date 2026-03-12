@@ -1,0 +1,81 @@
+<nb-card>
+  <nb-card-header>
+    <div class="header-container">
+      <h5>Mon Profil</h5>
+      <button nbButton status="primary" size="small" (click)="toggleEditMode()" *ngIf="!editMode">
+        <nb-icon icon="edit-outline"></nb-icon> Modifier
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="profile-container" *ngIf="user">
+      <div class="profile-avatar">
+        <img [src]="avatarUrl" alt="Avatar" class="avatar-image">
+        <div class="avatar-overlay" *ngIf="editMode" (click)="fileInput.click()">
+          <nb-icon icon="camera-outline"></nb-icon>
+          <span>Changer</span>
+        </div>
+        <input type="file" #fileInput hidden accept="image/*" (change)="onFileSelected($event)">
+      </div>
+      
+      <!-- Mode affichage -->
+      <div class="profile-info" *ngIf="!editMode">
+        <div class="info-row">
+          <label>Prénom:</label>
+          <span>{{ user.firstName }}</span>
+        </div>
+        
+        <div class="info-row">
+          <label>Nom:</label>
+          <span>{{ user.lastName }}</span>
+        </div>
+        
+        <div class="info-row">
+          <label>Email:</label>
+          <span>{{ user.email }}</span>
+        </div>
+        
+        <div class="info-row">
+          <label>Rôle:</label>
+          <nb-badge [text]="user.role" status="primary"></nb-badge>
+        </div>
+      </div>
+      
+      <!-- Mode édition -->
+      <div class="profile-edit" *ngIf="editMode">
+        <div class="form-group">
+          <label class="label">Prénom</label>
+          <input nbInput fullWidth [(ngModel)]="editUser.firstName" placeholder="Prénom">
+        </div>
+        
+        <div class="form-group">
+          <label class="label">Nom</label>
+          <input nbInput fullWidth [(ngModel)]="editUser.lastName" placeholder="Nom">
+        </div>
+        
+        <div class="form-group">
+          <label class="label">Email</label>
+          <input nbInput fullWidth [(ngModel)]="editUser.email" placeholder="Email" disabled>
+        </div>
+        
+        <div class="form-group">
+          <label class="label">Rôle</label>
+          <nb-badge [text]="user.role" status="primary"></nb-badge>
+        </div>
+        
+        <div class="button-group">
+          <button nbButton status="primary" (click)="saveProfile()">
+            <nb-icon icon="save-outline"></nb-icon> Enregistrer
+          </button>
+          <button nbButton status="basic" (click)="cancelEdit()">
+            Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="!user" class="no-user">
+      <p>Aucun utilisateur connecté.</p>
+    </div>
+  </nb-card-body>
+</nb-card>

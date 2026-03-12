@@ -1,0 +1,133 @@
+<nb-card>
+  <nb-card-header>
+    <div class="d-flex justify-content-between align-items-center">
+      <span>
+        <nb-icon icon="flash-outline" class="mr-2"></nb-icon>
+        Flux (Types de données d'activité)
+      </span>
+      <button nbButton status="primary" size="small" (click)="openForm()">
+        <nb-icon icon="plus-outline"></nb-icon> Ajouter
+      </button>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <div *ngIf="loading" class="text-center p-4">
+      <nb-spinner status="primary" size="medium"></nb-spinner>
+      <p class="mt-2">Chargement...</p>
+    </div>
+    
+    <table class="table" *ngIf="!loading && !showForm">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Nom</th>
+          <th>Secteur IPCC</th>
+          <th>Unité</th>
+          <th>Ventilations requises</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let flux of fluxList">
+          <td><nb-badge text="{{ flux.code }}" status="warning"></nb-badge></td>
+          <td><strong>{{ flux.name }}</strong></td>
+          <td>
+            <nb-badge *ngIf="flux.ipccSectorCode" text="{{ flux.ipccSectorCode }}" status="primary"></nb-badge>
+            <span *ngIf="flux.ipccSectorName" class="ml-1 small text-muted">{{ flux.ipccSectorName }}</span>
+          </td>
+          <td><strong>{{ flux.unit }}</strong></td>
+          <td>
+            <nb-badge *ngIf="flux.requiresL1" text="L1" status="info" class="mr-1" 
+                      nbTooltip="Ventilation territoriale requise"></nb-badge>
+            <nb-badge *ngIf="flux.requiresL2" text="L2" status="success" class="mr-1"
+                      nbTooltip="Ventilation sectorielle requise"></nb-badge>
+            <nb-badge *ngIf="flux.requiresL3" text="L3" status="warning" class="mr-1"
+                      nbTooltip="Ventilation technologique requise"></nb-badge>
+            <nb-badge *ngIf="flux.requiresL4" text="L4" status="danger"
+                      nbTooltip="Ventilation par installation requise"></nb-badge>
+            <span *ngIf="!flux.requiresL1 && !flux.requiresL2 && !flux.requiresL3 && !flux.requiresL4" 
+                  class="text-muted small">Aucune</span>
+          </td>
+          <td class="text-right">
+            <button nbButton ghost status="primary" size="tiny" (click)="openForm(flux)" nbTooltip="Modifier">
+              <nb-icon icon="edit-outline"></nb-icon>
+            </button>
+            <button nbButton ghost status="danger" size="tiny" (click)="delete(flux.id)" nbTooltip="Supprimer">
+              <nb-icon icon="trash-2-outline"></nb-icon>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="fluxList.length === 0">
+          <td colspan="6" class="text-center text-muted p-4">
+            <nb-icon icon="inbox-outline" class="mb-2" style="font-size: 2rem;"></nb-icon>
+            <p>Aucun flux défini. Cliquez sur "Ajouter" pour créer un nouveau flux.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Form -->
+    <div *ngIf="showForm" class="form-container">
+      <h6>{{ editingId ? 'Modifier' : 'Ajouter' }} un flux</h6>
+      
+      <div class="row">
+        <div class="col-md-4">
+          <label class="label">Code <span class="text-danger">*</span></label>
+          <input type="text" nbInput fullWidth [(ngModel)]="formData.code" placeholder="FLUX-ELEC">
+        </div>
+        <div class="col-md-4">
+          <label class="label">Nom <span class="text-danger">*</span></label>
+          <input type="text" nbInput fullWidth [(ngModel)]="formData.name" placeholder="Électricité">
+        </div>
+        <div class="col-md-4">
+          <label class="label">Unité par défaut <span class="text-danger">*</span></label>
+          <input type="text" nbInput fullWidth [(ngModel)]="formData.unit" placeholder="GWh">
+        </div>
+      </div>
+      
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <label class="label">Secteur IPCC <span class="text-danger">*</span></label>
+          <nb-select fullWidth [(ngModel)]="formData.ipccSectorId" placeholder="Sélectionner un secteur IPCC">
+            <nb-option *ngFor="let sector of ipccSectors" [value]="sector.id">
+              {{ sector.code }} - {{ sector.name }}
+            </nb-option>
+          </nb-select>
+          <small class="form-text text-muted">Obligatoire pour la conformité BTR/CCNUCC</small>
+        </div>
+        <div class="col-md-6">
+          <label class="label">Description</label>
+          <input type="text" nbInput fullWidth [(ngModel)]="formData.description" 
+                 placeholder="Description du flux">
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12">
+          <label class="label">Ventilations requises</label>
+          <div class="d-flex flex-wrap gap-3">
+            <nb-checkbox [(ngModel)]="formData.requiresL1">
+              <strong>L1</strong> - Ventilation territoriale (Régions/Communes)
+            </nb-checkbox>
+            <nb-checkbox [(ngModel)]="formData.requiresL2">
+              <strong>L2</strong> - Ventilation sectorielle (Industrie, Transport, etc.)
+            </nb-checkbox>
+            <nb-checkbox [(ngModel)]="formData.requiresL3">
+              <strong>L3</strong> - Ventilation technologique (CC, PV, Éolien, etc.)
+            </nb-checkbox>
+            <nb-checkbox [(ngModel)]="formData.requiresL4" [disabled]="true">
+              <strong>L4</strong> - Ventilation par installation (à venir)
+            </nb-checkbox>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <button nbButton status="primary" (click)="save()" [disabled]="!isFormValid()">
+          <nb-icon icon="save-outline"></nb-icon> Enregistrer
+        </button>
+        <button nbButton status="basic" class="ml-2" (click)="closeForm()">Annuler</button>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>
