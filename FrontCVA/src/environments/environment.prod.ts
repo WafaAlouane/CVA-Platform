@@ -1,9 +1,9 @@
 /**
- * @license
- * Copyright Akveo. All Rights Reserved.
- * Licensed under the MIT License. See License.txt in the project root for license information.
+ * Production environment.
+ * apiUrl: use relative path when frontend is served behind same host as API (e.g. reverse proxy).
+ * For Docker Compose, the frontend is served by nginx which proxies /api to the backend.
  */
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8082/api',
+  apiUrl: '/api',
 };
