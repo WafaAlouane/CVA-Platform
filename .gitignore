@@ -1,0 +1,4 @@
+# Local env for docker-compose (secrets)
+.env
+.env.local
+!.env.example
