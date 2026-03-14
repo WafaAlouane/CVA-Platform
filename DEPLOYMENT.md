@@ -31,8 +31,8 @@ End-to-end steps: from pushing to Git to a working **http://\<your-server-ip\>/c
    - **Option B:** Create a **Release** (tag, e.g. `v1.0.0`) and publish it; CD runs on release.
 
 3. After the workflow succeeds, on Docker Hub you should see:
-   - `YOUR_DOCKERHUB_USERNAME/cva-platform-backend:latest`
-   - `YOUR_DOCKERHUB_USERNAME/cva-platform-frontend:latest`  
+   - `yahyamezzi/ozoneverif:cva-platform-back`
+   - `yahyamezzi/ozoneverif:cva-platform-frontend`  
    (Frontend image is built for `/cva` so it works at `http://<IP>/cva`.)
 
 ---
@@ -146,7 +146,7 @@ server {
 ```
 
 **File: `docker-compose.server.yml`**  
-(You can copy this from the repo: `deploy/docker-compose.server.yml`. It uses `DOCKERHUB_USERNAME` from `.env` so you don’t edit the YAML.)
+(You can copy this from the repo: `deploy/docker-compose.server.yml`.)
 
 ```yaml
 services:
@@ -163,7 +163,7 @@ services:
     restart: unless-stopped
 
   backend:
-    image: ${DOCKERHUB_USERNAME}/cva-platform-backend:latest
+    image: yahyamezzi/ozoneverif:cva-platform-back
     container_name: cva-backend
     environment:
       SPRING_PROFILES_ACTIVE: prod
@@ -178,15 +178,13 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: ${DOCKERHUB_USERNAME}/cva-platform-frontend:latest
+    image: yahyamezzi/ozoneverif:cva-platform-frontend
     container_name: cva-frontend
     restart: unless-stopped
 
 volumes:
   backend_uploads:
 ```
-
-Set `DOCKERHUB_USERNAME=yourdockerhubusername` in `.env` (see below).
 
 ### 4.2 Create `.env` on the server
 
@@ -199,9 +197,6 @@ nano .env
 Add (adjust values to your DB and server):
 
 ```env
-# Docker Hub username (must match the image names in docker-compose.server.yml)
-DOCKERHUB_USERNAME=yourdockerhubusername
-
 # Database (the one you created and imported backup into)
 SPRING_DATASOURCE_URL=jdbc:postgresql://YOUR_DB_HOST:5432/cva_platform
 SPRING_DATASOURCE_USERNAME=postgres
@@ -280,7 +275,7 @@ So the app **always** uses `application-prod.yml` (plus base `application.yml`) 
 
 | Step | Where | Action |
 |------|--------|--------|
-| 1 | GitHub | Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` secrets |
+| 1 | GitHub | Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (for push to Docker Hub) |
 | 2 | Local | Push code; run CD workflow (or create release) |
 | 3 | DB | Create DB, enable PostGIS, import SQL backup (e.g. pgAdmin) |
 | 4 | VPS | Install Docker + Docker Compose |

@@ -6,11 +6,6 @@ on:
     types: [published]
   workflow_dispatch:
 
-env:
-  # Change these if you want different repo names
-  BACKEND_IMAGE_NAME: cva-platform-backend
-  FRONTEND_IMAGE_NAME: cva-platform-frontend
-
 jobs:
   build-push:
     name: Build and push images
@@ -26,24 +21,12 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Extract version
-        id: vars
-        run: |
-          # Default tag
-          TAG=latest
-          if [ "${{ github.event_name }}" = "release" ]; then
-            TAG=${GITHUB_REF#refs/tags/}
-          fi
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
       - name: Build and push backend
         uses: docker/build-push-action@v6
         with:
           context: ./BackCVA
           push: true
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.BACKEND_IMAGE_NAME }}:${{ steps.vars.outputs.tag }}
-            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.BACKEND_IMAGE_NAME }}:latest
+          tags: yahyamezzi/ozoneverif:cva-platform-back
 
       - name: Build and push frontend (for /cva server deployment)
         uses: docker/build-push-action@v6
@@ -51,6 +34,4 @@ jobs:
           context: ./FrontCVA
           push: true
           build-args: BUILD_BASE_HREF=/cva/
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.FRONTEND_IMAGE_NAME }}:${{ steps.vars.outputs.tag }}
-            ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.FRONTEND_IMAGE_NAME }}:latest
+          tags: yahyamezzi/ozoneverif:cva-platform-frontend
