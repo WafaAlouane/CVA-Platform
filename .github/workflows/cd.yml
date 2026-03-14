@@ -1,7 +1,9 @@
-# CD: build and push Docker images to Docker Hub (on release or manual)
+# CD: build and push Docker images to Docker Hub
 name: CD
 
 on:
+  push:
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
