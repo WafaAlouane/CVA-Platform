@@ -30,10 +30,9 @@ jobs:
           push: true
           tags: yahyamezzi/ozoneverif:cva-platform-back
 
-      - name: Build and push frontend (for /cva server deployment)
+      - name: Build and push frontend (served at root on port)
         uses: docker/build-push-action@v6
         with:
           context: ./FrontCVA
           push: true
-          build-args: BUILD_BASE_HREF=/cva/
           tags: yahyamezzi/ozoneverif:cva-platform-frontend

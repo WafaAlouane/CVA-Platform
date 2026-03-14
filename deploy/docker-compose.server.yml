@@ -1,7 +1,5 @@
-# CVA Platform - server deployment at http://<IP>:8080/cva/
-# Includes Postgres (PostGIS). Gateway listens on port 8080 (no Traefik).
-# Start the stack, then connect with pgAdmin to import your SQL backup.
-# When you have a domain, you can switch to Traefik and remove the gateway ports.
+# CVA Platform - server at http://<IP>:8080/ (app at root, API at /api). Change 8080 if port is taken (e.g. 8085).
+# Includes Postgres (PostGIS). Start the stack, then connect with pgAdmin to import your SQL backup.
 
 services:
   db:
