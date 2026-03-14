@@ -5,7 +5,7 @@ FROM node:18-alpine AS builder
 WORKDIR /app
 ARG BUILD_BASE_HREF=/
 
-COPY package.json package-lock.json* ./
+COPY package.json package-lock.json* .npmrc ./
 RUN npm ci
 
 COPY . .

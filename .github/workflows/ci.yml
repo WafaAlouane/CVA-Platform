@@ -46,7 +46,7 @@ jobs:
       - name: Install and build
         working-directory: FrontCVA
         run: |
-          npm ci
+          npm ci --legacy-peer-deps
           npm run build:prod
 
       - name: Build Docker image
