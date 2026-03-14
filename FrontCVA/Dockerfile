@@ -15,6 +15,8 @@ RUN if [ "$BUILD_BASE_HREF" = "/cva/" ]; then \
     else \
       npm run build:prod ; \
     fi
+# Flatten dist if Angular put output in dist/<project-name>/ (e.g. dist/ngx-admin-demo/)
+RUN if [ -d /app/dist/ngx-admin-demo ]; then mv /app/dist/ngx-admin-demo/* /app/dist/ && rmdir /app/dist/ngx-admin-demo; fi
 
 # Runtime stage
 FROM nginx:alpine
