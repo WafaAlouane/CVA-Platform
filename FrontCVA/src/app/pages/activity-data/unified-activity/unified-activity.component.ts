@@ -49,6 +49,16 @@ interface L4LineForm {
   quantity: number;
 }
 
+const POSTE_L4_BY_ID: Record<string, string> = {
+  '1': 'ENERGIE_DIRECTE',
+  '2': 'ELECTRICITE',
+  '3': 'PROCEDES_INDUSTRIELS',
+  '4': 'TRANSPORT',
+  '5': 'DECHETS',
+  '6': 'ACHATS',
+  '7': 'DIVERS',
+};
+
 @Component({
   selector: 'ngx-unified-activity',
   templateUrl: './unified-activity.component.html',
@@ -179,7 +189,7 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
   }
 
   // ==================== Data Loading ====================
-  loadActivityData(): void {
+  loadActivityData(afterLoad?: () => void): void {
     this.loading = true;
     this.activityDataService.findByCampaignId(this.campaignId)
       .pipe(takeUntil(this.destroy$))
@@ -190,13 +200,51 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
             this.campaignName = data[0].campaignName || '';
             this.campaignYear = data[0].campaignYear || 0;
           }
+
+          // Re-hydrate selected L0 contexts so UI shows latest saved lines
+          if (this.selectedL0ForL1) this.loadL1Ventilation();
+          if (this.selectedL0ForL2) this.loadL2Ventilation();
+          if (this.selectedL0ForL3) this.loadL3Ventilation();
+          this.loadL4FromSelected();
+
           this.loading = false;
+          afterLoad?.();
         },
         error: (error) => {
           console.error('Error loading activity data:', error);
           this.loading = false;
         }
       });
+  }
+
+  private loadL4FromSelected(): void {
+    const targetId = this.selectedL0ForL3 || this.selectedL0ForL2 || this.selectedL0ForL1 || this.editingL0Id;
+    if (!targetId) return;
+
+    const data = this.activityDataList.find(d => d.id === targetId) || null;
+    const lines = (data as any)?.installationBilan as any[] | undefined;
+    if (!lines || lines.length === 0) {
+      this.l4Lines = [];
+      return;
+    }
+
+    const posteIdByName: Record<string, string> = {
+      ENERGIE_DIRECTE: '1',
+      ELECTRICITE: '2',
+      PROCEDES_INDUSTRIELS: '3',
+      TRANSPORT: '4',
+      DECHETS: '5',
+      ACHATS: '6',
+      DIVERS: '7',
+    };
+
+    this.l4Lines = lines.map(l => ({
+      id: l.id,
+      posteId: posteIdByName[l.poste] ?? '1',
+      fluxId: l.fluxId ?? null,
+      unit: l.unit ?? 'tonnes',
+      quantity: l.quantity ?? 0,
+    }));
   }
 
   // ==================== L0 Operations ====================
@@ -231,9 +279,18 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
 
   deleteL0(data: ActivityData): void {
     if (confirm(`Confirmer la suppression de "${data.fluxName}"?`)) {
-      // In production, call API
-      this.activityDataList = this.activityDataList.filter(d => d.id !== data.id);
-      this.toastr.success('Donnée supprimée', 'Succès');
+      this.activityDataService.delete(data.id)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: () => {
+            this.activityDataList = this.activityDataList.filter(d => d.id !== data.id);
+            this.toastr.success('Donnée supprimée', 'Succès');
+          },
+          error: (error) => {
+            console.error('Error deleting activity data:', error);
+            this.toastr.danger('Suppression impossible', 'Erreur');
+          }
+        });
     }
   }
 
@@ -242,10 +299,33 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
       this.toastr.warning('Veuillez remplir tous les champs obligatoires', 'Validation');
       return;
     }
-    // In production, call API to save
-    this.toastr.success('Donnée L0 soumise avec succès', 'Succès');
-    this.resetL0Form();
-    this.loadActivityData();
+
+    const payload: Partial<ActivityData> = {
+      campaignId: this.campaignId,
+      fluxId: this.l0Form.fluxId,
+      unit: this.l0Form.unit,
+      valueL0: this.l0Form.quantity,
+      source: this.l0Form.source,
+      comment: this.l0Form.description,
+    };
+
+    const request$ = this.editingL0Id
+      ? this.activityDataService.update(this.editingL0Id, payload as ActivityData)
+      : this.activityDataService.create(payload as ActivityData);
+
+    request$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.toastr.success('Donnée L0 enregistrée', 'Succès');
+          this.resetL0Form();
+          this.loadActivityData();
+        },
+        error: (error) => {
+          console.error('Error saving activity data:', error);
+          this.toastr.danger('Enregistrement impossible', 'Erreur');
+        }
+      });
   }
 
   // ==================== L1 Ventilation (Territory) ====================
@@ -333,8 +413,29 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
       this.toastr.warning('Veuillez sélectionner un flux L0', 'Validation');
       return;
     }
-    // In production, call API
-    this.toastr.success('Ventilation L1 soumise avec succès', 'Succès');
+
+    const ventilations: VentilationLine[] = this.l1Lines
+      .filter(l => !!l.territoryId)
+      .map(l => ({
+        id: l.id,
+        dimension: VentilationDimension.TERRITORY,
+        territoryId: l.territoryId,
+        value: l.value || 0,
+        comment: l.description,
+      }));
+
+    this.activityDataService.addVentilations(this.selectedL0ForL1, VentilationDimension.TERRITORY, ventilations)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.toastr.success('Ventilation L1 enregistrée', 'Succès');
+          this.loadActivityData();
+        },
+        error: (error) => {
+          console.error('Error saving L1 ventilations:', error);
+          this.toastr.danger('Enregistrement L1 impossible', 'Erreur');
+        }
+      });
   }
 
   // ==================== L2 Ventilation (Sector) ====================
@@ -422,7 +523,29 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
       this.toastr.warning('Veuillez sélectionner un flux L0', 'Validation');
       return;
     }
-    this.toastr.success('Ventilation L2 soumise avec succès', 'Succès');
+
+    const ventilations: VentilationLine[] = this.l2Lines
+      .filter(l => !!l.sectorId)
+      .map(l => ({
+        id: l.id,
+        dimension: VentilationDimension.SECTOR,
+        sectorId: l.sectorId,
+        value: l.value || 0,
+        comment: l.description,
+      }));
+
+    this.activityDataService.addVentilations(this.selectedL0ForL2, VentilationDimension.SECTOR, ventilations)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.toastr.success('Ventilation L2 enregistrée', 'Succès');
+          this.loadActivityData();
+        },
+        error: (error) => {
+          console.error('Error saving L2 ventilations:', error);
+          this.toastr.danger('Enregistrement L2 impossible', 'Erreur');
+        }
+      });
   }
 
   // ==================== L3 Ventilation (Technology) ====================
@@ -512,7 +635,29 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
       this.toastr.warning('Veuillez sélectionner un flux L0', 'Validation');
       return;
     }
-    this.toastr.success('Ventilation L3 soumise avec succès', 'Succès');
+
+    const ventilations: VentilationLine[] = this.l3Lines
+      .filter(l => !!l.technologyId)
+      .map(l => ({
+        id: l.id,
+        dimension: VentilationDimension.TECHNOLOGY,
+        technologyId: l.technologyId,
+        value: l.value || 0,
+        comment: l.description,
+      }));
+
+    this.activityDataService.addVentilations(this.selectedL0ForL3, VentilationDimension.TECHNOLOGY, ventilations)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.toastr.success('Ventilation L3 enregistrée', 'Succès');
+          this.loadActivityData();
+        },
+        error: (error) => {
+          console.error('Error saving L3 ventilations:', error);
+          this.toastr.danger('Enregistrement L3 impossible', 'Erreur');
+        }
+      });
   }
 
   // ==================== L4 Installation Bilan ====================
@@ -530,7 +675,41 @@ export class UnifiedActivityComponent implements OnInit, OnDestroy {
       this.toastr.warning('Veuillez ajouter au moins une ligne', 'Validation');
       return;
     }
-    this.toastr.success('Bilan L4 soumis avec succès', 'Succès');
+
+    const invalid = this.l4Lines.some(l => !l.fluxId || !l.quantity || !POSTE_L4_BY_ID[l.posteId]);
+    if (invalid) {
+      this.toastr.warning('Veuillez remplir tous les champs obligatoires', 'Validation');
+      return;
+    }
+
+    const payload = this.l4Lines.map(l => ({
+      id: l.id,
+      poste: POSTE_L4_BY_ID[l.posteId],
+      fluxId: l.fluxId as number,
+      unit: l.unit,
+      quantity: l.quantity,
+    }));
+
+    // Note: backend replaces all L4 lines for this ActivityData id
+    // Here we attach L4 to the selected L0 in the active context (same page pattern)
+    const targetId = this.selectedL0ForL3 || this.selectedL0ForL2 || this.selectedL0ForL1 || this.editingL0Id;
+    if (!targetId) {
+      this.toastr.warning('Veuillez sélectionner un flux L0', 'Validation');
+      return;
+    }
+
+    this.activityDataService.replaceInstallationBilan(targetId, payload as any)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.toastr.success('Bilan L4 enregistré', 'Succès');
+          this.loadActivityData();
+        },
+        error: (error) => {
+          console.error('Error saving L4 installation bilan:', error);
+          this.toastr.danger('Enregistrement L4 impossible', 'Erreur');
+        }
+      });
   }
 
   // ==================== Common Methods ====================

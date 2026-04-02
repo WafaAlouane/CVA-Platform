@@ -71,3 +71,27 @@ $cva-border: #e2e8f0;
 .mt-3 {
   margin-top: 1rem;
 }
+
+// Improve readability of the required ventilations list (checkbox + label spacing)
+.ventilation-options {
+  // Bootstrap 4 doesn't support `gap-*` utilities reliably, so use margins.
+  margin-top: 0.25rem;
+}
+
+.ventilation-options > nb-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  margin-right: 1rem;
+  margin-bottom: 0.75rem;
+  max-width: 100%;
+}
+
+// Nebular checkbox internal spacing: add room between the box/icon and the label.
+.ventilation-options ::ng-deep nb-checkbox .custom-checkbox {
+  margin-right: 0.65rem;
+  margin-top: 0.1rem;
+}
+
+.ventilation-options ::ng-deep nb-checkbox .text {
+  line-height: 1.35;
+}

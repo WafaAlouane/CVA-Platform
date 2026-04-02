@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.cva.platform.domain.User;
 import tn.cva.platform.domain.enums.VentilationDimension;
 import tn.cva.platform.dto.ActivityDataDto;
+import tn.cva.platform.dto.InstallationBilanLineDto;
 import tn.cva.platform.dto.QualityReportDto;
 import tn.cva.platform.dto.VentilationLineDto;
 import tn.cva.platform.repository.UserRepository;
@@ -79,6 +80,14 @@ public class ActivityDataController {
             @RequestParam VentilationDimension dimension,
             @Valid @RequestBody List<VentilationLineDto> ventilations) {
         ActivityDataDto updated = activityDataService.addVentilations(id, ventilations, dimension);
+        return ResponseEntity.ok(updated);
+    }
+
+    @PostMapping("/{id}/installation-bilan")
+    public ResponseEntity<ActivityDataDto> replaceInstallationBilan(
+            @PathVariable Long id,
+            @Valid @RequestBody List<InstallationBilanLineDto> lines) {
+        ActivityDataDto updated = activityDataService.replaceInstallationBilan(id, lines);
         return ResponseEntity.ok(updated);
     }
 

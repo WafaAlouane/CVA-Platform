@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ActivityData, VentilationLine, VentilationDimension } from '../../models/activity-data.model';
+import { InstallationBilanLine } from '../../models/activity-data.model';
 import { QualityReport } from '../../models/quality-report.model';
 
 @Injectable({
@@ -36,6 +37,10 @@ export class ActivityDataService {
   addVentilations(id: number, dimension: VentilationDimension, ventilations: VentilationLine[]): Observable<ActivityData> {
     const params = new HttpParams().set('dimension', dimension);
     return this.http.post<ActivityData>(`${this.apiUrl}/${id}/ventilations`, ventilations, { params });
+  }
+
+  replaceInstallationBilan(id: number, lines: InstallationBilanLine[]): Observable<ActivityData> {
+    return this.http.post<ActivityData>(`${this.apiUrl}/${id}/installation-bilan`, lines);
   }
 
   delete(id: number): Observable<void> {

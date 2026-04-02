@@ -1,6 +1,7 @@
 package tn.cva.platform.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -24,6 +25,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/territories")
 @RequiredArgsConstructor
+@Slf4j
 @CrossOrigin(origins = {"http://localhost:4200", "http://localhost:4201"})
 public class TerritoryController {
 
@@ -38,17 +40,14 @@ public class TerritoryController {
             @RequestParam(required = false) TerritoryType type,
             @AuthenticationPrincipal UserDetails userDetails
     ) {
-        // DEBUG: Log authentication status
-        System.out.println("=== Territory findAll called ===");
-        System.out.println("UserDetails: " + (userDetails != null ? userDetails.getUsername() : "null"));
-        
-        // For now, return ALL territories to test the frontend
-        // TODO: Re-enable user filtering after testing
-        List<TerritoryDto> territories = type == null 
-                ? territoryService.findAll() 
+        log.debug("Territory findAll called — user: {}, type: {}",
+                userDetails != null ? userDetails.getUsername() : "anonymous", type);
+
+        List<TerritoryDto> territories = type == null
+                ? territoryService.findAll()
                 : territoryService.findByType(type);
-        
-        System.out.println("Returning " + territories.size() + " territories");
+
+        log.debug("Returning {} territories", territories.size());
         return ResponseEntity.ok(territories);
     }
 

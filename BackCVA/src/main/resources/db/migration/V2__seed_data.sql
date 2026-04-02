@@ -87,15 +87,35 @@ ON CONFLICT (code) DO NOTHING;
 -- 5. FLUX (Types de données mesurées)
 -- =====================================================
 
-INSERT INTO flux (code, name, unit, description) 
-VALUES 
-  ('FLUX-ELEC', 'Électricité', 'GWh', 'Consommation ou production d''électricité'),
-  ('FLUX-GAZ', 'Gaz Naturel', 'TJ', 'Consommation de gaz naturel'),
-  ('FLUX-FUEL', 'Fuel', 'tonnes', 'Consommation de fuel'),
-  ('FLUX-GPL', 'GPL', 'tonnes', 'Consommation de gaz de pétrole liquéfié'),
-  ('FLUX-CHARBON', 'Charbon', 'tonnes', 'Consommation de charbon'),
-  ('FLUX-BIOMASSE', 'Biomasse', 'tonnes', 'Consommation de biomasse')
-ON CONFLICT (code) DO NOTHING;
+DO $$
+BEGIN
+  -- Flux schema can be enhanced later (see V4). If ipcc_sector_id exists and is NOT NULL,
+  -- seed Energy sector (code '1') to satisfy constraints.
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'flux' AND column_name = 'ipcc_sector_id'
+  ) THEN
+    INSERT INTO flux (code, name, unit, description, ipcc_sector_id)
+    VALUES
+      ('FLUX-ELEC', 'Électricité', 'GWh', 'Consommation ou production d''électricité', (SELECT id FROM ipcc_sectors WHERE code = '1')),
+      ('FLUX-GAZ', 'Gaz Naturel', 'TJ', 'Consommation de gaz naturel', (SELECT id FROM ipcc_sectors WHERE code = '1')),
+      ('FLUX-FUEL', 'Fuel', 'tonnes', 'Consommation de fuel', (SELECT id FROM ipcc_sectors WHERE code = '1')),
+      ('FLUX-GPL', 'GPL', 'tonnes', 'Consommation de gaz de pétrole liquéfié', (SELECT id FROM ipcc_sectors WHERE code = '1')),
+      ('FLUX-CHARBON', 'Charbon', 'tonnes', 'Consommation de charbon', (SELECT id FROM ipcc_sectors WHERE code = '1')),
+      ('FLUX-BIOMASSE', 'Biomasse', 'tonnes', 'Consommation de biomasse', (SELECT id FROM ipcc_sectors WHERE code = '1'))
+    ON CONFLICT (code) DO NOTHING;
+  ELSE
+    INSERT INTO flux (code, name, unit, description)
+    VALUES
+      ('FLUX-ELEC', 'Électricité', 'GWh', 'Consommation ou production d''électricité'),
+      ('FLUX-GAZ', 'Gaz Naturel', 'TJ', 'Consommation de gaz naturel'),
+      ('FLUX-FUEL', 'Fuel', 'tonnes', 'Consommation de fuel'),
+      ('FLUX-GPL', 'GPL', 'tonnes', 'Consommation de gaz de pétrole liquéfié'),
+      ('FLUX-CHARBON', 'Charbon', 'tonnes', 'Consommation de charbon'),
+      ('FLUX-BIOMASSE', 'Biomasse', 'tonnes', 'Consommation de biomasse')
+    ON CONFLICT (code) DO NOTHING;
+  END IF;
+END $$;
 
 -- =====================================================
 -- 6. CAMPAGNE INITIALE (Année 2024)

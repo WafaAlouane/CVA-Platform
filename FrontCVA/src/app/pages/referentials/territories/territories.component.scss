@@ -178,9 +178,53 @@ $bg-row-alt:   #f8fafc;
     }
   }
 
-  .name-cell strong {
-    color: $navy;
-    font-weight: 700;
+  .name-cell {
+    strong {
+      color: $navy;
+      font-weight: 700;
+    }
+    
+    .expand-icon {
+      margin-right: 0.5rem;
+      font-size: 1.2rem;
+      color: $navy;
+      vertical-align: middle;
+      transition: transform 0.2s;
+    }
+
+    .commune-name-indent {
+      margin-left: 2.5rem;
+      color: $text-mid;
+      position: relative;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        left: -1.25rem;
+        top: 50%;
+        width: 10px;
+        height: 1px;
+        background-color: $green-mid;
+      }
+    }
+  }
+
+  .commune-row {
+    td {
+      background-color: #fafcfb !important;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+  }
+
+  .commune-indent {
+    margin-left: 2rem;
+  }
+
+  .region-row {
+    &.expanded-row td {
+      background-color: rgba($green, 0.04);
+      border-bottom-color: rgba($green, 0.1);
+    }
   }
 
   .parent-cell {

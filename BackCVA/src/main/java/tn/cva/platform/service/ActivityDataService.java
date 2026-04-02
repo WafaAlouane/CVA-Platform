@@ -7,6 +7,7 @@ import tn.cva.platform.domain.*;
 import tn.cva.platform.domain.enums.DataStatus;
 import tn.cva.platform.domain.enums.VentilationDimension;
 import tn.cva.platform.dto.ActivityDataDto;
+import tn.cva.platform.dto.InstallationBilanLineDto;
 import tn.cva.platform.dto.VentilationLineDto;
 import tn.cva.platform.exception.DuplicateResourceException;
 import tn.cva.platform.exception.ResourceNotFoundException;
@@ -14,6 +15,7 @@ import tn.cva.platform.repository.ActivityDataRepository;
 import tn.cva.platform.repository.ActivitySectorRepository;
 import tn.cva.platform.repository.CampaignRepository;
 import tn.cva.platform.repository.FluxRepository;
+import tn.cva.platform.repository.InstallationBilanLineRepository;
 import tn.cva.platform.repository.TechnologyRepository;
 import tn.cva.platform.repository.TerritoryRepository;
 import tn.cva.platform.repository.UserRepository;
@@ -33,6 +35,7 @@ public class ActivityDataService {
     private final CampaignRepository campaignRepository;
     private final FluxRepository fluxRepository;
     private final VentilationLineRepository ventilationLineRepository;
+    private final InstallationBilanLineRepository installationBilanLineRepository;
     private final TerritoryRepository territoryRepository;
     private final ActivitySectorRepository activitySectorRepository;
     private final TechnologyRepository technologyRepository;
@@ -79,6 +82,9 @@ public class ActivityDataService {
         activityData.setFlux(flux);
         activityData.setValueL0(dto.getValueL0());
         activityData.setUnit(dto.getUnit());
+        activityData.setMethod(dto.getMethod());
+        activityData.setDescription(dto.getDescription());
+        activityData.setSource(dto.getSource());
         activityData.setStatus(DataStatus.DRAFT);
         activityData.setComment(dto.getComment());
 
@@ -97,6 +103,9 @@ public class ActivityDataService {
 
         activityData.setValueL0(dto.getValueL0());
         activityData.setUnit(dto.getUnit());
+        activityData.setMethod(dto.getMethod());
+        activityData.setDescription(dto.getDescription());
+        activityData.setSource(dto.getSource());
         activityData.setComment(dto.getComment());
 
         ActivityData updated = activityDataRepository.save(activityData);
@@ -162,6 +171,34 @@ public class ActivityDataService {
     }
 
     @Transactional
+    public ActivityDataDto replaceInstallationBilan(Long activityDataId, List<InstallationBilanLineDto> lines) {
+        ActivityData activityData = activityDataRepository.findById(activityDataId)
+                .orElseThrow(() -> new RuntimeException("ActivityData not found with id: " + activityDataId));
+
+        installationBilanLineRepository.deleteByActivityDataId(activityDataId);
+
+        List<InstallationBilanLine> entities = new ArrayList<>();
+        for (InstallationBilanLineDto dto : lines) {
+            InstallationBilanLine line = new InstallationBilanLine();
+            line.setActivityData(activityData);
+            line.setPoste(dto.getPoste());
+            line.setUnit(dto.getUnit());
+            line.setQuantity(dto.getQuantity());
+            line.setComment(dto.getComment());
+
+            Flux flux = fluxRepository.findById(dto.getFluxId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Flux", "id", dto.getFluxId()));
+            line.setFlux(flux);
+
+            entities.add(line);
+        }
+
+        installationBilanLineRepository.saveAll(entities);
+        activityData = activityDataRepository.findById(activityDataId).orElseThrow();
+        return toDto(activityData);
+    }
+
+    @Transactional
     public void delete(Long id) {
         if (!activityDataRepository.existsById(id)) {
             throw new RuntimeException("ActivityData not found with id: " + id);
@@ -180,6 +217,9 @@ public class ActivityDataService {
         dto.setFluxUnit(entity.getFlux().getUnit());
         dto.setValueL0(entity.getValueL0());
         dto.setUnit(entity.getUnit());
+        dto.setMethod(entity.getMethod());
+        dto.setDescription(entity.getDescription());
+        dto.setSource(entity.getSource());
         dto.setStatus(entity.getStatus());
         dto.setComment(entity.getComment());
 
@@ -193,6 +233,26 @@ public class ActivityDataService {
                 .map(this::toVentilationDto)
                 .collect(Collectors.toList()));
 
+        // Map installation bilan (L4)
+        dto.setInstallationBilan(entity.getInstallationBilan().stream()
+            .map(this::toInstallationBilanDto)
+            .collect(Collectors.toList()));
+
+        return dto;
+    }
+
+    private InstallationBilanLineDto toInstallationBilanDto(InstallationBilanLine entity) {
+        InstallationBilanLineDto dto = new InstallationBilanLineDto();
+        dto.setId(entity.getId());
+        dto.setPoste(entity.getPoste());
+        dto.setPosteName(entity.getPoste() != null ? entity.getPoste().name() : null);
+        if (entity.getFlux() != null) {
+            dto.setFluxId(entity.getFlux().getId());
+            dto.setFluxName(entity.getFlux().getName());
+        }
+        dto.setUnit(entity.getUnit());
+        dto.setQuantity(entity.getQuantity());
+        dto.setComment(entity.getComment());
         return dto;
     }
 

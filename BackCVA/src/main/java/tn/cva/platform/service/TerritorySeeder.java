@@ -36,6 +36,35 @@ public class TerritorySeeder implements CommandLineRunner {
 
     private final TerritoryRepository territoryRepository;
 
+    // Map from CSV id to official region code (from V5 migration)
+    private static final Map<String, String> CSV_TO_OFFICIAL_REGION_CODE = new HashMap<>();
+    static {
+        CSV_TO_OFFICIAL_REGION_CODE.put("1", "TN-12"); // ARIANA
+        CSV_TO_OFFICIAL_REGION_CODE.put("2", "TN-31"); // BEJA
+        CSV_TO_OFFICIAL_REGION_CODE.put("3", "TN-13"); // BEN AROUS
+        CSV_TO_OFFICIAL_REGION_CODE.put("4", "TN-23"); // BIZERTE
+        CSV_TO_OFFICIAL_REGION_CODE.put("5", "TN-81"); // GABES
+        CSV_TO_OFFICIAL_REGION_CODE.put("6", "TN-71"); // GAFSA
+        CSV_TO_OFFICIAL_REGION_CODE.put("7", "TN-32"); // JENDOUBA
+        CSV_TO_OFFICIAL_REGION_CODE.put("8", "TN-41"); // KAIROUAN
+        CSV_TO_OFFICIAL_REGION_CODE.put("9", "TN-42"); // KASSERINE
+        CSV_TO_OFFICIAL_REGION_CODE.put("10", "TN-73"); // KEBILI
+        CSV_TO_OFFICIAL_REGION_CODE.put("11", "TN-33"); // KEF
+        CSV_TO_OFFICIAL_REGION_CODE.put("12", "TN-53"); // MAHDIA
+        CSV_TO_OFFICIAL_REGION_CODE.put("13", "TN-14"); // MANOUBA
+        CSV_TO_OFFICIAL_REGION_CODE.put("14", "TN-82"); // MEDENINE
+        CSV_TO_OFFICIAL_REGION_CODE.put("15", "TN-52"); // MONASTIR
+        CSV_TO_OFFICIAL_REGION_CODE.put("16", "TN-21"); // NABEUL
+        CSV_TO_OFFICIAL_REGION_CODE.put("17", "TN-61"); // SFAX
+        CSV_TO_OFFICIAL_REGION_CODE.put("18", "TN-43"); // SIDI BOUZID
+        CSV_TO_OFFICIAL_REGION_CODE.put("19", "TN-34"); // SILIANA
+        CSV_TO_OFFICIAL_REGION_CODE.put("20", "TN-51"); // SOUSSE
+        CSV_TO_OFFICIAL_REGION_CODE.put("21", "TN-83"); // TATAOUINE
+        CSV_TO_OFFICIAL_REGION_CODE.put("22", "TN-72"); // TOZEUR
+        CSV_TO_OFFICIAL_REGION_CODE.put("23", "TN-11"); // TUNIS
+        CSV_TO_OFFICIAL_REGION_CODE.put("24", "TN-22"); // ZAGHOUAN
+    }
+
     // Cache for quick lookup during seeding
     private final Map<String, Territory> regionCache = new HashMap<>();
 
@@ -47,8 +76,9 @@ public class TerritorySeeder implements CommandLineRunner {
         // Step 1: Create Tunisia country if not exists
         Territory tunisia = seedCountry("TN", "Tunisie");
         
-        // Step 2: Load regions from CSV
-        seedRegions(tunisia);
+        // Regions are already seeded perfectly via Flyway (TN-11 to TN-83).
+        // Therefore, we do NOT call seedRegions() from the UI duplicate mechanism anymore.
+        // The UI will display exactly 24 regions now.
         
         // Step 3: Load communes from CSV
         seedCommunes();
@@ -146,12 +176,10 @@ public class TerritorySeeder implements CommandLineRunner {
             return;
         }
         
-        // If region cache is empty, build it from database
         if (regionCache.isEmpty()) {
             log.info("Building region cache from database...");
             territoryRepository.findByType(TerritoryType.REGION).forEach(r -> {
-                String regionId = r.getCode().replace("TN-REG-", "");
-                regionCache.put(regionId, r);
+                regionCache.put(r.getCode(), r);
             });
         }
         
@@ -178,13 +206,20 @@ public class TerritorySeeder implements CommandLineRunner {
                     // parts[4] is unite_superficie (km2)
                     String regionId = parts[5].trim();
                     
-                    // Find parent region
-                    Territory parentRegion = regionCache.get(regionId);
+                    // Find parent region using the static map
+                    String officialCode = CSV_TO_OFFICIAL_REGION_CODE.get(regionId);
+                    if (officialCode == null) {
+                        log.warn("Skipping commune {} - official code not mapped for region csv id {}", name, regionId);
+                        skipped++;
+                        continue;
+                    }
+                    
+                    Territory parentRegion = regionCache.get(officialCode);
                     if (parentRegion == null) {
-                        log.debug("Region {} not found for commune {}. Looking up in database...", regionId, name);
-                        parentRegion = territoryRepository.findByCode("TN-REG-" + regionId).orElse(null);
+                        log.debug("Region {} not found in cache for commune {}. Looking up in database...", officialCode, name);
+                        parentRegion = territoryRepository.findByCode(officialCode).orElse(null);
                         if (parentRegion != null) {
-                            regionCache.put(regionId, parentRegion);
+                            regionCache.put(officialCode, parentRegion);
                         }
                     }
                     

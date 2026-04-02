@@ -69,19 +69,33 @@ public class QualityReportService {
                 activityData, VentilationDimension.TECHNOLOGY, "L3", 
                 flux.isRequiresL3(), tolerance, report.getIssues()));
         
-        // L4 not yet implemented
+        // L4 - BILAN PAR INSTALLATION (INDÉPENDANT de L0 selon la spec)
+        // L4 n'est PAS une ventilation de L0 — c'est un bilan comptable par poste.
+        // Validation : juste vérifier la présence de lignes si requiresL4 = true.
         DimensionValidation l4 = new DimensionValidation();
         l4.setDimension("L4");
         l4.setRequired(flux.isRequiresL4());
-        l4.setHasData(false);
-        l4.setLineCount(0);
-        l4.setSumValid(!flux.isRequiresL4()); // Valid if not required
-        l4.setStatus(flux.isRequiresL4() ? QualityStatus.WARNING : QualityStatus.OK);
-        if (flux.isRequiresL4()) {
+
+        int l4LineCount = activityData.getInstallationBilan().size();
+        l4.setLineCount(l4LineCount);
+        l4.setHasData(l4LineCount > 0);
+
+        // L4 est valide si : non requis OU (requis ET au moins 1 ligne présente)
+        boolean l4Valid = !flux.isRequiresL4() || l4LineCount > 0;
+        l4.setSumValid(l4Valid); // "sumValid" = "isPresent" pour L4
+        l4.setSumValue(null);
+        l4.setDifference(null);
+        l4.setPercentageDiff(null);
+        l4.setHasDuplicates(false);
+
+        if (l4Valid) {
+            l4.setStatus(QualityStatus.OK);
+        } else {
+            l4.setStatus(QualityStatus.ERROR);
             report.getIssues().add(new ValidationIssue(
-                    "L4_NOT_IMPLEMENTED", "WARNING", "L4",
-                    "L4 (Installation) ventilation is required but not yet implemented",
-                    "La ventilation L4 (Installation) est requise mais pas encore implémentée"));
+                    "L4_MISSING", "ERROR", "L4",
+                    "L4 (Installation bilan) is required but no lines found",
+                    "Le bilan par installation (L4) est requis mais aucune ligne n'a été saisie"));
         }
         report.setL4Validation(l4);
 

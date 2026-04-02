@@ -80,13 +80,9 @@ nb-sidebar .main-container {
 .logo-container,
 nb-sidebar nb-user,
 .header-container {
-  padding: 18px 20px 14px !important;
-  border-bottom: 1px solid #e8f4e8 !important;
-  background: linear-gradient(
-    135deg,
-    rgba(12,35,64,0.03),
-    rgba(22,163,74,0.04)
-  ) !important;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
 }
 
 // ── SIDEBAR SCROLLBAR ──
@@ -279,9 +275,17 @@ nb-card {
 
 // Override header for CVA light branding
 nb-layout-header nav {
-  background: $cva-bg-primary !important;
+  background: linear-gradient(
+    90deg,
+    rgba(29, 111, 164, 0.12),
+    rgba(22, 163, 74, 0.12)
+  ), rgba(255, 255, 255, 0.88) !important;
   border-bottom: 1px solid $cva-border;
   box-shadow: $cva-shadow-card;
+
+  .header-container {
+    padding: 10px 16px !important;
+  }
   
   nb-user {
     .user-name {
