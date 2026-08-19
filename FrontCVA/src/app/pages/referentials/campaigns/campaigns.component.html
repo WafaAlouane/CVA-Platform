@@ -9,22 +9,30 @@
   </nb-card-header>
   <nb-card-body>
     <div *ngIf="loading" class="text-center p-4">Chargement...</div>
-    
+
+    <div *ngIf="!loading && !showForm" class="row mb-3">
+      <div class="col-md-3">
+        <label class="label">Filtrer par année</label>
+        <nb-select fullWidth [selected]="selectedYear" (selectedChange)="selectedYear = $event; onYearFilterChange()">
+          <nb-option [value]="ALL_YEARS">Toutes les années</nb-option>
+          <nb-option *ngFor="let year of availableYears" [value]="year">{{ year }}</nb-option>
+        </nb-select>
+      </div>
+    </div>
+
     <table class="table" *ngIf="!loading && !showForm">
       <thead>
         <tr>
           <th>Année</th>
           <th>Nom</th>
-          <th>Statut</th>
           <th>Description</th>
           <th class="text-right">Actions</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let campaign of campaigns">
+        <tr *ngFor="let campaign of filteredCampaigns">
           <td><strong>{{ campaign.year }}</strong></td>
           <td>{{ campaign.name }}</td>
-          <td><nb-badge [text]="campaign.status" [status]="getStatusClass(campaign.status)"></nb-badge></td>
           <td>{{ campaign.description }}</td>
           <td class="text-right">
             <button nbButton ghost status="info" size="tiny" [routerLink]="['/pages/referentials/campaigns', campaign.id, 'activity-data']" title="Données d'activité">
@@ -52,12 +60,6 @@
         <div class="col-md-3">
           <label class="label">Nom</label>
           <input type="text" nbInput fullWidth [(ngModel)]="formData.name" placeholder="Campagne 2024">
-        </div>
-        <div class="col-md-3">
-          <label class="label">Statut</label>
-          <nb-select fullWidth [(ngModel)]="formData.status">
-            <nb-option *ngFor="let status of statuses" [value]="status">{{ status }}</nb-option>
-          </nb-select>
         </div>
         <div class="col-md-3">
           <label class="label">Description</label>

@@ -6,13 +6,13 @@
 -- =====================================================
 -- Mot de passe: admin123
 -- Le hash BCrypt ci-dessous correspond au mot de passe "admin123"
-INSERT INTO users (email, password, first_name, last_name, role, active) 
+INSERT INTO users (email, password, first_name, last_name, role, active)
 VALUES (
-  'admin@cva.tn', 
-  '$2a$10$Z3Gjc/epXL8BXKegPYYd2OvLAe/vBRFu9SkEM9.HJgKzOfuKobu1y', 
-  'Admin', 
-  'CVA', 
-  'ADMIN', 
+  'admin@cva.tn',
+  '$2a$10$Z3Gjc/epXL8BXKegPYYd2OvLAe/vBRFu9SkEM9.HJgKzOfuKobu1y',
+  'Admin',
+  'CVA',
+  'SUPERADMIN',
   true
 ) ON CONFLICT (email) DO NOTHING;
 

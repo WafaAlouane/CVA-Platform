@@ -77,7 +77,7 @@ export class ApiService {
       errorMessage = `Code: ${error.status}\nMessage: ${error.message}`;
     }
     
-    return throwError(() => new Error(errorMessage));
+    return throwError(new Error(errorMessage));
   }
 }
 

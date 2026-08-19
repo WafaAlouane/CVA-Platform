@@ -30,6 +30,10 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("User account is deactivated");
         }
 
+        if (user.getDeletedAt() != null) {
+            throw new UsernameNotFoundException("User account is deleted");
+        }
+
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),
                 user.getPassword(),

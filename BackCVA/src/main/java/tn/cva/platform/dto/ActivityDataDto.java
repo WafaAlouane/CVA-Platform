@@ -9,6 +9,7 @@ import tn.cva.platform.domain.enums.DataMethod;
 import tn.cva.platform.domain.enums.DataStatus;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,8 +55,11 @@ public class ActivityDataDto {
 
     private List<VentilationLineDto> ventilations = new ArrayList<>();
 
-    private List<InstallationBilanLineDto> installationBilan = new ArrayList<>();
 
     private Long createdById;
     private String createdByName;
+
+    private Long validatedById;
+    private String validatedByName;
+    private LocalDateTime validatedAt;
 }

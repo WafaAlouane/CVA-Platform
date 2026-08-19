@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Campaign, CampaignStatus } from '../../../@core/models/campaign.model';
+import { Campaign } from '../../../@core/models/campaign.model';
 import { CampaignService } from '../../../@core/services/domain/campaign.service';
 import { NbToastrService } from '@nebular/theme';
 
@@ -10,13 +10,15 @@ import { NbToastrService } from '@nebular/theme';
 })
 export class CampaignsComponent implements OnInit {
   campaigns: Campaign[] = [];
+  filteredCampaigns: Campaign[] = [];
   loading = false;
   showForm = false;
   editingId: number | null = null;
   formData: Partial<Campaign> = {};
 
-  CampaignStatus = CampaignStatus; // expose enum to template
-  statuses = Object.values(CampaignStatus);
+  readonly ALL_YEARS = '' as const;
+  selectedYear: number | '' = this.ALL_YEARS;
+  availableYears: number[] = [];
 
   constructor(
     private campaignService: CampaignService,
@@ -32,6 +34,8 @@ export class CampaignsComponent implements OnInit {
     this.campaignService.findAll().subscribe({
       next: (data) => {
         this.campaigns = data;
+        this.availableYears = Array.from(new Set(data.map(c => c.year))).sort((a, b) => b - a);
+        this.applyYearFilter();
         this.loading = false;
       },
       error: (error) => {
@@ -41,13 +45,23 @@ export class CampaignsComponent implements OnInit {
     });
   }
 
+  applyYearFilter(): void {
+    this.filteredCampaigns = this.selectedYear === this.ALL_YEARS
+      ? this.campaigns
+      : this.campaigns.filter(c => c.year === this.selectedYear);
+  }
+
+  onYearFilterChange(): void {
+    this.applyYearFilter();
+  }
+
   openForm(campaign?: Campaign): void {
     if (campaign) {
       this.editingId = campaign.id;
       this.formData = { ...campaign };
     } else {
       this.editingId = null;
-      this.formData = { year: new Date().getFullYear(), name: '', status: CampaignStatus.DRAFT, description: '' };
+      this.formData = { year: new Date().getFullYear(), name: '', description: '' };
     }
     this.showForm = true;
   }
@@ -90,17 +104,5 @@ export class CampaignsComponent implements OnInit {
         error: (error) => this.toastrService.danger(error.message, 'Erreur')
       });
     }
-  }
-
-  getStatusClass(status: string): string {
-    const statusMap: { [key: string]: string } = {
-      DRAFT: 'warning',
-      SUBMITTED: 'info',
-      UNDER_REVIEW: 'primary',
-      VALIDATED: 'success',
-      REJECTED: 'danger',
-      OFFICIAL: 'success'
-    };
-    return statusMap[status] || 'basic';
   }
 }

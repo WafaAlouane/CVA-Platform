@@ -20,4 +20,6 @@ public interface CampaignRepository extends JpaRepository<Campaign, Long> {
     List<Campaign> findAllOrderByYearDesc();
     
     boolean existsByYear(Integer year);
+
+    long countByStatusNot(CampaignStatus status);
 }

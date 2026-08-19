@@ -1,3 +1,202 @@
+// ── Workflow styles ─────────────────────────────────────────────────────────
+
+@keyframes highlight-fade {
+  0% { background: rgba(255, 193, 7, 0.5); }
+  100% { background: rgba(255, 193, 7, 0.18); }
+}
+
+.existing-data-section {
+  margin-bottom: 8px;
+}
+
+.section-title-sm {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #004577;
+  margin-bottom: 12px;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 16px 0 20px;
+}
+
+.workflow-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+
+  .row-highlighted {
+    background: rgba(255, 193, 7, 0.18);
+    animation: highlight-fade 2.5s ease-out;
+  }
+
+  th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+    color: #334155;
+  }
+
+  tr:hover td { background: #f8fffe; }
+}
+
+.fw-600 { font-weight: 600; }
+.text-muted { color: #94a3b8; font-size: 0.82rem; }
+
+.actions-cell {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+// ── Badges statut ────────────────────────────────────────────────────────────
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+
+  &.status-draft      { background: #f1f5f9;              color: #64748b; }
+  &.status-submitted  { background: rgba(59,130,246,0.12); color: #1d4ed8; }
+  &.status-validated  { background: rgba(34,197,94,0.12);  color: #15803d; }
+  &.status-rejected   { background: rgba(239,68,68,0.1);   color: #dc2626; }
+}
+
+// ── Modals workflow ──────────────────────────────────────────────────────────
+
+.wf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 69, 119, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.wf-modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 24px 60px rgba(0, 69, 119, 0.2);
+  overflow: hidden;
+}
+
+.wf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid #f1f5f9;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #004577;
+  }
+}
+
+.wf-modal-close {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  &:hover { color: #ef4444; background: rgba(239,68,68,0.08); }
+}
+
+.wf-modal-body {
+  padding: 18px 24px;
+
+  .form-group {
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+.wf-flux-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #004577;
+  background: #f0f9ff;
+  border-left: 3px solid #006699;
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 16px;
+}
+
+.wf-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #c8d6e5;
+  border-radius: 6px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: #006699;
+    box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.15);
+  }
+}
+
+.wf-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 24px 18px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.required { color: #dc2626; }
+
+.field-hint {
+  font-size: 0.75rem;
+  color: #dc2626;
+  margin-top: 4px;
+  display: block;
+}
+
+// ── Original styles ──────────────────────────────────────────────────────────
+
 /* styles inspirés du html de spécification L0->L4 */
 .campagne-info {
   background: #f0f9ff;
@@ -44,11 +243,11 @@
   color: #1e293b;
   margin-bottom: 16px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .ventilation-summary {
-  background: #f8fafc;
+  background: #f9f9f9;
   padding: 16px;
   border-radius: 6px;
   margin: 20px 0;
@@ -85,7 +284,7 @@
 
   &.coherence-valid {
     background: #dcfce7;
-    border: 1px solid #bbf7d0;
+    border: 1px solid #e0e0e0;
     color: #166534;
   }
   &.coherence-warning {
@@ -105,7 +304,7 @@ nb-tabset {
 }
 
 .table {
-  th { background-color: #f8fafc; font-weight: 600; }
+  th { background-color: #f9f9f9; font-weight: 600; }
   td { vertical-align: middle; }
 }
 
@@ -115,5 +314,6 @@ nb-tabset {
   align-items: center;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e0e0e0;
 }
+

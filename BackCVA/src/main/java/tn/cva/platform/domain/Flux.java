@@ -69,7 +69,7 @@ public class Flux {
      * that sum to valueL0 within tolerance.
      */
     @Column(name = "requires_l1", nullable = false)
-    private boolean requiresL1 = false;
+    private boolean requiresL1 = true;
 
     /**
      * Whether economic sector breakdown (L2) is required for this flux.
@@ -77,7 +77,7 @@ public class Flux {
      * that sum to valueL0 within tolerance.
      */
     @Column(name = "requires_l2", nullable = false)
-    private boolean requiresL2 = false;
+    private boolean requiresL2 = true;
 
     /**
      * Whether technology breakdown (L3) is required for this flux.
@@ -85,14 +85,8 @@ public class Flux {
      * that sum to valueL0 within tolerance.
      */
     @Column(name = "requires_l3", nullable = false)
-    private boolean requiresL3 = false;
+    private boolean requiresL3 = true;
 
-    /**
-     * Whether installation/site breakdown (L4) is required for this flux.
-     * Reserved for future use when Site/Installation entity is implemented.
-     */
-    @Column(name = "requires_l4", nullable = false)
-    private boolean requiresL4 = false;
 
     @CreatedDate
     @Column(nullable = false, updatable = false)

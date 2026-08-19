@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "seriesLabel": "Référence sectorielle mondiale (Our World in Data / Kaggle CO2 dataset)",
+    "unit": "part des émissions mondiales (%)",
+    "note": "Cette série représente une part réelle d'émissions de CO2 par secteur IPCC, à titre de référence indicative. Elle n'a PAS la même unité que la répartition de l'utilisateur (qui est un comptage de déclarations) et ne doit pas être comparée directement point par point.",
+    "source": "Our World in Data - CO2 and Greenhouse Gas Emissions dataset (Kaggle mirror)",
+    "year": 2023
+  },
+  "sectors": [
+    { "ipccSectorCode": "1", "ipccSectorName": "Énergie", "referenceEmissionSharePercent": 73.2 },
+    { "ipccSectorCode": "2", "ipccSectorName": "Procédés industriels (IPPU)", "referenceEmissionSharePercent": 5.2 },
+    { "ipccSectorCode": "3", "ipccSectorName": "Agriculture", "referenceEmissionSharePercent": 11.8 },
+    { "ipccSectorCode": "4", "ipccSectorName": "UTCATF (LULUCF)", "referenceEmissionSharePercent": 3.3 },
+    { "ipccSectorCode": "5", "ipccSectorName": "Déchets", "referenceEmissionSharePercent": 3.2 }
+  ]
+}

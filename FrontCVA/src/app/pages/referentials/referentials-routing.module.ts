@@ -9,7 +9,7 @@ import { TerritoriesComponent } from './territories/territories.component';
 
 const routes: Routes = [
   { path: 'campaigns',     component: CampaignsComponent },
-  { path: 'campaigns/:id/activity-data', component: ActivityDataFormComponent },
+  { path: 'campaigns/:id/activity-data', component: ActivityDataFormComponent, data: { backTo: '/pages/referentials/campaigns' } },
   { path: 'flux',          component: FluxComponent },
   { path: 'sectors',       component: SectorsComponent },
   { path: 'technologies',  component: TechnologiesComponent },

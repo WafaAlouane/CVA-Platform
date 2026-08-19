@@ -23,31 +23,18 @@
           <th>Nom</th>
           <th>Secteur IPCC</th>
           <th>Unité</th>
-          <th>Ventilations requises</th>
           <th class="text-right">Actions</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let flux of fluxList">
-          <td><nb-badge text="{{ flux.code }}" status="warning"></nb-badge></td>
+          <td><span class="badge-inline badge-warning">{{ flux.code }}</span></td>
           <td><strong>{{ flux.name }}</strong></td>
           <td>
-            <nb-badge *ngIf="flux.ipccSectorCode" text="{{ flux.ipccSectorCode }}" status="primary"></nb-badge>
+            <span *ngIf="flux.ipccSectorCode" class="badge-inline badge-primary">{{ flux.ipccSectorCode }}</span>
             <span *ngIf="flux.ipccSectorName" class="ml-1 small text-muted">{{ flux.ipccSectorName }}</span>
           </td>
           <td><strong>{{ flux.unit }}</strong></td>
-          <td>
-            <nb-badge *ngIf="flux.requiresL1" text="L1" status="info" class="mr-1" 
-                      nbTooltip="Ventilation territoriale requise"></nb-badge>
-            <nb-badge *ngIf="flux.requiresL2" text="L2" status="success" class="mr-1"
-                      nbTooltip="Ventilation sectorielle requise"></nb-badge>
-            <nb-badge *ngIf="flux.requiresL3" text="L3" status="warning" class="mr-1"
-                      nbTooltip="Ventilation technologique requise"></nb-badge>
-            <nb-badge *ngIf="flux.requiresL4" text="L4" status="danger"
-                      nbTooltip="Ventilation par installation requise"></nb-badge>
-            <span *ngIf="!flux.requiresL1 && !flux.requiresL2 && !flux.requiresL3 && !flux.requiresL4" 
-                  class="text-muted small">Aucune</span>
-          </td>
           <td class="text-right">
             <button nbButton ghost status="primary" size="tiny" (click)="openForm(flux)" nbTooltip="Modifier">
               <nb-icon icon="edit-outline"></nb-icon>
@@ -99,26 +86,6 @@
           <label class="label">Description</label>
           <input type="text" nbInput fullWidth [(ngModel)]="formData.description" 
                  placeholder="Description du flux">
-        </div>
-      </div>
-
-      <div class="row mt-3">
-        <div class="col-12">
-          <label class="label">Ventilations requises</label>
-          <div class="d-flex flex-wrap ventilation-options">
-            <nb-checkbox [(ngModel)]="formData.requiresL1">
-              <strong>L1</strong> - Ventilation territoriale (Régions/Communes)
-            </nb-checkbox>
-            <nb-checkbox [(ngModel)]="formData.requiresL2">
-              <strong>L2</strong> - Ventilation sectorielle (Industrie, Transport, etc.)
-            </nb-checkbox>
-            <nb-checkbox [(ngModel)]="formData.requiresL3">
-              <strong>L3</strong> - Ventilation technologique (CC, PV, Éolien, etc.)
-            </nb-checkbox>
-            <nb-checkbox [(ngModel)]="formData.requiresL4">
-              <strong>L4</strong> - Bilan par installation
-            </nb-checkbox>
-          </div>
         </div>
       </div>
 

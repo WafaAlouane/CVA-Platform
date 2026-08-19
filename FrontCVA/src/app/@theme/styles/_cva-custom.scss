@@ -2,16 +2,16 @@
 // Color Palette: Natural Blue-Green
 
 // Primary Blue & Green palette (calm & professional)
-$cva-blue-dark: #0c2340;
-$cva-blue: #1d6fa4;
+$cva-blue-dark: #004577;
+$cva-blue: #19497c;
 $cva-blue-light: #38bdf8;
 $cva-green-dark: #166534;
-$cva-green: #16a34a;
-$cva-green-light: #22c55e;
+$cva-green: #006699;
+$cva-green-light: #2a8f83;
 
 // Light backgrounds (calm & eye-friendly)
 $cva-bg-primary: #ffffff;      // White
-$cva-bg-secondary: #f8fafc;    // Very light gray
+$cva-bg-secondary: #f9f9f9;    // Very light gray
 $cva-bg-tertiary: #f1f5f9;     // Light gray
 
 // Text colors for light theme
@@ -20,28 +20,41 @@ $cva-text-secondary: #475569;
 $cva-text-muted: #94a3b8;
 
 // Status colors
-$cva-status-draft: #fbbf24;
-$cva-status-submitted: #3b82f6;
-$cva-status-validated: #10b981;
-$cva-status-danger: #ef4444;
+$cva-status-draft: #ff9800;
+$cva-status-submitted: #2196f3;
+$cva-status-validated: #4caf50;
+$cva-status-danger: #f44336;
 
 // Borders & effects
-$cva-border: #e2e8f0;
-$cva-border-light: #cbd5e1;
-$cva-border-hover: rgba(22, 163, 74, 0.2);
-$cva-shadow-primary: 0 4px 20px rgba(22, 163, 74, 0.10);
+$cva-border: #e0e0e0;
+$cva-border-light: #e0e0e0;
+$cva-border-hover: rgba(0, 102, 153, 0.2);
+$cva-shadow-primary: 0 4px 20px rgba(0, 102, 153, 0.10);
 $cva-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
 
 // Gradients for light theme
-$cva-gradient-header: linear-gradient(90deg, #eff6ff 0%, rgba(22, 163, 74, 0.05) 50%, #f0fdf4 100%);
+$cva-gradient-header: linear-gradient(90deg, #eff6ff 0%, rgba(0, 102, 153, 0.05) 50%, #f9f9f9 100%);
 $cva-gradient-accent-bar: linear-gradient(135deg, $cva-blue-dark 0%, $cva-green 100%);
+
+// Brand gradient — single source of truth, must stay in sync with the
+// `header-background-color` / `menu-item-active-background-color` tokens in
+// themes.scss and `menuItemActiveBackgroundColor` in theme.cva-light.ts.
+// Blue/teal family only (#006699), never green.
+$cva-brand-gradient-stops: #1f5f8b 0%, #1e6f8f 35%, #1f7f8a 60%, #2a8f83 80%, #3aa08a 100%;
+$cva-brand-gradient: linear-gradient(135deg, $cva-brand-gradient-stops);
+$cva-brand-gradient-vertical: linear-gradient(180deg, $cva-brand-gradient-stops);
+
+// Sidebar-only variant: first 4 stops of the same brand gradient, dropping
+// the 5th (#3aa08a) which reads as too dominant/green over a tall vertical
+// surface. Header keeps all 5 stops via $cva-brand-gradient, unchanged.
+$cva-sidebar-gradient-vertical: linear-gradient(180deg, #1f5f8b 0%, #1e6f8f 35%, #1f7f8a 60%, #2a8f83 80%);
 
 // ========== MAIN LAYOUT BACKGROUND (GRADIENT) ==========
 nb-layout .layout {
   background:
-    radial-gradient(ellipse at top left,    rgba(22,163,74,0.10) 0%, transparent 45%),
-    radial-gradient(ellipse at top right,   rgba(29,111,164,0.08) 0%, transparent 45%),
-    radial-gradient(ellipse at bottom right,rgba(12,35,64,0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at top left,    rgba(0, 102, 153, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at top right,   rgba(25, 73, 124, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at bottom right,rgba(0, 69, 119, 0.07) 0%, transparent 45%),
     radial-gradient(ellipse at bottom left, rgba(34,197,94,0.06) 0%, transparent 45%),
     linear-gradient(160deg, #edf7f1 0%, #e6f3fb 35%, #eef8f2 65%, #e8eefb 100%) !important;
   min-height: 100vh;
@@ -50,26 +63,23 @@ nb-layout .layout {
 nb-layout-column,
 .content-area {
   background:
-    radial-gradient(ellipse at top left,    rgba(22,163,74,0.10) 0%, transparent 45%),
-    radial-gradient(ellipse at top right,   rgba(29,111,164,0.08) 0%, transparent 45%),
-    radial-gradient(ellipse at bottom right,rgba(12,35,64,0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at top left,    rgba(0, 102, 153, 0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at top right,   rgba(25, 73, 124, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at bottom right,rgba(0, 69, 119, 0.07) 0%, transparent 45%),
     radial-gradient(ellipse at bottom left, rgba(34,197,94,0.06) 0%, transparent 45%),
     linear-gradient(160deg, #edf7f1 0%, #e6f3fb 35%, #eef8f2 65%, #e8eefb 100%) !important;
   min-height: 100vh;
 }
 
-// ── SIDEBAR FOND ──
+// ── SIDEBAR FOND ── (first 4 stops of the brand gradient, vertical —
+// same hex values as the header, no new hues)
+$cva-sidebar-active-gradient: $cva-brand-gradient;
+
 nb-sidebar,
 nb-sidebar .scrollable {
-  background: linear-gradient(
-    160deg,
-    #edfaf3 0%,
-    #e8f4fb 40%,
-    #eaf0fb 70%,
-    #e6eeff 100%
-  ) !important;
-  border-right: 1px solid #d0e8f5 !important;
-  box-shadow: 3px 0 20px rgba(12,35,64,0.09) !important;
+  background: $cva-sidebar-gradient-vertical !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 3px 0 20px rgba(0, 20, 30, 0.18) !important;
 }
 
 nb-sidebar .main-container {
@@ -85,10 +95,15 @@ nb-sidebar nb-user,
   background: transparent !important;
 }
 
+// ── USER AVATAR HEADER (retire le border-bottom global de nb-user, ligne 699) ──
+.header-container nb-user {
+  border-bottom: none;
+}
+
 // ── SIDEBAR SCROLLBAR ──
 nb-sidebar ::-webkit-scrollbar { width: 3px !important; }
 nb-sidebar ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#0c2340, #16a34a) !important;
+  background: rgba(255, 255, 255, 0.35) !important;
   border-radius: 3px !important;
 }
 nb-sidebar ::-webkit-scrollbar-track {
@@ -99,9 +114,19 @@ nb-sidebar ::-webkit-scrollbar-track {
 nb-menu {
   background: transparent !important;
 
-  // Supprimer icônes
+  // Icônes visibles, teinte claire sur fond sombre
   .menu-icon,
-  nb-icon { display: none !important; }
+  nb-icon {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 1.15rem !important;
+  }
+
+  // Chevron d'expansion (Référentiels / Administration)
+  .expand-state {
+    margin-left: auto !important;
+    font-size: 1rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
 
   // Supprimer séparateurs entre items
   .menu-item {
@@ -109,96 +134,51 @@ nb-menu {
     border-top: none !important;
   }
 
-  // ── ITEM BASE ──
-  .menu-item > a {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 10px 16px !important;
-    margin: 2px 10px !important;
-    border-radius: 10px !important;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    color: #0c2340 !important;
-    transition: all 0.2s ease !important;
-    border-left: 3px solid transparent !important;
-    border-bottom: none !important;
-    text-decoration: none !important;
+  // ── EN-TÊTE DE SECTION (Référentiels / Administration : items avec enfants, niveau racine) ──
+  > ul.menu-items > .menu-item > a[aria-expanded] {
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    margin-top: 10px !important;
 
-    &::before {
-      content: '' !important;
-      width: 7px !important;
-      height: 7px !important;
-      border-radius: 50% !important;
-      background: #cbd5e1 !important;
-      flex-shrink: 0 !important;
-      transition: all 0.25s ease !important;
-    }
+    .menu-icon, nb-icon:not(.expand-state) { color: rgba(255, 255, 255, 0.55) !important; font-size: 1rem !important; }
 
     &:hover {
-      background: rgba(22,163,74,0.07) !important;
-      color: #166534 !important;
-      padding-left: 14px !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: rgba(255, 255, 255, 0.85) !important;
 
-      &::before {
-        background: #16a34a !important;
-        transform: scale(1.3) !important;
-      }
+      .menu-icon, nb-icon:not(.expand-state) { color: rgba(255, 255, 255, 0.85) !important; }
     }
   }
 
-  // ── SOUS-ITEMS (indentation) ──
-  .menu-item .menu-item > a {
-    padding-left: 28px !important;
-    font-size: 0.84rem !important;
-    color: #1d6fa4 !important;
-
-    &::before {
-      width: 5px !important;
-      height: 5px !important;
-      background: #e2e8f0 !important;
-    }
-  }
-
-  // ── PARENT ACTIF ──
-  .menu-item.active > a {
-    background: linear-gradient(
-      135deg,
-      rgba(12,35,64,0.06) 0%,
-      rgba(22,163,74,0.08) 100%
-    ) !important;
-    color: #0c2340 !important;
-    font-weight: 700 !important;
-    border-left: 3px solid #0c2340 !important;
-    margin-left: 10px !important;
-    padding-left: 13px !important;
-
-    &::before {
-      background: #0c2340 !important;
-      width: 8px !important;
-      height: 8px !important;
-      box-shadow: 0 0 0 3px rgba(12,35,64,0.12) !important;
-    }
-  }
-
-  // ── SOUS-ITEM ACTIF ──
+  // ── SOUS-ITEM ACTIF (fond nettement plus clair/contrasté) ──
   .menu-item .menu-item.active > a {
-    background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
-    color: #166534 !important;
+    background: $cva-sidebar-active-gradient !important;
+    color: #ffffff !important;
     font-weight: 700 !important;
-    border-left: 3px solid #16a34a !important;
+    border-left: 3px solid #ffffff !important;
     margin-left: 10px !important;
-    padding-left: 23px !important;
+    padding-left: 27px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
 
-    &::before {
-      background: #16a34a !important;
-      box-shadow: 0 0 0 3px rgba(22,163,74,0.15) !important;
-    }
+    .menu-icon, nb-icon { color: #ffffff !important; }
+  }
+
+  // ── ITEM RACINE ACTIF SANS ENFANTS (ex: Dashboard) ──
+  > ul.menu-items > .menu-item.active > a:not([aria-expanded]) {
+    background: $cva-sidebar-active-gradient !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+
+    .menu-icon, nb-icon { color: #ffffff !important; }
   }
 
   // ── SECTION LABEL (FEATURES, etc.) ──
   .menu-group {
-    border-top: 1px solid #f1f5f9 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
     margin-top: 8px !important;
     display: flex !important;
     align-items: center !important;
@@ -209,10 +189,69 @@ nb-menu {
       font-weight: 800 !important;
       letter-spacing: 0.12em !important;
       text-transform: uppercase !important;
-      color: #94a3b8 !important;
+      color: rgba(255, 255, 255, 0.55) !important;
       padding: 16px 20px 5px !important;
       display: block !important;
     }
+  }
+}
+
+// ── ITEM BASE (feuilles : Dashboard, et tous les sous-items) — état étendu uniquement ──
+// Sorti du bloc `nb-menu { }` : nb-sidebar est l'ancêtre réel de nb-menu dans le DOM
+// (<nb-sidebar><nb-menu>...), pas l'inverse — nesting sous `nb-menu {}` compilait
+// à tort "nb-menu nb-sidebar:not(.compacted) ...", qui ne matchait jamais rien.
+nb-sidebar:not(.compacted) nb-menu .menu-item > a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 16px !important;
+  margin: 2px 10px !important;
+  border-radius: 10px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  transition: all 0.2s ease !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: none !important;
+  text-decoration: none !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+
+    .menu-icon, nb-icon { color: #ffffff !important; }
+  }
+}
+
+// ── SOUS-ITEMS (indentation sous la section) ──
+// Doit rester plus spécifique que la règle "ITEM BASE" ci-dessus (un .menu-item
+// de plus) pour continuer à gagner sur elle et garder 0.75 (au lieu de 0.82).
+nb-sidebar:not(.compacted) nb-menu .menu-item .menu-item > a {
+  padding-left: 30px !important;
+  font-size: 0.84rem !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+// ── ITEM BASE — état compact : icône seule, centrée, sans texte ──
+nb-sidebar.compacted nb-menu .menu-item > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px !important;
+  gap: 0 !important;
+  margin: 2px 6px !important;
+  border-radius: 10px !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  transition: all 0.2s ease !important;
+  border-left: 3px solid transparent !important;
+  border-bottom: none !important;
+  text-decoration: none !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+
+    .menu-icon, nb-icon { color: #ffffff !important; }
   }
 }
 
@@ -220,14 +259,14 @@ nb-menu {
 nb-card {
   background: #ffffff !important;
   border-radius: 18px !important;
-  box-shadow: 0 4px 24px rgba(22,163,74,0.08) !important;
+  box-shadow: 0 4px 24px rgba(0, 102, 153, 0.08) !important;
   color: $cva-text-primary !important;
-  border: 1.5px solid #e2e8f0 !important;
+  border: 1.5px solid #e0e0e0 !important;
   overflow: hidden !important;
   transition: all 0.2s ease;
   
   &:hover {
-    box-shadow: 0 8px 28px rgba(22,163,74,0.12) !important;
+    box-shadow: 0 8px 28px rgba(0, 102, 153, 0.12) !important;
   }
   
   nb-card-header {
@@ -275,48 +314,57 @@ nb-card {
 
 // Override header for CVA light branding
 nb-layout-header nav {
-  background: linear-gradient(
-    90deg,
-    rgba(29, 111, 164, 0.12),
-    rgba(22, 163, 74, 0.12)
-  ), rgba(255, 255, 255, 0.88) !important;
-  border-bottom: 1px solid $cva-border;
+  background: $cva-brand-gradient !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: $cva-shadow-card;
 
   .header-container {
-    padding: 10px 16px !important;
+    padding: 6px 16px !important;
   }
-  
+
   nb-user {
     .user-name {
-      color: $cva-text-primary !important;
+      color: #ffffff !important;
     }
   }
-  
+
   nb-icon {
-    color: $cva-blue !important;
+    color: #ffffff !important;
   }
-  
+
   .header-container .logo-container {
     a {
-      color: $cva-text-primary !important;
+      color: #ffffff !important;
+      display: flex;
+      align-items: center;
     }
-    
+
+    .logo-image {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      padding: 2px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      max-height: 34px;
+      width: auto;
+    }
+
     .sidebar-toggle {
-      color: $cva-blue !important;
-      
+      color: #ffffff !important;
+
       nb-icon {
-        color: $cva-blue !important;
+        color: #ffffff !important;
+        font-size: 1.5rem;
       }
     }
   }
-  
+
   nb-actions {
     nb-icon {
-      color: $cva-blue !important;
+      color: #ffffff !important;
     }
   }
-  
+
   nb-select button {
     background: $cva-bg-secondary !important;
     color: $cva-text-primary !important;
@@ -341,18 +389,18 @@ nb-layout-header nav {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #0c2340, #16a34a);
+    background: linear-gradient(135deg, #004577, #006699);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
-    box-shadow: 0 4px 14px rgba(12,35,64,0.22);
+    box-shadow: 0 4px 14px rgba(0, 69, 119, 0.22);
   }
 
   .page-title {
     font-size: 1.25rem;
     font-weight: 900;
-    color: #0c2340;
+    color: #004577;
     line-height: 1.2;
   }
 
@@ -365,18 +413,18 @@ nb-layout-header nav {
   .btn-ajouter {
     padding: 10px 22px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #0c2340, #1d6fa4, #16a34a);
+    background: linear-gradient(135deg, #004577, #19497c, #006699);
     color: white;
     font-size: 0.88rem;
     font-weight: 700;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(12,35,64,0.25);
+    box-shadow: 0 4px 16px rgba(0, 69, 119, 0.25);
     transition: all 0.25s;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 7px 22px rgba(12,35,64,0.32);
+      box-shadow: 0 7px 22px rgba(0, 69, 119, 0.32);
     }
   }
 }
@@ -427,7 +475,7 @@ nb-layout-header nav {
   &:hover {
     opacity: 0.9;
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(12, 35, 64, 0.15);
+    box-shadow: 0 6px 16px rgba(0, 69, 119, 0.15);
   }
 }
 
@@ -505,11 +553,11 @@ button.btn-primary, .btn-primary {
   width: 100%;
 
   th {
-    background: linear-gradient(135deg, #f0fdf4, #f0f9ff);
+    background: linear-gradient(135deg, #f9f9f9, #f0f9ff);
     font-weight: 800;
-    color: #0c2340;
+    color: #004577;
     padding: 13px 18px;
-    border-bottom: 2px solid #bbf7d0;
+    border-bottom: 2px solid #e0e0e0;
     text-transform: uppercase;
     font-size: 0.68rem;
     letter-spacing: 0.10em;
@@ -524,7 +572,7 @@ button.btn-primary, .btn-primary {
   }
 
   tbody tr:nth-child(even) td { background: #fafffe; }
-  tr:hover td { background: linear-gradient(135deg, #f0fdf4, #f0f9ff); }
+  tr:hover td { background: linear-gradient(135deg, #f9f9f9, #f0f9ff); }
 }
 
 // Global table styling for all tables - light theme
@@ -533,11 +581,11 @@ table.table, .nb-table {
   border-collapse: collapse;
 
   thead th {
-    background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
-    color: #0c2340 !important;
+    background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important;
+    color: #004577 !important;
     font-weight: 800;
     padding: 13px 18px;
-    border-bottom: 2px solid #bbf7d0 !important;
+    border-bottom: 2px solid #e0e0e0 !important;
     text-transform: uppercase;
     font-size: 0.68rem;
     letter-spacing: 0.10em;
@@ -556,7 +604,7 @@ table.table, .nb-table {
 
   tbody tr {
     transition: all 0.2s ease;
-    &:hover td { background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important; }
+    &:hover td { background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important; }
   }
 }
 
@@ -564,10 +612,10 @@ table.table, .nb-table {
 ng2-smart-table {
   .ng2-smart-table {
     thead tr th {
-      background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
-      color: #0c2340 !important;
+      background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important;
+      color: #004577 !important;
       font-weight: 800;
-      border-bottom: 2px solid #bbf7d0 !important;
+      border-bottom: 2px solid #e0e0e0 !important;
       text-transform: uppercase;
       font-size: 0.68rem;
       letter-spacing: 0.10em;
@@ -586,7 +634,7 @@ ng2-smart-table {
     tbody tr:nth-child(even) td { background: #fafffe; }
 
     tbody tr:hover td {
-      background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
+      background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important;
     }
 
     .ng2-smart-actions a {
@@ -601,7 +649,7 @@ ng2-smart-table {
       color: $cva-text-primary;
       &:focus {
         border-color: $cva-green;
-        box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+        box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.15);
       }
     }
   }
@@ -704,13 +752,13 @@ nb-user {
   color: #ffffff !important;
   
   &:hover {
-    background: rgba(22, 163, 74, 0.8) !important;
+    background: rgba(0, 102, 153, 0.8) !important;
   }
 }
 
 button.btn-primary, .btn-primary {
-  background-color: #0c2340 !important;
-  border-color: #0c2340 !important;
+  background-color: #004577 !important;
+  border-color: #004577 !important;
   color: #ffffff !important;
   
   &:hover {
@@ -775,11 +823,11 @@ button.btn-primary, .btn-primary {
   width: 100%;
   
   th {
-    background: #f0fdf4;
+    background: #f9f9f9;
     font-weight: 700;
-    color: #0c2340;
+    color: #004577;
     padding: 1rem;
-    border-bottom: 2px solid #bbf7d0;
+    border-bottom: 2px solid #e0e0e0;
     text-transform: uppercase;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -797,7 +845,7 @@ button.btn-primary, .btn-primary {
   }
   
   tr:hover td {
-    background: #f0fdf4;
+    background: #f9f9f9;
   }
 }
 
@@ -807,11 +855,11 @@ table.table, .nb-table {
   border-collapse: collapse;
   
   thead th {
-    background: #f0fdf4 !important;
-    color: #0c2340 !important;
+    background: #f9f9f9 !important;
+    color: #004577 !important;
     font-weight: 700;
     padding: 0.875rem 1rem;
-    border-bottom: 2px solid #bbf7d0 !important;
+    border-bottom: 2px solid #e0e0e0 !important;
     text-transform: uppercase;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -833,7 +881,7 @@ table.table, .nb-table {
     transition: all 0.2s ease;
     
     &:hover {
-      background: #f0fdf4 !important;
+      background: #f9f9f9 !important;
     }
   }
 }
@@ -842,10 +890,10 @@ table.table, .nb-table {
 ng2-smart-table {
   .ng2-smart-table {
     thead tr th {
-      background: #f0fdf4 !important;
-      color: #0c2340 !important;
+      background: #f9f9f9 !important;
+      color: #004577 !important;
       font-weight: 700;
-      border-bottom: 2px solid #bbf7d0 !important;
+      border-bottom: 2px solid #e0e0e0 !important;
       text-transform: uppercase;
       font-size: 0.75rem;
       letter-spacing: 0.05em;
@@ -863,7 +911,7 @@ ng2-smart-table {
     }
     
     tbody tr:hover {
-      background: #f0fdf4 !important;
+      background: #f9f9f9 !important;
     }
     
     .ng2-smart-actions {
@@ -884,7 +932,7 @@ ng2-smart-table {
       
       &:focus {
         border-color: $cva-green;
-        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.15);
       }
     }
   }
@@ -909,7 +957,7 @@ input, select, textarea {
   
   &:focus {
     border-color: $cva-green !important;
-    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12) !important;
+    box-shadow: 0 0 0 3px rgba(0, 102, 153, 0.12) !important;
     background: #ffffff !important;
     outline: none !important;
   }
@@ -929,7 +977,7 @@ nb-select, nb-input, nb-checkbox, nb-radio {
 
 // Labels - light theme (override)
 label {
-  color: #0c2340 !important;
+  color: #004577 !important;
   font-weight: 600;
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -950,18 +998,18 @@ label {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #0c2340 0%, #16a34a 100%);
+  background: linear-gradient(135deg, #004577 0%, #006699 100%);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #16a34a 0%, #0c2340 100%);
+  background: linear-gradient(135deg, #006699 0%, #004577 100%);
 }
 
 // --- Button Primary Gradient (filled only, not ghost/outline) ---
 button[nbButton][status="primary"].appearance-filled,
 button[nbButton][status="primary"].appearance-hero,
 .appearance-filled[status="primary"] {
-  background: linear-gradient(135deg, #0c2340 0%, #1d6fa4 50%, #16a34a 100%) !important;
+  background: linear-gradient(135deg, #004577 0%, #19497c 50%, #006699 100%) !important;
   border-color: transparent !important;
   color: #ffffff !important;
   font-weight: 600;
@@ -970,7 +1018,7 @@ button[nbButton][status="primary"].appearance-hero,
   &:hover {
     opacity: 0.9;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(12, 35, 64, 0.2);
+    box-shadow: 0 6px 18px rgba(0, 69, 119, 0.2);
   }
 }
 
@@ -978,9 +1026,9 @@ button[nbButton][status="primary"].appearance-hero,
 // Validé / Actif
 .status-valid, .badge-actif, .status-validated, .badge-valide, .status-valide {
   display: inline-block;
-  background: #f0fdf4 !important;
+  background: #f9f9f9 !important;
   color: #166534 !important;
-  border: 1.5px solid #bbf7d0 !important;
+  border: 1.5px solid #e0e0e0 !important;
   padding: 4px 12px !important;
   border-radius: 50px !important;
   font-size: 0.74rem !important;
@@ -1003,7 +1051,7 @@ button[nbButton][status="primary"].appearance-hero,
 .status-pending, .badge-soumis, .status-submitted, .status-soumis {
   display: inline-block;
   background: #f0f9ff !important;
-  color: #0c2340 !important;
+  color: #004577 !important;
   border: 1.5px solid #bae6fd !important;
   padding: 4px 12px !important;
   border-radius: 50px !important;
@@ -1014,7 +1062,7 @@ button[nbButton][status="primary"].appearance-hero,
 // --- Campaign Header (light) ---
 .campaign-header,
 .campaign-info-header {
-  background: linear-gradient(135deg, #0c2340 0%, #1d6fa4 60%, #16a34a 100%) !important;
+  background: linear-gradient(135deg, #004577 0%, #19497c 60%, #006699 100%) !important;
   color: #ffffff !important;
   border-bottom: none !important;
 
@@ -1087,14 +1135,14 @@ nb-tabset {
 nb-tree-grid [nbTreeGridHeaderRow] th,
 ::ng-deep [nbTreeGridHeaderRow] th,
 ::ng-deep nb-tree-grid-header-row th {
-  background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
-  color: #0c2340 !important;
+  background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important;
+  color: #004577 !important;
   font-size: 0.68rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.10em !important;
   text-transform: uppercase !important;
   padding: 13px 18px !important;
-  border-bottom: 2px solid #bbf7d0 !important;
+  border-bottom: 2px solid #e0e0e0 !important;
 }
 
 // Cellules
@@ -1110,14 +1158,14 @@ nb-tree-grid [nbTreeGridRow] td,
 }
 
 ::ng-deep thead th {
-  background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
-  color: #0c2340 !important;
+  background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important;
+  color: #004577 !important;
   font-size: 0.68rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.10em !important;
   text-transform: uppercase !important;
   padding: 13px 18px !important;
-  border-bottom: 2px solid #bbf7d0 !important;
+  border-bottom: 2px solid #e0e0e0 !important;
 }
 
 // Lignes paires
@@ -1131,7 +1179,7 @@ nb-tree-grid [nbTreeGridRow]:nth-child(even) td,
 nb-tree-grid [nbTreeGridRow]:hover td,
 ::ng-deep [nbTreeGridRow]:hover td,
 ::ng-deep tbody tr:hover td {
-  background: linear-gradient(135deg, #f0fdf4, #f0f9ff) !important;
+  background: linear-gradient(135deg, #f9f9f9, #f0f9ff) !important;
   cursor: pointer;
 }
 
@@ -1145,7 +1193,7 @@ nb-tree-grid [nbTreeGridRow]:hover td,
   border-radius: 8px !important;
   background: #f0f9ff !important;
   border: 1.5px solid #bae6fd !important;
-  color: #1d6fa4 !important;
+  color: #19497c !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1154,7 +1202,7 @@ nb-tree-grid [nbTreeGridRow]:hover td,
   padding: 0 !important;
 
   &:hover {
-    background: #1d6fa4 !important;
+    background: #19497c !important;
     color: #ffffff !important;
   }
 }
@@ -1165,7 +1213,7 @@ nb-tree-grid [nbTreeGridRow]:hover td,
   border-radius: 8px !important;
   background: #fff1f1 !important;
   border: 1.5px solid #fecaca !important;
-  color: #ef4444 !important;
+  color: #f44336 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1174,9 +1222,32 @@ nb-tree-grid [nbTreeGridRow]:hover td,
   padding: 0 !important;
 
   &:hover {
-    background: #ef4444 !important;
+    background: #f44336 !important;
     color: #ffffff !important;
   }
+}
+
+// ═══════════════════════════════════════════════════
+//  INLINE BADGE SPANS — remplacent nb-badge standalone
+//  Usage : <span class="badge-inline badge-success">Texte</span>
+// ═══════════════════════════════════════════════════
+
+.badge-inline {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &.badge-success  { background: #f0fdf4; color: #166534; border: 1.5px solid #86efac; }
+  &.badge-danger   { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+  &.badge-warning  { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
+  &.badge-info     { background: #e0f2fe; color: #0369a1; border: 1.5px solid #bae6fd; }
+  &.badge-primary  { background: #eff6ff; color: #1e40af; border: 1.5px solid #bfdbfe; }
+  &.badge-basic    { background: #f1f5f9; color: #475569; border: 1.5px solid #e2e8f0; }
 }
 
 // ═══════════════════════════════════════════════════
@@ -1194,21 +1265,21 @@ nb-tree-grid [nbTreeGridRow]:hover td,
 
 // Énergie → navy
 .cb-energy {
-  background: rgba(12,35,64,0.08) !important;
-  color: #0c2340 !important;
-  border: 1.5px solid rgba(12,35,64,0.14) !important;
+  background: rgba(0, 69, 119, 0.08) !important;
+  color: #004577 !important;
+  border: 1.5px solid rgba(0, 69, 119, 0.14) !important;
 }
 // IPPU → bleu
 .cb-ippu {
-  background: rgba(29,111,164,0.09) !important;
-  color: #1d6fa4 !important;
-  border: 1.5px solid rgba(29,111,164,0.18) !important;
+  background: rgba(25, 73, 124, 0.09) !important;
+  color: #19497c !important;
+  border: 1.5px solid rgba(25, 73, 124, 0.18) !important;
 }
 // Agriculture → vert
 .cb-agri {
-  background: rgba(22,163,74,0.10) !important;
+  background: rgba(0, 102, 153, 0.10) !important;
   color: #166534 !important;
-  border: 1.5px solid rgba(22,163,74,0.22) !important;
+  border: 1.5px solid rgba(0, 102, 153, 0.22) !important;
 }
 // Déchets → ambre
 .cb-waste {

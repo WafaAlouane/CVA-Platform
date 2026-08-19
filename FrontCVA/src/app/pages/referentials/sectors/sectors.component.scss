@@ -1,9 +1,9 @@
 // CVA Light Theme Colors
-$cva-navy: #0c2340;
-$cva-green: #16a34a;
+$cva-navy: #004577;
+$cva-green: #006699;
 $cva-text-primary: #0f172a;
 $cva-text-secondary: #334155;
-$cva-border: #e2e8f0;
+$cva-border: #e0e0e0;
 
 .table {
   width: 100%;
@@ -16,9 +16,9 @@ $cva-border: #e2e8f0;
   
   th {
     font-weight: 700;
-    background: #f0fdf4;
+    background: #f9f9f9;
     color: $cva-navy;
-    border-bottom: 2px solid #bbf7d0;
+    border-bottom: 2px solid #e0e0e0;
     text-transform: uppercase;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -38,14 +38,14 @@ $cva-border: #e2e8f0;
     }
     
     &:hover td {
-      background: #f0fdf4;
+      background: #f9f9f9;
     }
   }
 }
 
 .form-container {
   padding: 1.25rem;
-  background: rgba(22, 163, 74, 0.05);
+  background: rgba(0, 102, 153, 0.05);
   border-radius: 8px;
   border-left: 4px solid $cva-green;
 }

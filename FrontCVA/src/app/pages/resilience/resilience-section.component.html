@@ -1,0 +1,148 @@
+<div class="resilience-page">
+  <header class="page-header">
+    <div class="header-main">
+      <h1>Résilience climatique — Tunisie</h1>
+      <nb-badge
+        *ngIf="!loading"
+        class="confidence-badge"
+        [ngClass]="'state-' + confidenceState"
+        [text]="confidenceLabel"
+        [status]="confidenceBadgeStatus"
+        [nbTooltip]="confidenceTooltip + ' — cliquer pour le détail'"
+        (click)="openConfidenceDetail($event)"
+      ></nb-badge>
+      <a
+        *ngIf="canEditNationalIndicators"
+        nbButton
+        outline
+        status="basic"
+        size="small"
+        class="indicators-link"
+        routerLink="/pages/resilience/national-indicators"
+      >
+        <nb-icon icon="edit-outline"></nb-icon>
+        Saisir les indicateurs nationaux
+      </a>
+    </div>
+    <p class="subtitle" *ngIf="!loading && hasForecast">
+      Basé sur {{ result?.years_available }} années de données ND-GAIN
+    </p>
+  </header>
+
+  <nb-spinner *ngIf="loading" status="primary" size="large"></nb-spinner>
+
+  <ng-container *ngIf="!loading">
+    <nb-card *ngIf="!hasForecast" class="unavailable-card">
+      <nb-card-body>
+        <p>{{ unavailableMessage }}</p>
+      </nb-card-body>
+    </nb-card>
+
+    <ng-container *ngIf="hasForecast">
+      <nb-card class="global-score-card">
+        <nb-card-body class="global-score-body">
+          <div class="global-score-value">
+            <div class="score-label">Score global ND-GAIN (t+1)</div>
+            <div class="score-number">
+              {{ globalScoreT1 | number:'1.0-0' }}<span class="score-scale">/100</span>
+            </div>
+          </div>
+          <div echarts [options]="globalChartOptions" class="global-chart"></div>
+        </nb-card-body>
+      </nb-card>
+
+      <div class="sector-grid">
+        <nb-card *ngFor="let sector of sectorCards" class="sector-card">
+          <nb-card-body>
+            <div class="sector-icon">
+              <nb-icon [icon]="sector.icon" pack="eva"></nb-icon>
+            </div>
+            <div class="sector-name">
+              {{ sector.label }}
+              <button
+                nbButton
+                ghost
+                size="tiny"
+                class="info-toggle-btn"
+                [nbTooltip]="sector.expanded ? 'Masquer le détail' : 'Que mesure ce secteur ?'"
+                (click)="toggleSectorDetail(sector)"
+                aria-label="Détail du secteur"
+              >
+                <nb-icon icon="info-outline"></nb-icon>
+              </button>
+            </div>
+            <div class="sector-score">
+              {{ sector.scoreT1 | number:'1.0-0' }}<span class="scale">/100</span>
+              <span class="status-dot" [ngClass]="'dot-' + sector.status"></span>
+            </div>
+            <div class="sector-message">{{ sector.message }}</div>
+
+            <div class="sector-detail" *ngIf="sector.expanded">
+              <p class="detail-description">{{ sector.description }}</p>
+              <ul class="detail-indicators">
+                <li *ngFor="let example of sector.indicatorExamples">{{ example }}</li>
+              </ul>
+
+              <div class="recommendations-block" *ngIf="sector.recommendations.length">
+                <div class="recommendations-label">
+                  <nb-icon icon="bulb-outline"></nb-icon>
+                  Pistes d'action générales
+                </div>
+                <ul class="recommendations-list">
+                  <li *ngFor="let rec of sector.recommendations">{{ rec }}</li>
+                </ul>
+              </div>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+
+      <nb-card class="comparison-card">
+        <nb-card-header>Comparaison régionale — Tunisie, Afrique du Nord, Monde</nb-card-header>
+        <nb-card-body>
+          <nb-spinner *ngIf="comparisonLoading" status="primary" size="medium"></nb-spinner>
+
+          <p *ngIf="!comparisonLoading && !hasComparison" class="unavailable-inline">
+            {{ comparisonUnavailableMessage }}
+          </p>
+
+          <ng-container *ngIf="!comparisonLoading && hasComparison">
+            <div echarts [options]="comparisonChartOptions" class="comparison-chart"></div>
+            <p class="comparison-note" *ngIf="comparisonResult?.region?.countries_excluded?.length">
+              Pays exclus de la moyenne régionale (données manquantes pour {{ comparisonResult?.year }}) :
+              {{ comparisonResult?.region?.countries_excluded?.join(', ') }}
+            </p>
+          </ng-container>
+        </nb-card-body>
+      </nb-card>
+
+      <ngx-resilience-scenario></ngx-resilience-scenario>
+
+      <nb-card class="priority-panel">
+        <nb-card-header>Secteurs prioritaires pour le plan de transition</nb-card-header>
+        <nb-card-body>
+          <p class="priority-intro">
+            Ce classement combine le score actuel de chaque secteur et sa tendance sur 3 ans :
+            plus un secteur est proche ou sous le seuil de sécurité (40/100) et en déclin, plus
+            il est prioritaire pour le plan de transition.
+          </p>
+
+          <p class="priority-context-note" *ngIf="allHighPriority">
+            Plusieurs secteurs sont sous le seuil de sécurité pour la Tunisie — le classement
+            ci-dessous ordonne l'urgence relative entre eux.
+          </p>
+
+          <ol class="priority-list">
+            <li *ngFor="let item of priorityList; let i = index">
+              <span class="rank">#{{ i + 1 }}</span>
+              <span class="status-dot" [ngClass]="'dot-' + item.status"></span>
+              <span class="justification">
+                {{ item.justification }}. {{ item.riskImplication }}
+              </span>
+            </li>
+          </ol>
+        </nb-card-body>
+      </nb-card>
+    </ng-container>
+  </ng-container>
+</div>

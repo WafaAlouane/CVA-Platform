@@ -22,7 +22,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let tech of technologies">
-          <td><nb-badge text="{{ tech.code }}" status="success"></nb-badge></td>
+          <td><span class="badge-inline badge-success">{{ tech.code }}</span></td>
           <td>{{ tech.name }}</td>
           <td>{{ getSectorName(tech.sectorId) }}</td>
           <td>{{ tech.description }}</td>

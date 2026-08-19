@@ -28,33 +28,6 @@ export enum DataMethod {
   TRANSPORT = 'TRANSPORT'
 }
 
-/**
- * Postes L4 — Bilan par installation.
- * IMPORTANT: String enum pour correspondre au Java enum côté backend.
- * L4 est INDÉPENDANT de L0 (pas une ventilation proportionnelle).
- */
-export enum PosteL4 {
-  ENERGIE_DIRECTE      = 'ENERGIE_DIRECTE',
-  ELECTRICITE          = 'ELECTRICITE',
-  PROCEDES_INDUSTRIELS = 'PROCEDES_INDUSTRIELS',
-  TRANSPORT            = 'TRANSPORT',
-  DECHETS              = 'DECHETS',
-  ACHATS               = 'ACHATS',
-  DIVERS               = 'DIVERS'
-}
-
-/** Bilan par installation (L4) — Indépendant de L0 */
-export interface InstallationBilanLine {
-  id?: number;
-  poste: PosteL4;
-  posteName?: string;
-  fluxId: number;
-  fluxName?: string;
-  unit: string;
-  quantity: number;
-  comment?: string;
-}
-
 /** Ligne de ventilation L1/L2/L3 */
 export interface VentilationLine {
   id?: number;
@@ -114,11 +87,12 @@ export interface ActivityData {
   /** Ventilations L1/L2/L3 */
   ventilations?: VentilationLine[];
 
-  /** Bilan par installation L4 (indépendant de L0) */
-  installationBilan?: InstallationBilanLine[];
-
   createdById?: number;
   createdByName?: string;
+
+  validatedById?: number;
+  validatedByName?: string;
+  validatedAt?: string;
 }
 
 // ============================================================
@@ -164,26 +138,6 @@ export const TECHNOLOGIES = [
   { code: 'MOTEUR_DIESEL',     nom: 'Moteur diesel',               desc: 'Groupes électrogènes diesel' }
 ];
 
-/** Flux disponibles pour la saisie L4 */
-export const FLUX_L4 = [
-  'Fioul domestique', 'Fioul lourd', 'Gaz naturel', 'Charbon',
-  'Électricité achetée', 'Électricité autoproduite',
-  'Essence 95', 'Essence 98', 'Diesel', 'GPL', 'Kérosène',
-  'Clinker', 'Ciment', 'Acier', 'Aluminium', 'Verre',
-  'Déchets enfouis', 'Déchets incinérés', 'Eaux usées',
-  'Fluides frigorigènes', 'Engrais', 'Pesticides'
-];
-
-/** Libellés des postes L4 */
-export const POSTES_L4 = [
-  { value: PosteL4.ENERGIE_DIRECTE,      label: 'Poste 1 — Énergie directe' },
-  { value: PosteL4.ELECTRICITE,          label: 'Poste 2 — Électricité' },
-  { value: PosteL4.PROCEDES_INDUSTRIELS, label: 'Poste 3 — Procédés industriels' },
-  { value: PosteL4.TRANSPORT,            label: 'Poste 4 — Transport' },
-  { value: PosteL4.DECHETS,             label: 'Poste 5 — Déchets' },
-  { value: PosteL4.ACHATS,              label: 'Poste 6 — Achats' },
-  { value: PosteL4.DIVERS,              label: 'Poste 7 — Divers' }
-];
 
 export const UNITES = ['litres', 'm³', 'tonnes', 'MWh', 'GWh', 'kg', 'kWh', 'TJ', 'barils', 'm3'];
 

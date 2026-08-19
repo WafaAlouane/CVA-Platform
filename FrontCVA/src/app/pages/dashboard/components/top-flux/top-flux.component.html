@@ -1,0 +1,15 @@
+<nb-card class="top-flux-card">
+  <nb-card-header>
+    <nb-icon icon="trending-up-outline"></nb-icon>
+    Top flux les plus déclarés
+  </nb-card-header>
+  <nb-card-body>
+    <div class="empty" *ngIf="items.length === 0">Aucune déclaration pour le moment.</div>
+    <ol class="flux-list" *ngIf="items.length > 0">
+      <li class="flux-item" *ngFor="let item of items">
+        <span class="flux-name">{{ item.fluxName }}</span>
+        <span class="flux-count">{{ item.declarationCount }}</span>
+      </li>
+    </ol>
+  </nb-card-body>
+</nb-card>

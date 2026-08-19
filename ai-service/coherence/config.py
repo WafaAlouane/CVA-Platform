@@ -1,0 +1,35 @@
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    ai_db_host: str = "db"
+    ai_db_port: int = 5432
+    ai_db_name: str = "cva_platform"
+    ai_db_user: str = "ai_service_ro"
+    ai_db_password: str = ""
+
+    model_dir: Path = Path(__file__).resolve().parent / "models"
+
+    # Seuils d'entrainement / decision (modifiables via .env)
+    min_years_for_flux_model: int = 5
+    min_samples_for_sector_fallback: int = 5
+    distribution_min_samples_per_combo: int = 2
+
+    temporal_anomaly_std_range_multiplier: float = 1.5
+    distribution_anomaly_std_multiplier: float = 2.0
+    distribution_min_deviation_pct: float = 10.0
+    isolation_forest_contamination: float = 0.15
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", protected_namespaces=())
+
+    @property
+    def database_url(self) -> str:
+        return (
+            f"postgresql+psycopg2://{self.ai_db_user}:{self.ai_db_password}"
+            f"@{self.ai_db_host}:{self.ai_db_port}/{self.ai_db_name}"
+        )
+
+
+settings = Settings()

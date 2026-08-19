@@ -11,6 +11,7 @@ import { TechnologiesComponent } from './technologies/technologies.component';
 import { FluxComponent } from './flux/flux.component';
 import { CampaignsComponent } from './campaigns/campaigns.component';
 import { ActivityDataFormComponent } from './activity-data-form/activity-data-form.component';
+import { CoherenceBadgeComponent } from '../../@theme/components/coherence-badge/coherence-badge.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { ActivityDataFormComponent } from './activity-data-form/activity-data-fo
     NbCheckboxModule,
     NbTooltipModule,
     NbTabsetModule,
+    CoherenceBadgeComponent,
   ],
 })
 export class ReferentialsModule {}

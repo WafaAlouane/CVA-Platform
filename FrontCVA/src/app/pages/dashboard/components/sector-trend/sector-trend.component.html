@@ -1,0 +1,7 @@
+<nb-card>
+  <nb-card-header>Répartition des déclarations par secteur IPCC, par année</nb-card-header>
+  <nb-card-body>
+    <div class="empty" *ngIf="!hasData">Aucune donnée à afficher.</div>
+    <div *ngIf="hasData" echarts [options]="options" class="sector-trend-chart"></div>
+  </nb-card-body>
+</nb-card>

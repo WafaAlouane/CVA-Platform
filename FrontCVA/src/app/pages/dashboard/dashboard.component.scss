@@ -1,16 +1,305 @@
-@import '../../@theme/styles/themes';
-@import 'bootstrap/scss/mixins/breakpoints';
-@import '@nebular/theme/styles/global/breakpoints';
+.dashboard-page {
+  padding: 14px;
+}
 
-@include nb-install-component() {
-  .solar-card nb-card-header {
-    border: none;
-    padding-bottom: 0;
+// ── Bandeau bienvenue ──────────────────────────────────────────────────────
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #006699;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 14px;
+  color: #fff;
+}
+
+.welcome-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.95;
+  color: #fff;
+}
+
+.welcome-sub {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 2px;
+}
+
+.welcome-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-badge {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+// ── Spinner ────────────────────────────────────────────────────────────────
+.stats-loading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+// ── Cartes statistiques ────────────────────────────────────────────────────
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+
+  @media (max-width: 1200px) { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 768px)  { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 480px)  { grid-template-columns: 1fr; }
+}
+
+.stat-card--refs {
+  grid-column: span 3;
+
+  @media (max-width: 1200px) { grid-column: span 3; }
+  @media (max-width: 768px)  { grid-column: span 2; }
+  @media (max-width: 480px)  { grid-column: span 1; }
+
+  nb-card-body {
+    justify-content: center;
+    gap: 6px;
+  }
+}
+
+.stat-card {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 8px !important;
+  border: 0.5px solid #e2e6ea !important;
+  box-shadow: none !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08) !important;
   }
 
-  @include media-breakpoint-down(sm) {
-    ngx-traffic {
-      display: none;
-    }
+  nb-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 12px;
   }
+}
+
+.stat-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+
+  nb-icon { font-size: 0.85rem; }
+
+  &.bg-primary { background: #e6f1fb; nb-icon { color: #185fa5; } }
+  &.bg-success  { background: #eaf3de; nb-icon { color: #3b6d11; } }
+  &.bg-info     { background: #e1f5ee; nb-icon { color: #0f6e56; } }
+  &.bg-warning  { background: #faeeda; nb-icon { color: #854f0b; } }
+  &.bg-danger   { background: #fcebeb; nb-icon { color: #a32d2d; } }
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #0b0b0b;
+}
+
+.stat-label {
+  font-size: 0.625rem;
+  color: #888;
+  margin-top: 3px;
+}
+
+// ── Alerte workflow ────────────────────────────────────────────────────────
+.workflow-alert {
+  margin-bottom: 14px;
+  border-radius: 8px !important;
+  border: 0.5px solid #fab219 !important;
+  box-shadow: none !important;
+
+  nb-card-body {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fffbeb;
+    color: #633806;
+    padding: 8px 12px;
+    font-size: 0.7rem;
+  }
+}
+
+.alert-link {
+  margin-left: auto;
+  color: #006699;
+  font-weight: 600;
+  font-size: 0.65rem;
+}
+
+// ── Insights (KPI, graphiques) ─────────────────────────────────────────────
+ngx-kpi-cards {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.insights-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+.benchmark-row {
+  margin-bottom: 14px;
+}
+
+// ── Corps principal ────────────────────────────────────────────────────────
+.dashboard-body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  grid-template-rows: auto auto;
+  gap: 14px;
+  align-items: stretch;
+
+  @media (max-width: 1100px) { grid-template-columns: 1fr; align-items: start; }
+}
+
+.right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  grid-column: 2;
+  grid-row: 1;
+
+  @media (max-width: 1100px) { grid-column: 1; grid-row: auto; }
+}
+
+.news-carbone-row {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  @media (max-width: 1100px) { grid-column: 1; grid-row: auto; }
+}
+
+// ── Carte SIG ──────────────────────────────────────────────────────────────
+.map-card {
+  grid-column: 1;
+  grid-row: 1;
+
+  @media (max-width: 1100px) { grid-column: 1; grid-row: auto; }
+}
+
+// ── Accès rapide ───────────────────────────────────────────────────────────
+.quick-card nb-card-header,
+.info-card nb-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  text-decoration: none;
+  color: #2d3748;
+  font-size: 0.85rem;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: #f0f7ff;
+    border-color: #3366ff;
+    color: #3366ff;
+    text-decoration: none;
+    .quick-icon { color: #3366ff; }
+  }
+}
+
+.quick-icon {
+  font-size: 1.1rem;
+  color: #8f9bb3;
+  flex-shrink: 0;
+}
+
+// ── Info / Référentiels ────────────────────────────────────────────────────
+.ref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ref-chip {
+  background: #e8f5ee;
+  color: #1a6b4a;
+  border: 1px solid #b2dfc7;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.role-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.role-chip-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #f4f6f8;
+  border: 1px solid #e2e6ea;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #4a5568;
+  cursor: default;
+}
+
+.role-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &.dot-superadmin { background: #ff3d71; }
+  &.dot-pfn        { background: #3366ff; }
+  &.dot-pfs        { background: #00d68f; }
+  &.dot-actor      { background: #ffaa00; }
 }

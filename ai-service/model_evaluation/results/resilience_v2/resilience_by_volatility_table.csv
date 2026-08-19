@@ -1,0 +1,127 @@
+model,group,n_sequences,target,horizon,mae,rmse
+Persistence (t = t-1),stable (tertile bas),90,global,t+1,0.003150016302242875,0.004426002502441406
+Persistence (t = t-1),stable (tertile bas),90,global,t+2,0.0038330561947077513,0.005106310825794935
+Persistence (t = t-1),stable (tertile bas),90,global,t+3,0.004544434137642384,0.006005721632391214
+Persistence (t = t-1),stable (tertile bas),90,water,t+1,0.0014526123413816094,0.005366723518818617
+Persistence (t = t-1),stable (tertile bas),90,water,t+2,0.0016936913598328829,0.003833168651908636
+Persistence (t = t-1),stable (tertile bas),90,water,t+3,0.0019217808730900288,0.004083671141415834
+Persistence (t = t-1),stable (tertile bas),90,food,t+1,0.006173496600240469,0.008445397950708866
+Persistence (t = t-1),stable (tertile bas),90,food,t+2,0.008531211875379086,0.012479939498007298
+Persistence (t = t-1),stable (tertile bas),90,food,t+3,0.00980908703058958,0.015322177670896053
+Persistence (t = t-1),stable (tertile bas),90,health,t+1,0.011107383295893669,0.02101835608482361
+Persistence (t = t-1),stable (tertile bas),90,health,t+2,0.013799971900880337,0.024945911020040512
+Persistence (t = t-1),stable (tertile bas),90,health,t+3,0.016301393508911133,0.02938268333673477
+Persistence (t = t-1),stable (tertile bas),90,ecosystems,t+1,0.0010869625257328153,0.0021386875305324793
+Persistence (t = t-1),stable (tertile bas),90,ecosystems,t+2,0.0021032001823186874,0.0035742942709475756
+Persistence (t = t-1),stable (tertile bas),90,ecosystems,t+3,0.0023635588586330414,0.00415282417088747
+Persistence (t = t-1),stable (tertile bas),90,habitat,t+1,0.002237861044704914,0.002732909983024001
+Persistence (t = t-1),stable (tertile bas),90,habitat,t+2,0.0043754675425589085,0.005355975590646267
+Persistence (t = t-1),stable (tertile bas),90,habitat,t+3,0.005655696149915457,0.00696116778999567
+Persistence (t = t-1),stable (tertile bas),90,infrastructure,t+1,0.011155062355101109,0.024633636698126793
+Persistence (t = t-1),stable (tertile bas),90,infrastructure,t+2,0.015202926471829414,0.027577722445130348
+Persistence (t = t-1),stable (tertile bas),90,infrastructure,t+3,0.017748737707734108,0.030891921371221542
+Persistence (t = t-1),volatil (tertile haut),110,global,t+1,0.004121147561818361,0.005921090487390757
+Persistence (t = t-1),volatil (tertile haut),110,global,t+2,0.005713182035833597,0.007847522385418415
+Persistence (t = t-1),volatil (tertile haut),110,global,t+3,0.007006596773862839,0.009408430196344852
+Persistence (t = t-1),volatil (tertile haut),110,water,t+1,0.0007600286044180393,0.0013424449134618044
+Persistence (t = t-1),volatil (tertile haut),110,water,t+2,0.0011567356996238232,0.0019937450997531414
+Persistence (t = t-1),volatil (tertile haut),110,water,t+3,0.0013293905649334192,0.0022432669065892696
+Persistence (t = t-1),volatil (tertile haut),110,food,t+1,0.005069056060165167,0.007505972404032946
+Persistence (t = t-1),volatil (tertile haut),110,food,t+2,0.006434698589146137,0.009345603175461292
+Persistence (t = t-1),volatil (tertile haut),110,food,t+3,0.00710983807221055,0.010249773971736431
+Persistence (t = t-1),volatil (tertile haut),110,health,t+1,0.004553437232971191,0.008484725840389729
+Persistence (t = t-1),volatil (tertile haut),110,health,t+2,0.009624977596104145,0.019632985815405846
+Persistence (t = t-1),volatil (tertile haut),110,health,t+3,0.013188050128519535,0.025500863790512085
+Persistence (t = t-1),volatil (tertile haut),110,ecosystems,t+1,0.0015255012549459934,0.0027604273054748774
+Persistence (t = t-1),volatil (tertile haut),110,ecosystems,t+2,0.002965914085507393,0.005441300570964813
+Persistence (t = t-1),volatil (tertile haut),110,ecosystems,t+3,0.0034280039835721254,0.006569666787981987
+Persistence (t = t-1),volatil (tertile haut),110,habitat,t+1,0.002453792141750455,0.003300419542938471
+Persistence (t = t-1),volatil (tertile haut),110,habitat,t+2,0.004900835454463959,0.006516863126307726
+Persistence (t = t-1),volatil (tertile haut),110,habitat,t+3,0.006131456233561039,0.00825316458940506
+Persistence (t = t-1),volatil (tertile haut),110,infrastructure,t+1,0.013332480564713478,0.0344323068857193
+Persistence (t = t-1),volatil (tertile haut),110,infrastructure,t+2,0.019082695245742798,0.0430193655192852
+Persistence (t = t-1),volatil (tertile haut),110,infrastructure,t+3,0.02016572467982769,0.04418574273586273
+LSTM prod (RAW_12),stable (tertile bas),90,global,t+1,0.01091061532497406,0.014220346696674824
+LSTM prod (RAW_12),stable (tertile bas),90,global,t+2,0.013206958770751953,0.016601648181676865
+LSTM prod (RAW_12),stable (tertile bas),90,global,t+3,0.01249297708272934,0.01582569070160389
+LSTM prod (RAW_12),stable (tertile bas),90,water,t+1,0.012628047727048397,0.016038810834288597
+LSTM prod (RAW_12),stable (tertile bas),90,water,t+2,0.012377741746604443,0.015412451699376106
+LSTM prod (RAW_12),stable (tertile bas),90,water,t+3,0.012349053286015987,0.016473300755023956
+LSTM prod (RAW_12),stable (tertile bas),90,food,t+1,0.019543036818504333,0.028554731979966164
+LSTM prod (RAW_12),stable (tertile bas),90,food,t+2,0.01952238567173481,0.028565384447574615
+LSTM prod (RAW_12),stable (tertile bas),90,food,t+3,0.020880352705717087,0.029680194333195686
+LSTM prod (RAW_12),stable (tertile bas),90,health,t+1,0.020792631432414055,0.03081359528005123
+LSTM prod (RAW_12),stable (tertile bas),90,health,t+2,0.02411239594221115,0.03322680667042732
+LSTM prod (RAW_12),stable (tertile bas),90,health,t+3,0.02748866006731987,0.0369550883769989
+LSTM prod (RAW_12),stable (tertile bas),90,ecosystems,t+1,0.009242813102900982,0.01338029932230711
+LSTM prod (RAW_12),stable (tertile bas),90,ecosystems,t+2,0.009889032691717148,0.0142512833699584
+LSTM prod (RAW_12),stable (tertile bas),90,ecosystems,t+3,0.010982709005475044,0.013619999401271343
+LSTM prod (RAW_12),stable (tertile bas),90,habitat,t+1,0.012293759733438492,0.015353193506598473
+LSTM prod (RAW_12),stable (tertile bas),90,habitat,t+2,0.013948678970336914,0.017139868810772896
+LSTM prod (RAW_12),stable (tertile bas),90,habitat,t+3,0.013384267687797546,0.017084380611777306
+LSTM prod (RAW_12),stable (tertile bas),90,infrastructure,t+1,0.032375067472457886,0.04578028991818428
+LSTM prod (RAW_12),stable (tertile bas),90,infrastructure,t+2,0.03563900664448738,0.04852807894349098
+LSTM prod (RAW_12),stable (tertile bas),90,infrastructure,t+3,0.03689141944050789,0.05128602311015129
+LSTM prod (RAW_12),volatil (tertile haut),110,global,t+1,0.013410530053079128,0.016766086220741272
+LSTM prod (RAW_12),volatil (tertile haut),110,global,t+2,0.01417483203113079,0.018337305635213852
+LSTM prod (RAW_12),volatil (tertile haut),110,global,t+3,0.015138103626668453,0.01797178015112877
+LSTM prod (RAW_12),volatil (tertile haut),110,water,t+1,0.008378825150430202,0.010827412828803062
+LSTM prod (RAW_12),volatil (tertile haut),110,water,t+2,0.0090441619977355,0.011232031509280205
+LSTM prod (RAW_12),volatil (tertile haut),110,water,t+3,0.008864255622029305,0.01130602601915598
+LSTM prod (RAW_12),volatil (tertile haut),110,food,t+1,0.014701046980917454,0.01866712048649788
+LSTM prod (RAW_12),volatil (tertile haut),110,food,t+2,0.015835709869861603,0.020047590136528015
+LSTM prod (RAW_12),volatil (tertile haut),110,food,t+3,0.014658726751804352,0.019317269325256348
+LSTM prod (RAW_12),volatil (tertile haut),110,health,t+1,0.015396645292639732,0.02070002630352974
+LSTM prod (RAW_12),volatil (tertile haut),110,health,t+2,0.018806561827659607,0.027593335136771202
+LSTM prod (RAW_12),volatil (tertile haut),110,health,t+3,0.02297251671552658,0.03445356339216232
+LSTM prod (RAW_12),volatil (tertile haut),110,ecosystems,t+1,0.00852406956255436,0.011190811172127724
+LSTM prod (RAW_12),volatil (tertile haut),110,ecosystems,t+2,0.008627810515463352,0.011469010263681412
+LSTM prod (RAW_12),volatil (tertile haut),110,ecosystems,t+3,0.009231526404619217,0.01202778983861208
+LSTM prod (RAW_12),volatil (tertile haut),110,habitat,t+1,0.01156703382730484,0.015247286297380924
+LSTM prod (RAW_12),volatil (tertile haut),110,habitat,t+2,0.011997127905488014,0.015426438301801682
+LSTM prod (RAW_12),volatil (tertile haut),110,habitat,t+3,0.012026780284941196,0.015618246980011463
+LSTM prod (RAW_12),volatil (tertile haut),110,infrastructure,t+1,0.0467979870736599,0.0676174983382225
+LSTM prod (RAW_12),volatil (tertile haut),110,infrastructure,t+2,0.049041420221328735,0.06996477395296097
+LSTM prod (RAW_12),volatil (tertile haut),110,infrastructure,t+3,0.04778217151761055,0.06999887526035309
+LSTM reentraine (DELTA_24),stable (tertile bas),90,global,t+1,0.007508050184696913,0.00924983061850071
+LSTM reentraine (DELTA_24),stable (tertile bas),90,global,t+2,0.008737892843782902,0.010163822211325169
+LSTM reentraine (DELTA_24),stable (tertile bas),90,global,t+3,0.009594189934432507,0.011317383497953415
+LSTM reentraine (DELTA_24),stable (tertile bas),90,water,t+1,0.009181734174489975,0.012224914506077766
+LSTM reentraine (DELTA_24),stable (tertile bas),90,water,t+2,0.008880277164280415,0.01165248453617096
+LSTM reentraine (DELTA_24),stable (tertile bas),90,water,t+3,0.00971720926463604,0.0131376963108778
+LSTM reentraine (DELTA_24),stable (tertile bas),90,food,t+1,0.015157201327383518,0.020649095997214317
+LSTM reentraine (DELTA_24),stable (tertile bas),90,food,t+2,0.015592903830111027,0.02075234055519104
+LSTM reentraine (DELTA_24),stable (tertile bas),90,food,t+3,0.01641334407031536,0.02205965295433998
+LSTM reentraine (DELTA_24),stable (tertile bas),90,health,t+1,0.014305239543318748,0.022428210824728012
+LSTM reentraine (DELTA_24),stable (tertile bas),90,health,t+2,0.017481409013271332,0.026733728125691414
+LSTM reentraine (DELTA_24),stable (tertile bas),90,health,t+3,0.0204001571983099,0.03069937601685524
+LSTM reentraine (DELTA_24),stable (tertile bas),90,ecosystems,t+1,0.006522088777273893,0.007993154227733612
+LSTM reentraine (DELTA_24),stable (tertile bas),90,ecosystems,t+2,0.007529914379119873,0.010221285745501518
+LSTM reentraine (DELTA_24),stable (tertile bas),90,ecosystems,t+3,0.006942260079085827,0.009339322336018085
+LSTM reentraine (DELTA_24),stable (tertile bas),90,habitat,t+1,0.008096802979707718,0.010161188431084156
+LSTM reentraine (DELTA_24),stable (tertile bas),90,habitat,t+2,0.008249781094491482,0.010876516811549664
+LSTM reentraine (DELTA_24),stable (tertile bas),90,habitat,t+3,0.009428163059055805,0.011918899603188038
+LSTM reentraine (DELTA_24),stable (tertile bas),90,infrastructure,t+1,0.019373496994376183,0.030192719772458076
+LSTM reentraine (DELTA_24),stable (tertile bas),90,infrastructure,t+2,0.02296937257051468,0.03259972482919693
+LSTM reentraine (DELTA_24),stable (tertile bas),90,infrastructure,t+3,0.025093184784054756,0.034815046936273575
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,global,t+1,0.009072544984519482,0.011474549770355225
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,global,t+2,0.010661669075489044,0.013668646104633808
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,global,t+3,0.010924953036010265,0.013878069818019867
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,water,t+1,0.00929239857941866,0.011518699117004871
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,water,t+2,0.0087243327870965,0.01123735960572958
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,water,t+3,0.009567486122250557,0.012316904030740261
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,food,t+1,0.012619348242878914,0.016011489555239677
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,food,t+2,0.013304020278155804,0.017236409708857536
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,food,t+3,0.013989563100039959,0.01825886406004429
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,health,t+1,0.011004808358848095,0.01499995682388544
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,health,t+2,0.016185294836759567,0.025448177009820938
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,health,t+3,0.02037978544831276,0.03175302967429161
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,ecosystems,t+1,0.007546700071543455,0.009398085996508598
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,ecosystems,t+2,0.007346503436565399,0.010082651861011982
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,ecosystems,t+3,0.00782274641096592,0.011048614978790283
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,habitat,t+1,0.010255945846438408,0.012801132164895535
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,habitat,t+2,0.010670986957848072,0.013384988531470299
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,habitat,t+3,0.011865625157952309,0.01430120412260294
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,infrastructure,t+1,0.024145985022187233,0.039745014160871506
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,infrastructure,t+2,0.0273825041949749,0.044706422835588455
+LSTM reentraine (DELTA_24),volatil (tertile haut),110,infrastructure,t+3,0.02883431501686573,0.04553565755486488

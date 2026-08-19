@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
-    role VARCHAR(50) NOT NULL CHECK (role IN ('ADMIN', 'PFN', 'PFS', 'ACTOR')),
+    role VARCHAR(50) NOT NULL CHECK (role IN ('SUPERADMIN', 'PFN', 'PFS', 'ACTOR_A', 'ACTOR_B', 'ACTOR_C')),
     active BOOLEAN NOT NULL DEFAULT true,
     phone VARCHAR(20),
     organization_id BIGINT REFERENCES organizations(id) ON DELETE SET NULL,
@@ -187,7 +187,7 @@ CREATE INDEX idx_audit_logs_timestamp ON audit_logs(timestamp);
 -- =====================================================
 
 COMMENT ON TABLE organizations IS 'Organisations impliquées dans le processus de collecte';
-COMMENT ON TABLE users IS 'Utilisateurs du système (ADMIN, PFN, PFS, ACTOR)';
+COMMENT ON TABLE users IS 'Utilisateurs du système (SUPERADMIN, PFN, PFS, ACTOR_A, ACTOR_B, ACTOR_C)';
 COMMENT ON TABLE territories IS 'Hiérarchie territoriale (Pays, Régions, Communes)';
 COMMENT ON TABLE sectors IS 'Secteurs d''activité (Énergie, Industrie, Déchets)';
 COMMENT ON TABLE technologies IS 'Technologies par secteur';

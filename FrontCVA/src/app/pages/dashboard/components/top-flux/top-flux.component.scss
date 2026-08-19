@@ -1,0 +1,40 @@
+.top-flux-card nb-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.flux-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.flux-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e8ecf0;
+  font-size: 0.85rem;
+}
+
+.flux-name {
+  color: #2d3748;
+}
+
+.flux-count {
+  font-weight: 700;
+  color: #006699;
+}
+
+.empty {
+  color: #8f9bb3;
+  font-size: 0.85rem;
+}

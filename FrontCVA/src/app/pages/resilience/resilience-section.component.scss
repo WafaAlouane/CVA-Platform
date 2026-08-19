@@ -1,0 +1,306 @@
+// Status colors mirror the $cva-status-* palette in
+// src/app/@theme/styles/_cva-custom.scss (hardcoded here to match the
+// existing convention of coherence-badge / cva-resilience-forecast, which
+// also hardcode hex rather than importing the SCSS partial).
+$status-ok: #4caf50;
+$status-watch: #ff9800;
+$status-urgent: #f44336;
+$neutral-gray: #8f9bb3;
+
+.resilience-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header {
+  .header-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #004577;
+    }
+  }
+
+  .subtitle {
+    margin: 0.25rem 0 0;
+    color: #475569;
+  }
+}
+
+:host ::ng-deep nb-badge.confidence-badge {
+  position: static !important;
+  display: inline-block;
+  cursor: pointer;
+}
+
+:host ::ng-deep nb-badge.confidence-badge.state-low,
+:host ::ng-deep nb-badge.confidence-badge.state-medium,
+:host ::ng-deep nb-badge.confidence-badge.state-unavailable {
+  background-color: $neutral-gray !important;
+  color: #ffffff !important;
+}
+
+.unavailable-card {
+  color: $neutral-gray;
+  font-style: italic;
+}
+
+.global-score-card {
+  .global-score-body {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .global-score-value {
+    min-width: 180px;
+
+    .score-label {
+      color: #475569;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .score-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #006699;
+      line-height: 1;
+    }
+
+    .score-scale {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+  }
+
+  .global-chart {
+    flex: 1;
+    min-width: 260px;
+    height: 220px;
+  }
+}
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+
+  @media (max-width: 992px) {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+.sector-card {
+  text-align: center;
+
+  ::ng-deep nb-card-body {
+    padding: 1rem 0.75rem;
+  }
+
+  .sector-icon {
+    font-size: 1.5rem;
+    color: #006699;
+
+    nb-icon {
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+  }
+
+  .sector-name {
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    font-size: 0.85rem;
+
+    .info-toggle-btn {
+      padding: 0;
+      min-width: 1.1rem;
+      height: 1.1rem;
+      color: #94a3b8;
+    }
+  }
+
+  .sector-score {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #19497c;
+    margin-top: 0.2rem;
+
+    .scale {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+  }
+
+  .sector-message {
+    margin-top: 0.4rem;
+    font-size: 0.72rem;
+    color: #475569;
+  }
+
+  .sector-detail {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e0e0e0;
+    text-align: left;
+
+    .detail-description {
+      font-size: 0.8rem;
+      color: #475569;
+      margin: 0 0 0.4rem;
+    }
+
+    .detail-indicators {
+      margin: 0 0 0.5rem;
+      padding-left: 1.1rem;
+      font-size: 0.78rem;
+      color: #64748b;
+
+      li {
+        margin-bottom: 0.15rem;
+      }
+    }
+  }
+
+  .recommendations-block {
+    background: rgba(0, 102, 153, 0.06);
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    margin-top: 0.5rem;
+
+    .recommendations-label {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #006699;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.3rem;
+
+      nb-icon {
+        height: 0.9rem;
+        width: 0.9rem;
+      }
+    }
+
+    .recommendations-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.78rem;
+      color: #0f172a;
+      text-align: left;
+
+      li {
+        margin-bottom: 0.2rem;
+      }
+    }
+  }
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+
+  &.dot-ok {
+    background-color: $status-ok;
+  }
+
+  &.dot-watch {
+    background-color: $status-watch;
+  }
+
+  &.dot-urgent {
+    background-color: $status-urgent;
+  }
+}
+
+.priority-panel {
+  .priority-intro {
+    font-size: 0.85rem;
+    color: #475569;
+    margin: 0 0 0.75rem;
+  }
+
+  .priority-context-note {
+    font-size: 0.82rem;
+    color: #006699;
+    background: rgba(0, 102, 153, 0.06);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin: 0 0 0.9rem;
+  }
+
+  .priority-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e0e0e0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    .rank {
+      font-weight: 700;
+      color: #004577;
+      min-width: 2rem;
+    }
+
+    .status-dot {
+      margin-top: 0.35rem;
+    }
+
+    .justification {
+      color: #0f172a;
+      line-height: 1.4;
+    }
+  }
+}
+
+.comparison-card {
+  .comparison-chart {
+    height: 320px;
+  }
+
+  .unavailable-inline {
+    color: $neutral-gray;
+    font-style: italic;
+    margin: 0;
+  }
+
+  .comparison-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: #475569;
+  }
+}

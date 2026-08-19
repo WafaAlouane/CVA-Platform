@@ -1,42 +1,133 @@
-<div class="row">
-  <div class="col-xxxl-3 col-md-6" *ngFor="let statusCard of statusCards">
-    <ngx-status-card [title]="statusCard.title" [type]="statusCard.type">
-      <i [ngClass]="statusCard.iconClass"></i>
-    </ngx-status-card>
-  </div>
-</div>
+<div class="dashboard-page">
 
-<div class="row">
-  <div class="col-xxxl-3 col-xxl-4 col-lg-5 col-md-6">
-    <ngx-temperature></ngx-temperature>
-  </div>
-
-  <div class="col-xxxl-9 col-xxl-8 col-lg-7 col-md-6">
-    <ngx-electricity></ngx-electricity>
-  </div>
-</div>
-
-<div class="row">
-  <div class="col-xxxl-9 col-xl-12">
-    <ngx-rooms></ngx-rooms>
+  <!-- Bandeau de bienvenue -->
+  <div class="welcome-banner">
+    <div class="welcome-text">
+      <div class="welcome-title">
+        Bienvenue, {{ currentUser?.firstName }} {{ currentUser?.lastName }}
+      </div>
+      <div class="welcome-sub">
+        Plateforme nationale de comptabilisation des gaz à effet de serre
+      </div>
+    </div>
+    <div class="welcome-badges">
+      <span class="header-badge">{{ currentUser?.role | roleLabel }}</span>
+    </div>
   </div>
 
-  <div class="col-xxxl-3 col-xxl-4 col-lg-7 col-md-6">
-    <ngx-contacts></ngx-contacts>
+  <!-- Cartes statistiques -->
+  <div class="stats-loading" *ngIf="loading">
+    <nb-spinner status="primary" size="medium"></nb-spinner>
+    <span>Chargement des statistiques...</span>
   </div>
 
-  <div class="col-xxxl-3 col-xxl-4 col-lg-5 col-md-6">
-    <ngx-solar [chartValue]="solarValue"></ngx-solar>
+  <div class="stats-row" *ngIf="!loading">
+    <nb-card *ngFor="let s of stats" class="stat-card" [routerLink]="s.link">
+      <nb-card-body>
+        <div class="stat-icon-wrap" [ngClass]="'bg-' + s.status">
+          <nb-icon [icon]="s.icon" [status]="s.status"></nb-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ s.value }}</span>
+          <span class="stat-label">{{ s.label }}</span>
+        </div>
+      </nb-card-body>
+    </nb-card>
 
-    <ngx-kitten></ngx-kitten>
+    <!-- Référentiels : comble l'espace vide de la grille KPI -->
+    <nb-card class="stat-card stat-card--refs">
+      <nb-card-body>
+        <div class="ref-chips">
+          <span class="ref-chip">IPCC 2006</span>
+          <span class="ref-chip">BTR / CCNUCC</span>
+          <span class="ref-chip">Inventaire national GES</span>
+        </div>
+        <div class="role-chips">
+          <span class="role-chip-mini" title="Administration globale">
+            <span class="role-dot dot-superadmin"></span>{{ 'SUPERADMIN' | roleLabel }}
+          </span>
+          <span class="role-chip-mini" title="Pilotage et validation nationale">
+            <span class="role-dot dot-pfn"></span>{{ 'PFN' | roleLabel }}
+          </span>
+          <span class="role-chip-mini" title="Saisie par secteur IPCC">
+            <span class="role-dot dot-pfs"></span>{{ 'PFS' | roleLabel }}
+          </span>
+          <span class="role-chip-mini" title="Acteurs contributeurs">
+            <span class="role-dot dot-actor"></span>{{ 'ACTOR_A' | roleLabel }} / {{ 'ACTOR_B' | roleLabel }} / {{ 'ACTOR_C' | roleLabel }}
+          </span>
+        </div>
+      </nb-card-body>
+    </nb-card>
   </div>
 
-  <div class="col-xxxl-3 col-xxl-4 col-md-5">
-    <ngx-traffic></ngx-traffic>
-    <ngx-weather></ngx-weather>
-  </div>
+  <!-- Alerte workflow : données en attente de validation -->
+  <nb-card class="workflow-alert"
+           *ngIf="activityStats && activityStats.submitted > 0">
+    <nb-card-body>
+      <nb-icon icon="alert-triangle-outline" status="warning"></nb-icon>
+      <span>
+        <strong>{{ activityStats.submitted }}</strong>
+        donnée(s) en attente de validation.
+      </span>
+      <a routerLink="/pages/referentials/campaigns" class="alert-link">
+        Voir →
+      </a>
+    </nb-card-body>
+  </nb-card>
 
-  <div class="col-xxxl-6 col-xxl-12 col-md-7">
-    <ngx-security-cameras></ngx-security-cameras>
+  <!-- Insights : KPI, graphiques -->
+  <nb-spinner *ngIf="insightsLoading" status="primary" size="medium"></nb-spinner>
+
+  <ng-container *ngIf="!insightsLoading">
+    <ngx-kpi-cards
+      [summary]="kpiSummary"
+      [totalIpccSectorsInReferential]="totalIpccSectorsInReferential">
+    </ngx-kpi-cards>
+
+    <div class="insights-charts-grid">
+      <ngx-evolution-chart [data]="yearlyEvolution"></ngx-evolution-chart>
+      <ngx-sector-trend [data]="sectorYearBreakdown"></ngx-sector-trend>
+      <cva-resilience-forecast isoCode="TUN"></cva-resilience-forecast>
+    </div>
+
+    <div class="benchmark-row">
+      <ngx-sector-benchmark></ngx-sector-benchmark>
+    </div>
+  </ng-container>
+
+  <!-- Corps principal : carte + info -->
+  <div class="dashboard-body">
+
+    <!-- Carte SIG Tunisie (mode compact : sans panneau de détail) -->
+    <ngx-sig-map class="map-card" [compact]="true" title="Couverture territoriale — Tunisie"></ngx-sig-map>
+
+    <!-- Colonne droite : accès rapide + info -->
+    <div class="right-col">
+
+      <!-- Accès rapide -->
+      <nb-card class="quick-card">
+        <nb-card-header>
+          <nb-icon icon="flash-outline"></nb-icon>
+          Accès rapide
+        </nb-card-header>
+        <nb-card-body>
+          <div class="quick-grid">
+            <a *ngFor="let a of filteredQuickActions" [routerLink]="a.link" class="quick-item">
+              <nb-icon [icon]="a.icon" class="quick-icon"></nb-icon>
+              <span>{{ a.label }}</span>
+            </a>
+          </div>
+        </nb-card-body>
+      </nb-card>
+
+      <!-- Top flux les plus déclarés -->
+      <ngx-top-flux *ngIf="!insightsLoading" [items]="topFlux"></ngx-top-flux>
+
+    </div>
+
+    <!-- Actualité carbone : pleine largeur -->
+    <div class="news-carbone-row">
+      <ngx-news-carbone [items]="newsItems"></ngx-news-carbone>
+    </div>
   </div>
 </div>

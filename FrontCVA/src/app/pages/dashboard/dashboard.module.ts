@@ -1,69 +1,50 @@
 import { NgModule } from '@angular/core';
-import {
-  NbActionsModule,
-  NbButtonModule,
-  NbCardModule,
-  NbTabsetModule,
-  NbUserModule,
-  NbRadioModule,
-  NbSelectModule,
-  NbListModule,
-  NbIconModule,
-} from '@nebular/theme';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { NgxEchartsModule } from 'ngx-echarts';
+import {
+  NbCardModule,
+  NbIconModule,
+  NbSpinnerModule,
+  NbButtonModule,
+  NbAlertModule,
+  NbTooltipModule,
+} from '@nebular/theme';
 
-import { ThemeModule } from '../../@theme/theme.module';
 import { DashboardComponent } from './dashboard.component';
-import { StatusCardComponent } from './status-card/status-card.component';
-import { ContactsComponent } from './contacts/contacts.component';
-import { RoomsComponent } from './rooms/rooms.component';
-import { RoomSelectorComponent } from './rooms/room-selector/room-selector.component';
-import { TemperatureComponent } from './temperature/temperature.component';
-import { TemperatureDraggerComponent } from './temperature/temperature-dragger/temperature-dragger.component';
-import { KittenComponent } from './kitten/kitten.component';
-import { SecurityCamerasComponent } from './security-cameras/security-cameras.component';
-import { ElectricityComponent } from './electricity/electricity.component';
-import { ElectricityChartComponent } from './electricity/electricity-chart/electricity-chart.component';
-import { WeatherComponent } from './weather/weather.component';
-import { SolarComponent } from './solar/solar.component';
-import { PlayerComponent } from './rooms/player/player.component';
-import { TrafficComponent } from './traffic/traffic.component';
-import { TrafficChartComponent } from './traffic/traffic-chart.component';
-import { FormsModule } from '@angular/forms';
+import { KpiCardsComponent } from './components/kpi-cards/kpi-cards.component';
+import { EvolutionChartComponent } from './components/evolution-chart/evolution-chart.component';
+import { SectorTrendComponent } from './components/sector-trend/sector-trend.component';
+import { SectorBenchmarkComponent } from './components/sector-benchmark/sector-benchmark.component';
+import { TopFluxComponent } from './components/top-flux/top-flux.component';
+import { NewsCarboneComponent } from './components/news-carbone/news-carbone.component';
+import { ResilienceForecastComponent } from '../../@theme/components/resilience-forecast/resilience-forecast.component';
+import { SigMapComponent } from '../sig/sig-map.component';
+import { PipesModule } from '../../@core/pipes/pipes.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    ThemeModule,
-    NbCardModule,
-    NbUserModule,
-    NbButtonModule,
-    NbTabsetModule,
-    NbActionsModule,
-    NbRadioModule,
-    NbSelectModule,
-    NbListModule,
-    NbIconModule,
-    NbButtonModule,
-    NgxEchartsModule,
-  ],
   declarations: [
     DashboardComponent,
-    StatusCardComponent,
-    TemperatureDraggerComponent,
-    ContactsComponent,
-    RoomSelectorComponent,
-    TemperatureComponent,
-    RoomsComponent,
-    KittenComponent,
-    SecurityCamerasComponent,
-    ElectricityComponent,
-    ElectricityChartComponent,
-    WeatherComponent,
-    PlayerComponent,
-    SolarComponent,
-    TrafficComponent,
-    TrafficChartComponent,
+    KpiCardsComponent,
+    EvolutionChartComponent,
+    SectorTrendComponent,
+    SectorBenchmarkComponent,
+    TopFluxComponent,
+    NewsCarboneComponent,
+  ],
+  imports: [
+    CommonModule,
+    RouterModule,
+    NgxEchartsModule,
+    NbCardModule,
+    NbIconModule,
+    NbSpinnerModule,
+    NbButtonModule,
+    NbAlertModule,
+    NbTooltipModule,
+    ResilienceForecastComponent,
+    SigMapComponent,
+    PipesModule,
   ],
 })
-export class DashboardModule { }
+export class DashboardModule {}

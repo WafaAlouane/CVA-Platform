@@ -1,116 +1,145 @@
-.header-container {
+.profile-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
 }
 
-.profile-container {
+.avatar-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.identity {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
+
+  .identity-name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .identity-email {
+    font-size: 0.8rem;
+    color: #8f9bb3;
+  }
+}
+
+.role-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: #fdf2f8;
+  color: #9f1239;
+  white-space: nowrap;
+}
+
+hr.divider {
+  border: none;
+  border-top: 1px solid #e8e8e8;
+  margin: 1rem 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 0.5rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+
+.field-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #006699;
+  opacity: 0.8;
+  letter-spacing: 0.05em;
+}
+
+.field-value {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.status-inline {
+  display: inline-flex;
   align-items: center;
-  padding: 2rem;
+  gap: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
 }
 
-.profile-avatar {
-  margin-bottom: 2rem;
-  position: relative;
-  
-  .avatar-image {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 3px solid #3366ff;
-    object-fit: cover;
-  }
-  
-  .avatar-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    
-    nb-icon {
-      color: white;
-      font-size: 24px;
-      margin-bottom: 4px;
-    }
-    
-    span {
-      color: white;
-      font-size: 12px;
-    }
-    
-    &:hover {
-      opacity: 1;
-    }
-  }
-  
-  &:hover .avatar-overlay {
-    opacity: 1;
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  &.status-dot-success { background: #22c55e; }
+  &.status-dot-danger  { background: #ef4444; }
+}
+
+.account-section {
+  padding: 0.5rem 0;
+
+  .section-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #006699;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 }
 
-.profile-info {
-  width: 100%;
-  max-width: 400px;
-  
-  .info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    
-    &:last-child {
-      border-bottom: none;
-    }
-    
-    label {
-      font-weight: 600;
-      color: #94a3b8;
-    }
-    
-    span {
-      color: #ffffff;
-    }
-  }
+.action-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.profile-edit {
-  width: 100%;
-  max-width: 400px;
-  
-  .form-group {
-    margin-bottom: 1.5rem;
-    
-    .label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-  }
-  
-  .button-group {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 2rem;
-  }
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.25rem;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s ease;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: #f8fafc; }
+
+  .chevron { margin-left: auto; color: #8f9bb3; }
 }
 
-.no-user {
-  text-align: center;
-  padding: 2rem;
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}
+
+.footer-text {
+  font-size: 0.8rem;
   color: #8f9bb3;
 }

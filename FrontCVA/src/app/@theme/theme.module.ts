@@ -37,11 +37,6 @@ import {
   ThreeColumnsLayoutComponent,
   TwoColumnsLayoutComponent,
 } from './layouts';
-import { DEFAULT_THEME } from './styles/theme.default';
-import { COSMIC_THEME } from './styles/theme.cosmic';
-import { CORPORATE_THEME } from './styles/theme.corporate';
-import { DARK_THEME } from './styles/theme.dark';
-import { CVA_DARK_THEME } from './styles/theme.cva-dark';
 import { CVA_LIGHT_THEME } from './styles/theme.cva-light';
 
 const NB_MODULES = [
@@ -92,7 +87,7 @@ export class ThemeModule {
           {
             name: 'cva-light',
           },
-          [ DEFAULT_THEME, COSMIC_THEME, CORPORATE_THEME, DARK_THEME, CVA_DARK_THEME, CVA_LIGHT_THEME ],
+          [ CVA_LIGHT_THEME ],
         ).providers,
       ],
     };

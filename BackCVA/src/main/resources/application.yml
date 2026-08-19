@@ -16,8 +16,12 @@ spring:
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
-      minimum-idle: 5
+      minimum-idle: 2
       connection-timeout: 30000
+      idle-timeout: 600000        # 10 min — évicte les connexions inactives avant que PG les ferme
+      max-lifetime: 1800000       # 30 min — recycle avant la fermeture côté serveur PG
+      keepalive-time: 300000      # 5 min — envoie un SELECT 1 sur les connexions idle (HikariCP 5+)
+      connection-test-query: SELECT 1
   
   jpa:
     hibernate:
@@ -36,6 +40,7 @@ spring:
   flyway:
     enabled: true
     baseline-on-migrate: true
+    validate-on-migrate: false
     locations: classpath:db/migration
     schemas: public
   
@@ -44,6 +49,22 @@ spring:
       enabled: true
       max-file-size: 10MB
       max-request-size: 15MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_APP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# Front-end : utilisé pour construire le lien de connexion dans l'e-mail d'identifiants
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:4200}
 
 # JWT - in production set JWT_SECRET and use application-prod.yml
 jwt:
@@ -64,6 +85,22 @@ file:
   upload-dir: ${user.home}/cva-uploads
   max-size: 10485760  # 10MB
 
+# ai-service (controle de coherence)
+ai:
+  service:
+    base-url: ${AI_SERVICE_BASE_URL:http://localhost:8001}
+
+# News carbone (ai-service /news) - cycle de rafraichissement periodique
+news:
+  refresh:
+    fixed-rate-ms: ${NEWS_REFRESH_FIXED_RATE_MS:21600000}  # 6h
+
+# n8n - webhooks non-bloquants (escalade de validation, rapport PDF)
+n8n:
+  enabled: ${N8N_ENABLED:true}
+  validation-webhook-url: ${N8N_VALIDATION_WEBHOOK_URL:http://localhost:5678/webhook/cva-validation}
+  rapport-webhook-url: ${N8N_RAPPORT_WEBHOOK_URL:http://localhost:5678/webhook/cva-rapport}
+
 # API Documentation
 springdoc:
   api-docs:
@@ -83,7 +120,7 @@ logging:
     org.hibernate.type.descriptor.sql.BasicBinder: WARN
     org.springframework.security: WARN
     org.springframework.web: WARN
-    com.zaxxer.hikari: WARN
+    com.zaxxer.hikari: ERROR
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss} - %highlight(%-5level) %logger{36} - %msg%n"
     file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

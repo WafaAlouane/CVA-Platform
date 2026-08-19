@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+:host ::ng-deep nb-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep nb-card-header {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.sector-trend-chart {
+  height: 380px;
+}
+
+.empty {
+  color: #8f9bb3;
+  font-size: 0.85rem;
+}

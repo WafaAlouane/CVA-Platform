@@ -1,0 +1,98 @@
+<div class="audit-page">
+
+  <!-- En-tête -->
+  <div class="page-header">
+    <h1 class="page-title">Historique des Actions</h1>
+    <p class="page-subtitle">Traçabilité complète — BTR / CCNUCC</p>
+  </div>
+
+  <!-- Filtres -->
+  <nb-card class="filter-card">
+    <nb-card-body>
+      <div class="filter-row">
+        <nb-select [(ngModel)]="selectedEntityType" placeholder="Type d'entité">
+          <nb-option value="">Tous</nb-option>
+          <nb-option *ngFor="let e of entityTypes" [value]="e">{{ e }}</nb-option>
+        </nb-select>
+
+        <nb-select [(ngModel)]="selectedAction" placeholder="Action">
+          <nb-option value="">Toutes</nb-option>
+          <nb-option *ngFor="let a of actions" [value]="a">{{ a }}</nb-option>
+        </nb-select>
+
+        <button nbButton status="primary" (click)="applyFilters()">
+          <nb-icon icon="search-outline"></nb-icon>
+          Filtrer
+        </button>
+        <button nbButton status="basic" (click)="resetFilters()">
+          <nb-icon icon="refresh-outline"></nb-icon>
+          Réinitialiser
+        </button>
+      </div>
+    </nb-card-body>
+  </nb-card>
+
+  <!-- Spinner -->
+  <div class="loading-wrap" *ngIf="loading">
+    <nb-spinner status="primary" size="medium"></nb-spinner>
+    <span>Chargement...</span>
+  </div>
+
+  <!-- Table -->
+  <nb-card *ngIf="!loading">
+    <nb-card-header>
+      <nb-icon icon="file-text-outline"></nb-icon>
+      {{ totalElements }} action(s) enregistrée(s)
+    </nb-card-header>
+
+    <nb-card-body class="table-body">
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Action</th>
+            <th>Entité</th>
+            <th>ID</th>
+            <th>Utilisateur</th>
+            <th>IP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of logs">
+            <td class="date-cell">{{ log.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <span [class]="'badge-inline badge-' + getActionStatus(log.action)">{{ log.action }}</span>
+            </td>
+            <td>{{ log.entityType }}</td>
+            <td class="id-cell">{{ log.entityId }}</td>
+            <td class="user-cell">
+              <span class="user-name">{{ log.userName || '—' }}</span>
+              <small *ngIf="log.userEmail" class="user-email">{{ log.userEmail }}</small>
+            </td>
+            <td class="ip-cell">{{ log.ipAddress || '—' }}</td>
+          </tr>
+          <tr *ngIf="logs.length === 0">
+            <td colspan="6" class="empty-row">Aucune action enregistrée.</td>
+          </tr>
+        </tbody>
+      </table>
+    </nb-card-body>
+
+    <nb-card-footer *ngIf="totalPages > 1">
+      <div class="pagination-row">
+        <button nbButton size="small"
+                [disabled]="currentPage === 0"
+                (click)="goToPage(currentPage - 1)">
+          ← Précédent
+        </button>
+        <span class="page-info">Page {{ currentPage + 1 }} / {{ totalPages }}</span>
+        <button nbButton size="small"
+                [disabled]="currentPage >= totalPages - 1"
+                (click)="goToPage(currentPage + 1)">
+          Suivant →
+        </button>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+
+</div>

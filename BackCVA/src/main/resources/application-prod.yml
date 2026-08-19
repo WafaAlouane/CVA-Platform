@@ -40,6 +40,22 @@ spring:
       max-file-size: 10MB
       max-request-size: 15MB
 
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_APP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# Front-end : utilisé pour construire le lien de connexion dans l'e-mail d'identifiants
+app:
+  frontend-url: ${FRONTEND_URL}
+
 # JWT - MUST set JWT_SECRET in production
 jwt:
   secret: ${JWT_SECRET}
@@ -58,6 +74,11 @@ cors:
 file:
   upload-dir: ${FILE_UPLOAD_DIR:/app/uploads}
   max-size: 10485760
+
+# ai-service (controle de coherence) - reseau interne cva-internal
+ai:
+  service:
+    base-url: ${AI_SERVICE_BASE_URL:http://ai-service:8001}
 
 # API docs - can disable or restrict in prod if desired
 springdoc:

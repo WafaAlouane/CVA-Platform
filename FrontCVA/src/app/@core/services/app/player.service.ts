@@ -21,7 +21,7 @@ export class PlayerService {
       name: 'Harder',
       artist: 'Daft Punk',
       url: 'https://p.scdn.co/mp3-preview/92a04c7c0e96bf93a1b1b1cae7dfff1921969a7b',
-      cover: 'assets/images/cover2.jpg',
+      cover: null,
     },
     {
       name: 'Come Together',

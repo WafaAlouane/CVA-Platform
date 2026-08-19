@@ -64,8 +64,6 @@ public class ActivityData {
     @OneToMany(mappedBy = "activityData", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<VentilationLine> ventilations = new ArrayList<>();
 
-    @OneToMany(mappedBy = "activityData", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<InstallationBilanLine> installationBilan = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_id")

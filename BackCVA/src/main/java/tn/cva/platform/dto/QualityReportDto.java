@@ -42,7 +42,6 @@ public class QualityReportDto {
     private DimensionValidation l1Validation;
     private DimensionValidation l2Validation;
     private DimensionValidation l3Validation;
-    private DimensionValidation l4Validation;
     
     /**
      * List of all validation issues found
@@ -64,7 +63,7 @@ public class QualityReportDto {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class DimensionValidation {
-        private String dimension;        // L1, L2, L3, L4
+        private String dimension;        // L1, L2, L3
         private boolean required;        // Is this dimension required?
         private boolean hasData;         // Does data exist for this dimension?
         private int lineCount;           // Number of ventilation lines
@@ -82,7 +81,7 @@ public class QualityReportDto {
     public static class ValidationIssue {
         private String code;             // Error/warning code
         private String severity;         // ERROR, WARNING, INFO
-        private String dimension;        // Which dimension (L1, L2, L3, L4) or null
+        private String dimension;        // Which dimension (L1, L2, L3) or null
         private String message;          // Human-readable message
         private String messageFr;        // French message
     }

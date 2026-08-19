@@ -1,0 +1,40 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.kpi-card {
+  margin: 0;
+  border-radius: 8px !important;
+  border: 0.5px solid #e2e6ea !important;
+  box-shadow: none !important;
+
+  ::ng-deep nb-card-body {
+    padding: 10px 14px;
+  }
+}
+
+.kpi-label {
+  font-size: 0.625rem;
+  color: #888;
+}
+
+.kpi-value {
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: #006699;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.kpi-value--muted {
+  color: #aaa;
+}
+
+.kpi-sub {
+  font-size: 0.5625rem;
+  color: #aaa;
+  margin-top: 4px;
+}

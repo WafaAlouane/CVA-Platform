@@ -12,11 +12,16 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import tn.cva.platform.domain.AuditLog;
 import tn.cva.platform.domain.User;
+import tn.cva.platform.dto.AuditLogDto;
 import tn.cva.platform.repository.AuditLogRepository;
 import tn.cva.platform.repository.UserRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Service for audit logging.
@@ -138,20 +143,37 @@ public class AuditLogService {
         log.info("AUDIT: {} {} id={} by user={}", action, entityType, entityId, userId);
     }
 
+    @Transactional(readOnly = true)
+    public Page<AuditLogDto> findAll(String entityType, String action, Pageable pageable) {
+        Page<AuditLog> page;
+        if (entityType != null && action != null) {
+            page = auditLogRepository.findByEntityTypeAndAction(entityType, action, pageable);
+        } else if (entityType != null) {
+            page = auditLogRepository.findByEntityType(entityType, pageable);
+        } else if (action != null) {
+            page = auditLogRepository.findByAction(action, pageable);
+        } else {
+            page = auditLogRepository.findAll(pageable);
+        }
+        return page.map(this::toDto);
+    }
+
     /**
      * Get audit logs for a specific entity.
      */
     @Transactional(readOnly = true)
-    public List<AuditLog> findByEntity(String entityType, Long entityId) {
-        return auditLogRepository.findByEntityTypeAndEntityId(entityType, entityId);
+    public List<AuditLogDto> findByEntity(String entityType, Long entityId) {
+        return auditLogRepository.findByEntityTypeAndEntityId(entityType, entityId)
+                .stream().map(this::toDto).collect(Collectors.toList());
     }
 
     /**
      * Get audit logs by user.
      */
     @Transactional(readOnly = true)
-    public List<AuditLog> findByUser(Long userId) {
-        return auditLogRepository.findByUserId(userId);
+    public List<AuditLogDto> findByUser(Long userId) {
+        return auditLogRepository.findByUserId(userId)
+                .stream().map(this::toDto).collect(Collectors.toList());
     }
 
     /**
@@ -160,6 +182,24 @@ public class AuditLogService {
     @Transactional(readOnly = true)
     public List<AuditLog> findByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
         return auditLogRepository.findByDateRange(startDate, endDate);
+    }
+
+    private AuditLogDto toDto(AuditLog log) {
+        AuditLogDto dto = new AuditLogDto();
+        dto.setId(log.getId());
+        dto.setEntityType(log.getEntityType());
+        dto.setEntityId(log.getEntityId());
+        dto.setAction(log.getAction());
+        dto.setOldValue(log.getOldValue());
+        dto.setNewValue(log.getNewValue());
+        dto.setIpAddress(log.getIpAddress());
+        dto.setCreatedAt(log.getCreatedAt());
+        if (log.getUser() != null) {
+            dto.setUserId(log.getUser().getId());
+            dto.setUserName(log.getUser().getFullName());
+            dto.setUserEmail(log.getUser().getEmail());
+        }
+        return dto;
     }
 
     private String toJson(Object value) {

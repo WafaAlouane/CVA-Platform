@@ -1,0 +1,67 @@
+.scenario-explainer {
+  font-size: 0.85rem;
+  color: #475569;
+  background: rgba(0, 69, 119, 0.05);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  margin: 0 0 0.75rem;
+}
+
+.prefill-source {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #006699;
+  margin: 0 0 1rem;
+}
+
+.error-message {
+  color: #8f9bb3;
+  font-style: italic;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr 4rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #004577;
+  }
+
+  .slider-value {
+    font-size: 0.82rem;
+    color: #475569;
+    text-align: right;
+  }
+
+  input[type='range'] {
+    width: 100%;
+  }
+}
+
+.scenario-result {
+  margin-top: 1.25rem;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 1rem;
+
+  .scenario-chart {
+    height: 280px;
+    margin-top: 0.75rem;
+  }
+
+  .delta-text {
+    font-weight: 700;
+    color: #004577;
+    margin: 0.5rem 0 0;
+  }
+
+  .overrides-note {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0.3rem 0 0;
+  }
+}

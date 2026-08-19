@@ -1,0 +1,69 @@
+<nb-card [nbSpinner]="loading" nbSpinnerStatus="primary">
+  <nb-card-header>Saisie des indicateurs nationaux de résilience</nb-card-header>
+  <nb-card-body>
+    <p class="form-intro">
+      Ces valeurs complètent le jeu de données académique ND-GAIN avec des chiffres réels saisis
+      pour la Tunisie. Toutes les valeurs sont sur une échelle de 0 à 100.
+    </p>
+
+    <div class="field-row">
+      <label for="year-input">Année</label>
+      <input
+        id="year-input"
+        nbInput
+        fullWidth
+        type="number"
+        [(ngModel)]="indicators.year"
+        (ngModelChange)="onYearChange()"
+        min="2000"
+        max="2100"
+      >
+    </div>
+
+    <div class="field-row" *ngFor="let field of scoreFields">
+      <label [for]="field.key">{{ field.label }}</label>
+      <input
+        [id]="field.key"
+        nbInput
+        fullWidth
+        type="number"
+        step="0.01"
+        min="0"
+        max="100"
+        placeholder="0-100"
+        [(ngModel)]="indicators[field.key]"
+        [name]="field.key"
+      >
+    </div>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton status="primary" [disabled]="saving" (click)="submit()">
+      <nb-spinner *ngIf="saving" size="tiny" status="control"></nb-spinner>
+      Enregistrer
+    </button>
+  </nb-card-footer>
+</nb-card>
+
+<nb-card *ngIf="history.length">
+  <nb-card-header>Historique des saisies</nb-card-header>
+  <nb-card-body>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Année</th>
+          <th>Score global</th>
+          <th>Soumis par</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of history">
+          <td>{{ row.year }}</td>
+          <td>{{ row.gainScore * 100 | number:'1.0-2' }}/100</td>
+          <td>{{ row.submittedByName || '—' }}</td>
+          <td>{{ row.submittedAt | date:'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+</nb-card>

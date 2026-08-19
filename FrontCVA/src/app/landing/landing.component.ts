@@ -1,5 +1,8 @@
 import { Component, AfterViewInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { NbDialogService } from '@nebular/theme';
+import { AuthService } from '../@core/services/technical/auth.service';
+import { LandingDocDialogComponent } from './landing-doc-dialog.component';
 
 @Component({
   selector: 'app-landing',
@@ -9,8 +12,13 @@ import { Router } from '@angular/router';
 export class LandingComponent implements AfterViewInit, OnDestroy {
 
   private observer: IntersectionObserver | null = null;
+  isScrolled = false;
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private dialogService: NbDialogService
+  ) {}
 
   ngAfterViewInit(): void {
     // Scroll reveal animation
@@ -29,12 +37,7 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
   }
 
   onScroll = (): void => {
-    const nav = document.getElementById('topnav');
-    if (nav) {
-      nav.style.boxShadow = window.scrollY > 60
-        ? '0 4px 30px rgba(0,0,0,.6)'
-        : 'none';
-    }
+    this.isScrolled = window.scrollY > 50;
   };
 
   navigateToLogin(): void {
@@ -42,7 +45,23 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
   }
 
   navigateToDashboard(): void {
-    this.router.navigate(['/pages/dashboard']);
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/pages/dashboard']);
+    } else {
+      this.router.navigate(['/auth/login']);
+    }
+  }
+
+  scrollTo(id: string, event: Event): void {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  openDocumentation(): void {
+    this.dialogService.open(LandingDocDialogComponent, {
+      closeOnEsc: true,
+      closeOnBackdropClick: true,
+    });
   }
 
   ngOnDestroy(): void {

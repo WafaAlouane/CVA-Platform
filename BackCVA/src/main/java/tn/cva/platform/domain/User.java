@@ -37,10 +37,16 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private UserRole role = UserRole.ADMIN;
+    private UserRole role = UserRole.ACTOR_A;
 
     @Column(nullable = false)
     private Boolean active = true;
+
+    /**
+     * Force l'utilisateur à changer son mot de passe temporaire à la prochaine connexion.
+     */
+    @Column(nullable = false)
+    private Boolean mustChangePassword = true;
 
     @Column(length = 20)
     private String phone;
@@ -57,6 +63,14 @@ public class User {
     @JoinColumn(name = "country_id")
     private Territory country;
 
+    /**
+     * IPCC sector assigned to this user (PFS role only).
+     * A PFS can only view ActivityData whose Flux belongs to this sector.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ipcc_sector_id")
+    private IpccSector ipccSector;
+
     @CreatedDate
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -64,6 +78,11 @@ public class User {
     @LastModifiedDate
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    /**
+     * Date de suppression logique. NULL = utilisateur actif/non supprimé.
+     */
+    private LocalDateTime deletedAt;
 
     @Transient
     public String getFullName() {

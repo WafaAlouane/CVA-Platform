@@ -1,30 +1,35 @@
 package tn.cva.platform.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.cva.platform.domain.*;
 import tn.cva.platform.domain.enums.DataStatus;
+import tn.cva.platform.domain.enums.UserRole;
 import tn.cva.platform.domain.enums.VentilationDimension;
 import tn.cva.platform.dto.ActivityDataDto;
-import tn.cva.platform.dto.InstallationBilanLineDto;
 import tn.cva.platform.dto.VentilationLineDto;
 import tn.cva.platform.exception.DuplicateResourceException;
 import tn.cva.platform.exception.ResourceNotFoundException;
+import tn.cva.platform.n8n.N8nWebhookService;
 import tn.cva.platform.repository.ActivityDataRepository;
 import tn.cva.platform.repository.ActivitySectorRepository;
 import tn.cva.platform.repository.CampaignRepository;
 import tn.cva.platform.repository.FluxRepository;
-import tn.cva.platform.repository.InstallationBilanLineRepository;
 import tn.cva.platform.repository.TechnologyRepository;
 import tn.cva.platform.repository.TerritoryRepository;
 import tn.cva.platform.repository.UserRepository;
 import tn.cva.platform.repository.VentilationLineRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,24 +40,75 @@ public class ActivityDataService {
     private final CampaignRepository campaignRepository;
     private final FluxRepository fluxRepository;
     private final VentilationLineRepository ventilationLineRepository;
-    private final InstallationBilanLineRepository installationBilanLineRepository;
     private final TerritoryRepository territoryRepository;
     private final ActivitySectorRepository activitySectorRepository;
     private final TechnologyRepository technologyRepository;
     private final UserRepository userRepository;
+    private final AuditLogService auditLogService;
+    private final NotificationService notificationService;
+    private final N8nWebhookService n8nWebhookService;
+
+    // -------------------------------------------------------------------------
+    // Read operations
+    // -------------------------------------------------------------------------
 
     @Transactional(readOnly = true)
-    public List<ActivityDataDto> findAll() {
-        return activityDataRepository.findAll().stream()
-                .map(this::toDto)
-                .collect(Collectors.toList());
+    public Page<ActivityDataDto> findAll(String userEmail, Pageable pageable) {
+        User currentUser = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found: " + userEmail));
+        return switch (currentUser.getRole()) {
+            case SUPERADMIN, PFN -> activityDataRepository.findAll(pageable).map(this::toDto);
+            case PFS -> {
+                if (currentUser.getIpccSector() == null) yield Page.empty(pageable);
+                yield activityDataRepository
+                        .findByFlux_IpccSector_Id(currentUser.getIpccSector().getId(), pageable)
+                        .map(this::toDto);
+            }
+            case ACTOR_A, ACTOR_B, ACTOR_C ->
+                    activityDataRepository.findByCreatedById(currentUser.getId(), pageable)
+                            .map(this::toDto);
+        };
+    }
+
+    /**
+     * Variante non paginee de findAll(), pour les cas d'usage qui doivent parcourir
+     * l'integralite des ActivityData visibles pour un utilisateur (ex: agregation SIG).
+     * Reutilise exactement la meme logique de visibilite par role que findAll().
+     */
+    @Transactional(readOnly = true)
+    public List<ActivityData> findAllVisible(String userEmail) {
+        User currentUser = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found: " + userEmail));
+        return switch (currentUser.getRole()) {
+            case SUPERADMIN, PFN -> activityDataRepository.findAll();
+            case PFS -> {
+                if (currentUser.getIpccSector() == null) yield List.of();
+                yield activityDataRepository.findByFlux_IpccSector_Id(currentUser.getIpccSector().getId());
+            }
+            case ACTOR_A, ACTOR_B, ACTOR_C ->
+                    activityDataRepository.findByCreatedById(currentUser.getId());
+        };
     }
 
     @Transactional(readOnly = true)
-    public List<ActivityDataDto> findByCampaignId(Long campaignId) {
-        return activityDataRepository.findByCampaignId(campaignId).stream()
-                .map(this::toDto)
-                .collect(Collectors.toList());
+    public Page<ActivityDataDto> findByCampaignId(Long campaignId, String userEmail, Pageable pageable) {
+        User currentUser = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found: " + userEmail));
+        return switch (currentUser.getRole()) {
+            case SUPERADMIN, PFN ->
+                    activityDataRepository.findByCampaignId(campaignId, pageable).map(this::toDto);
+            case PFS -> {
+                if (currentUser.getIpccSector() == null) yield Page.empty(pageable);
+                yield activityDataRepository
+                        .findByFlux_IpccSector_IdAndCampaignId(
+                                currentUser.getIpccSector().getId(), campaignId, pageable)
+                        .map(this::toDto);
+            }
+            case ACTOR_A, ACTOR_B, ACTOR_C ->
+                    activityDataRepository
+                            .findByCreatedByIdAndCampaignId(currentUser.getId(), campaignId, pageable)
+                            .map(this::toDto);
+        };
     }
 
     @Transactional(readOnly = true)
@@ -62,15 +118,18 @@ public class ActivityDataService {
         return toDto(activityData);
     }
 
+    // -------------------------------------------------------------------------
+    // Write operations
+    // -------------------------------------------------------------------------
+
     @Transactional
     public ActivityDataDto create(ActivityDataDto dto, Long userId) {
-        // Check if activity data already exists for this campaign and flux
         if (activityDataRepository.existsByCampaignIdAndFluxId(dto.getCampaignId(), dto.getFluxId())) {
             throw new DuplicateResourceException(
-                "Une donnée d'activité existe déjà pour la campagne " + dto.getCampaignId() + 
+                "Une donnée d'activité existe déjà pour la campagne " + dto.getCampaignId() +
                 " et le flux " + dto.getFluxId() + ". Veuillez modifier l'entrée existante.");
         }
-        
+
         Campaign campaign = campaignRepository.findById(dto.getCampaignId())
                 .orElseThrow(() -> new ResourceNotFoundException("Campaign", "id", dto.getCampaignId()));
 
@@ -97,9 +156,24 @@ public class ActivityDataService {
     }
 
     @Transactional
-    public ActivityDataDto update(Long id, ActivityDataDto dto) {
+    public ActivityDataDto update(Long id, ActivityDataDto dto, String userEmail) {
+        User currentUser = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found: " + userEmail));
+
         ActivityData activityData = activityDataRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("ActivityData not found with id: " + id));
+
+        if (activityData.getStatus() == DataStatus.VALIDATED) {
+            throw new IllegalStateException("Les données validées ne peuvent plus être modifiées");
+        }
+
+        if (List.of(UserRole.ACTOR_A, UserRole.ACTOR_B, UserRole.ACTOR_C)
+                .contains(currentUser.getRole())) {
+            if (activityData.getCreatedBy() == null ||
+                    !activityData.getCreatedBy().getId().equals(currentUser.getId())) {
+                throw new AccessDeniedException("Vous ne pouvez modifier que vos propres données");
+            }
+        }
 
         activityData.setValueL0(dto.getValueL0());
         activityData.setUnit(dto.getUnit());
@@ -112,32 +186,165 @@ public class ActivityDataService {
         return toDto(updated);
     }
 
+    // -------------------------------------------------------------------------
+    // Workflow de validation
+    // -------------------------------------------------------------------------
+
+    @Transactional
+    public ActivityDataDto submit(Long id, String callerEmail) {
+        User caller = userRepository.findByEmail(callerEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouvé : " + callerEmail));
+        ActivityData data = activityDataRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("ActivityData", "id", id));
+
+        if (data.getCreatedBy() == null || !data.getCreatedBy().getId().equals(caller.getId())) {
+            throw new AccessDeniedException("Vous ne pouvez soumettre que vos propres données");
+        }
+        if (data.getStatus() != DataStatus.DRAFT) {
+            throw new IllegalStateException("Seules les données en DRAFT peuvent être soumises");
+        }
+
+        data.setStatus(DataStatus.SUBMITTED);
+        activityDataRepository.save(data);
+        auditLogService.logSubmit("ActivityData", id, caller.getId());
+
+        // Notifie PFN, SUPERADMIN et le PFS responsable du secteur
+        final Long sectorId = data.getFlux().getIpccSector() != null
+            ? data.getFlux().getIpccSector().getId() : null;
+        userRepository.findByRoleIn(List.of(UserRole.PFS, UserRole.PFN, UserRole.SUPERADMIN))
+            .stream()
+            .filter(u -> u.getRole() == UserRole.PFN
+                      || u.getRole() == UserRole.SUPERADMIN
+                      || (sectorId != null
+                          && u.getIpccSector() != null
+                          && u.getIpccSector().getId().equals(sectorId)))
+            .forEach(u -> notificationService.notify(
+                u.getId(),
+                "Nouvelle donnée à valider",
+                caller.getFullName() + " a soumis des données : " + data.getFlux().getName(),
+                "WARNING",
+                "ActivityData",
+                data.getId()
+            ));
+
+        // Webhook n8n — escalade de validation (non bloquant)
+        String verificateurEmail = sectorId != null
+            ? userRepository.findByRole(UserRole.PFS).stream()
+                .filter(u -> u.getIpccSector() != null && u.getIpccSector().getId().equals(sectorId))
+                .map(User::getEmail)
+                .findFirst()
+                .orElse(null)
+            : null;
+        String pfnEmail = userRepository.findByRole(UserRole.PFN).stream()
+            .filter(u -> u.getDeletedAt() == null)
+            .map(User::getEmail)
+            .collect(java.util.stream.Collectors.joining(","));
+        Map<String, Object> payload = Map.of(
+            "activityDataId", data.getId(),
+            "nouveauStatut", data.getStatus().name(),
+            "campagneId", data.getCampaign().getId(),
+            "secteurId", sectorId != null ? sectorId : 0L,
+            "soumisLe", java.time.LocalDateTime.now().toString(),
+            "verificateurEmail", verificateurEmail != null ? verificateurEmail : "",
+            "pfnEmail", pfnEmail != null ? pfnEmail : ""
+        );
+        n8nWebhookService.notifierValidation(payload, callerEmail);
+
+        return toDto(data);
+    }
+
+    @Transactional
+    public ActivityDataDto validate(Long id, String callerEmail, String comment) {
+        User caller = userRepository.findByEmail(callerEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouvé : " + callerEmail));
+        ActivityData data = activityDataRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("ActivityData", "id", id));
+
+        if (data.getStatus() != DataStatus.SUBMITTED) {
+            throw new IllegalStateException("Seules les données SUBMITTED peuvent être validées");
+        }
+
+        data.setStatus(DataStatus.VALIDATED);
+        data.setValidatedBy(caller);
+        data.setValidatedAt(java.time.LocalDateTime.now());
+        if (comment != null && !comment.isBlank()) {
+            data.setComment(comment);
+        }
+        activityDataRepository.save(data);
+        auditLogService.logValidation("ActivityData", id, true, comment, caller.getId());
+
+        if (data.getCreatedBy() != null) {
+            notificationService.notify(
+                data.getCreatedBy().getId(),
+                "Données validées",
+                "Vos données \"" + data.getFlux().getName()
+                    + "\" ont été validées par " + caller.getFullName(),
+                "SUCCESS",
+                "ActivityData",
+                data.getId()
+            );
+        }
+
+        return toDto(data);
+    }
+
+    @Transactional
+    public ActivityDataDto reject(Long id, String callerEmail, String comment) {
+        User caller = userRepository.findByEmail(callerEmail)
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouvé : " + callerEmail));
+        ActivityData data = activityDataRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("ActivityData", "id", id));
+
+        if (data.getStatus() != DataStatus.SUBMITTED) {
+            throw new IllegalStateException("Seules les données SUBMITTED peuvent être rejetées");
+        }
+        if (comment == null || comment.isBlank()) {
+            throw new IllegalArgumentException("Un motif de rejet est obligatoire");
+        }
+
+        data.setStatus(DataStatus.REJECTED);
+        data.setComment(comment);
+        activityDataRepository.save(data);
+        auditLogService.logValidation("ActivityData", id, false, comment, caller.getId());
+
+        if (data.getCreatedBy() != null) {
+            notificationService.notify(
+                data.getCreatedBy().getId(),
+                "Données rejetées",
+                "Vos données \"" + data.getFlux().getName()
+                    + "\" ont été rejetées. Motif : " + comment,
+                "DANGER",
+                "ActivityData",
+                data.getId()
+            );
+        }
+
+        return toDto(data);
+    }
+
     @Transactional
     public ActivityDataDto addVentilations(Long activityDataId, List<VentilationLineDto> ventilationDtos, VentilationDimension dimension) {
         ActivityData activityData = activityDataRepository.findById(activityDataId)
                 .orElseThrow(() -> new RuntimeException("ActivityData not found with id: " + activityDataId));
 
-        // Remove existing ventilations for this dimension
         List<VentilationLine> existingVentilations = ventilationLineRepository
                 .findByActivityDataIdAndDimension(activityDataId, dimension);
         ventilationLineRepository.deleteAll(existingVentilations);
+        ventilationLineRepository.flush();
 
-        // Create new ventilations
         List<VentilationLine> newVentilations = new ArrayList<>();
         for (VentilationLineDto dto : ventilationDtos) {
             VentilationLine ventilation = new VentilationLine();
             ventilation.setActivityData(activityData);
             ventilation.setDimension(dimension);
             ventilation.setValue(dto.getValue());
-            
-            // Calculate percentage
+
             BigDecimal percentage = dto.getValue()
                     .divide(activityData.getValueL0(), 4, RoundingMode.HALF_UP)
                     .multiply(BigDecimal.valueOf(100));
             ventilation.setPercentage(percentage);
             ventilation.setComment(dto.getComment());
 
-            // Set appropriate reference based on dimension
             switch (dimension) {
                 case TERRITORY:
                     Territory territory = territoryRepository.findById(dto.getTerritoryId())
@@ -164,36 +371,7 @@ public class ActivityDataService {
         }
 
         ventilationLineRepository.saveAll(newVentilations);
-        
-        // Refresh activityData to get updated ventilations
-        activityData = activityDataRepository.findById(activityDataId).orElseThrow();
-        return toDto(activityData);
-    }
 
-    @Transactional
-    public ActivityDataDto replaceInstallationBilan(Long activityDataId, List<InstallationBilanLineDto> lines) {
-        ActivityData activityData = activityDataRepository.findById(activityDataId)
-                .orElseThrow(() -> new RuntimeException("ActivityData not found with id: " + activityDataId));
-
-        installationBilanLineRepository.deleteByActivityDataId(activityDataId);
-
-        List<InstallationBilanLine> entities = new ArrayList<>();
-        for (InstallationBilanLineDto dto : lines) {
-            InstallationBilanLine line = new InstallationBilanLine();
-            line.setActivityData(activityData);
-            line.setPoste(dto.getPoste());
-            line.setUnit(dto.getUnit());
-            line.setQuantity(dto.getQuantity());
-            line.setComment(dto.getComment());
-
-            Flux flux = fluxRepository.findById(dto.getFluxId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Flux", "id", dto.getFluxId()));
-            line.setFlux(flux);
-
-            entities.add(line);
-        }
-
-        installationBilanLineRepository.saveAll(entities);
         activityData = activityDataRepository.findById(activityDataId).orElseThrow();
         return toDto(activityData);
     }
@@ -205,6 +383,10 @@ public class ActivityDataService {
         }
         activityDataRepository.deleteById(id);
     }
+
+    // -------------------------------------------------------------------------
+    // Mapping helpers
+    // -------------------------------------------------------------------------
 
     private ActivityDataDto toDto(ActivityData entity) {
         ActivityDataDto dto = new ActivityDataDto();
@@ -227,32 +409,16 @@ public class ActivityDataService {
             dto.setCreatedById(entity.getCreatedBy().getId());
             dto.setCreatedByName(entity.getCreatedBy().getFullName());
         }
+        if (entity.getValidatedBy() != null) {
+            dto.setValidatedById(entity.getValidatedBy().getId());
+            dto.setValidatedByName(entity.getValidatedBy().getFullName());
+        }
+        dto.setValidatedAt(entity.getValidatedAt());
 
-        // Map ventilations
         dto.setVentilations(entity.getVentilations().stream()
                 .map(this::toVentilationDto)
                 .collect(Collectors.toList()));
 
-        // Map installation bilan (L4)
-        dto.setInstallationBilan(entity.getInstallationBilan().stream()
-            .map(this::toInstallationBilanDto)
-            .collect(Collectors.toList()));
-
-        return dto;
-    }
-
-    private InstallationBilanLineDto toInstallationBilanDto(InstallationBilanLine entity) {
-        InstallationBilanLineDto dto = new InstallationBilanLineDto();
-        dto.setId(entity.getId());
-        dto.setPoste(entity.getPoste());
-        dto.setPosteName(entity.getPoste() != null ? entity.getPoste().name() : null);
-        if (entity.getFlux() != null) {
-            dto.setFluxId(entity.getFlux().getId());
-            dto.setFluxName(entity.getFlux().getName());
-        }
-        dto.setUnit(entity.getUnit());
-        dto.setQuantity(entity.getQuantity());
-        dto.setComment(entity.getComment());
         return dto;
     }
 
@@ -264,7 +430,6 @@ public class ActivityDataService {
         dto.setPercentage(entity.getPercentage());
         dto.setComment(entity.getComment());
 
-        // Set appropriate reference fields based on dimension
         switch (entity.getDimension()) {
             case TERRITORY:
                 if (entity.getTerritory() != null) {
@@ -275,7 +440,6 @@ public class ActivityDataService {
                 break;
             case SECTOR:
                 if (entity.getActivitySector() != null) {
-                    // Set both old and new field names for backward compatibility
                     dto.setSectorId(entity.getActivitySector().getId());
                     dto.setSectorName(entity.getActivitySector().getName());
                     dto.setSectorCode(entity.getActivitySector().getCode());

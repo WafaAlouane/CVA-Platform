@@ -1,15 +1,20 @@
 package tn.cva.platform.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.cva.platform.domain.Campaign;
+import tn.cva.platform.domain.User;
 import tn.cva.platform.domain.enums.CampaignStatus;
+import tn.cva.platform.domain.enums.UserRole;
 import tn.cva.platform.dto.CampaignDto;
+import tn.cva.platform.n8n.N8nWebhookService;
 import tn.cva.platform.repository.CampaignRepository;
 import tn.cva.platform.repository.UserRepository;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,6 +23,7 @@ public class CampaignService {
 
     private final CampaignRepository campaignRepository;
     private final UserRepository userRepository;
+    private final N8nWebhookService n8nWebhookService;
 
     @Transactional(readOnly = true)
     public List<CampaignDto> findAll() {
@@ -35,10 +41,6 @@ public class CampaignService {
 
     @Transactional
     public CampaignDto create(CampaignDto dto, Long userId) {
-        if (campaignRepository.existsByYear(dto.getYear())) {
-            throw new RuntimeException("Campaign for year " + dto.getYear() + " already exists");
-        }
-
         Campaign campaign = new Campaign();
         campaign.setYear(dto.getYear());
         campaign.setName(dto.getName());
@@ -73,6 +75,26 @@ public class CampaignService {
 
         campaign.setStatus(status);
         Campaign updated = campaignRepository.save(campaign);
+
+        if (status == CampaignStatus.OFFICIAL) {
+            // Webhook n8n — generation du rapport PDF (non bloquant)
+            List<String> destinataires = userRepository.findByRoleIn(List.of(UserRole.PFN, UserRole.SUPERADMIN))
+                    .stream()
+                    .map(User::getEmail)
+                    .toList();
+            Map<String, Object> payload = Map.of(
+                "campaignId", updated.getId(),
+                "campaignNom", updated.getName(),
+                "annee", updated.getYear(),
+                "datePublication", java.time.LocalDateTime.now().toString(),
+                "destinataires", destinataires
+            );
+            String declencheur = SecurityContextHolder.getContext().getAuthentication() != null
+                ? SecurityContextHolder.getContext().getAuthentication().getName()
+                : "system";
+            n8nWebhookService.notifierRapportPdf(payload, declencheur);
+        }
+
         return toDto(updated);
     }
 

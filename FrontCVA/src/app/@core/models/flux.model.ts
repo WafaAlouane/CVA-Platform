@@ -16,13 +16,4 @@ export interface Flux {
   ipccSectorCode?: string;
   ipccSectorName?: string;
   
-  // Ventilation requirements
-  /** Whether territorial breakdown (L1) is required */
-  requiresL1: boolean;
-  /** Whether economic sector breakdown (L2) is required */
-  requiresL2: boolean;
-  /** Whether technology breakdown (L3) is required */
-  requiresL3: boolean;
-  /** Whether installation/site breakdown (L4) is required */
-  requiresL4: boolean;
 }

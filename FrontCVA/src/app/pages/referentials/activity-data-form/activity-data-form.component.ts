@@ -3,28 +3,27 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { switchMap, map } from 'rxjs/operators';
 import { NbToastrService } from '@nebular/theme';
-import { 
-  ActivityData, 
-  DataMethod, 
-  DataStatus, 
-  VentilationDimension, 
-  VentilationLine, 
-  InstallationBilanLine,
+import {
+  ActivityData,
+  DataMethod,
+  DataStatus,
+  VentilationDimension,
+  VentilationLine,
   GOUVERNORATS,
   SECTEURS_ACTIVITE,
   TECHNOLOGIES,
-  FLUX_L4,
-  POSTES_L4,
   UNITES,
-  METHODES_L0,
-  PosteL4
+  METHODES_L0
 } from '../../../@core/models/activity-data.model';
 import { ActivityDataService } from '../../../@core/services/domain/activity-data.service';
+import { ExportService } from '../../../@core/services/domain/export.service';
 import { CampaignService } from '../../../@core/services/domain/campaign.service';
 import { FluxService } from '../../../@core/services/domain/flux.service';
 import { TerritoryService } from '../../../@core/services/domain/territory.service';
 import { ActivitySectorService } from '../../../@core/services/domain/activity-sector.service';
 import { TechnologyService } from '../../../@core/services/domain/technology.service';
+import { AuthService } from '../../../@core/services/technical/auth.service';
+import { LoginResponse, UserRole } from '../../../@core/models/user.model';
 import { Campaign } from '../../../@core/models/campaign.model';
 import { Flux } from '../../../@core/models/flux.model';
 
@@ -37,7 +36,20 @@ export class ActivityDataFormComponent implements OnInit {
   campaignId: number;
   campaign: Campaign;
   loading = false;
-  
+  highlightedId: number | null = null;
+
+  currentUser: LoginResponse | null = null;
+  DataStatus = DataStatus;
+  UserRole = UserRole;
+
+  // Workflow modals
+  showRejectModal = false;
+  showValidateModal = false;
+  selectedItem: ActivityData | null = null;
+  rejectComment = '';
+  validateComment = '';
+  processingAction = false;
+
   fluxList: Flux[] = [];
   selectedFlux: Flux;
   existingData: ActivityData[] = [];
@@ -45,9 +57,6 @@ export class ActivityDataFormComponent implements OnInit {
   // Modèles de données constantes
   methods = METHODES_L0;
   units = UNITES;
-  fluxL4 = FLUX_L4;
-  postesL4 = POSTES_L4;
-  
   // Loaded from APIs
   gouvernorats: any[] = [];
   secteursActivite: any[] = [];
@@ -61,30 +70,41 @@ export class ActivityDataFormComponent implements OnInit {
     unit: 'm³',
     method: DataMethod.PRODUCTION,
     status: DataStatus.DRAFT,
-    ventilations: [],
-    installationBilan: []
+    ventilations: []
   };
 
   // Liste de travail pour les onglets
   l1Lines: VentilationLine[] = [];
   l2Lines: VentilationLine[] = [];
   l3Lines: VentilationLine[] = [];
-  l4Lines: InstallationBilanLine[] = [];
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private activityDataService: ActivityDataService,
+    private exportService: ExportService,
     private campaignService: CampaignService,
     private fluxService: FluxService,
     private territoryService: TerritoryService,
     private activitySectorService: ActivitySectorService,
     private technologyService: TechnologyService,
+    private authService: AuthService,
     private toastrService: NbToastrService
   ) {}
 
+  exportCsv(): void {
+    this.exportService.exportCsv(this.campaignId);
+  }
+
+  exportPdf(): void {
+    this.exportService.exportPdf(this.campaignId);
+  }
+
   ngOnInit(): void {
+    this.currentUser = this.authService.currentUserValue;
     const id = this.route.snapshot.paramMap.get('id');
+    const highlight = this.route.snapshot.queryParamMap.get('highlight');
+    this.highlightedId = highlight ? +highlight : null;
     if (id) {
       this.campaignId = +id;
       this.activityData.campaignId = this.campaignId;
@@ -117,8 +137,11 @@ export class ActivityDataFormComponent implements OnInit {
 
     // Charger les données d'activité déjà existantes pour cette campagne
     this.activityDataService.findByCampaignId(this.campaignId).subscribe({
-      next: (data) => {
-        this.existingData = data;
+      next: (response) => {
+        this.existingData = response.content;
+        if (this.highlightedId) {
+          setTimeout(() => this.scrollToHighlighted());
+        }
       }
     });
 
@@ -160,7 +183,6 @@ export class ActivityDataFormComponent implements OnInit {
       this.l1Lines = (existing.ventilations || []).filter(v => v.dimension === VentilationDimension.TERRITORY);
       this.l2Lines = (existing.ventilations || []).filter(v => v.dimension === VentilationDimension.SECTOR);
       this.l3Lines = (existing.ventilations || []).filter(v => v.dimension === VentilationDimension.TECHNOLOGY);
-      this.l4Lines = existing.installationBilan || [];
     } else {
       // Nouveau flux vierge
       this.activityData.id = undefined;
@@ -175,7 +197,6 @@ export class ActivityDataFormComponent implements OnInit {
       this.l1Lines = [];
       this.l2Lines = [];
       this.l3Lines = [];
-      this.l4Lines = [];
     }
   }
 
@@ -185,14 +206,14 @@ export class ActivityDataFormComponent implements OnInit {
       return;
     }
     this.toastrService.success('Données L0 sauvegardées en brouillon.', 'Succès');
-    // Initialize default ventilations if empty
-    if (this.selectedFlux?.requiresL1 && this.l1Lines.length === 0) {
+    // Initialiser les ventilations par défaut si vides
+    if (this.l1Lines.length === 0) {
       this.l1Lines.push(this.createEmptyVentilation(VentilationDimension.TERRITORY));
     }
-    if (this.selectedFlux?.requiresL2 && this.l2Lines.length === 0) {
+    if (this.l2Lines.length === 0) {
       this.l2Lines.push(this.createEmptyVentilation(VentilationDimension.SECTOR));
     }
-    if (this.selectedFlux?.requiresL3 && this.l3Lines.length === 0) {
+    if (this.l3Lines.length === 0) {
       this.l3Lines.push(this.createEmptyVentilation(VentilationDimension.TECHNOLOGY));
     }
   }
@@ -255,19 +276,125 @@ export class ActivityDataFormComponent implements OnInit {
     this.toastrService.info('Équilibrage automatique appliqué.', 'Info');
   }
 
-  // --- L4 BILAN ---
+  // --- WORKFLOW DE VALIDATION ---
 
-  createEmptyL4(): InstallationBilanLine {
-    return {
-      poste: PosteL4.ENERGIE_DIRECTE,
-      fluxId: 1, // par défaut
-      quantity: 0,
-      unit: 'm³'
-    };
+  trackByActivityDataId(_index: number, item: ActivityData): number | undefined {
+    return item.id;
   }
 
-  addL4(): void {
-    this.l4Lines.push(this.createEmptyL4());
+  private scrollToHighlighted(): void {
+    const el = document.getElementById('activity-data-row-' + this.highlightedId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  canSubmit(item: ActivityData): boolean {
+    return item.status === DataStatus.DRAFT
+      && item.createdById === this.currentUser?.id
+      && [UserRole.ACTOR_A, UserRole.SUPERADMIN, UserRole.PFN].includes(this.currentUser?.role as UserRole);
+  }
+
+  canValidate(item: ActivityData): boolean {
+    return item.status === DataStatus.SUBMITTED
+      && [UserRole.PFS, UserRole.PFN, UserRole.SUPERADMIN].includes(this.currentUser?.role as UserRole);
+  }
+
+  submitItem(item: ActivityData): void {
+    this.processingAction = true;
+    this.activityDataService.submit(item.id!).subscribe({
+      next: (updated) => {
+        const idx = this.existingData.findIndex(d => d.id === item.id);
+        if (idx >= 0) this.existingData[idx] = updated;
+        if (this.activityData.id === item.id) this.activityData.status = updated.status;
+        this.toastrService.success('Données soumises avec succès', 'Succès');
+        this.processingAction = false;
+      },
+      error: (err) => {
+        this.toastrService.danger(err.error?.message || 'Erreur lors de la soumission', 'Erreur');
+        this.processingAction = false;
+      }
+    });
+  }
+
+  openValidateModal(item: ActivityData): void {
+    this.selectedItem = item;
+    this.validateComment = '';
+    this.showValidateModal = true;
+  }
+
+  closeValidateModal(): void {
+    this.showValidateModal = false;
+    this.selectedItem = null;
+  }
+
+  confirmValidate(): void {
+    if (!this.selectedItem) return;
+    this.processingAction = true;
+    this.activityDataService.validate(this.selectedItem.id!, this.validateComment).subscribe({
+      next: (updated) => {
+        const idx = this.existingData.findIndex(d => d.id === this.selectedItem!.id);
+        if (idx >= 0) this.existingData[idx] = updated;
+        this.toastrService.success('Données validées', 'Succès');
+        this.processingAction = false;
+        this.closeValidateModal();
+      },
+      error: (err) => {
+        this.toastrService.danger(err.error?.message || 'Erreur lors de la validation', 'Erreur');
+        this.processingAction = false;
+      }
+    });
+  }
+
+  openRejectModal(item: ActivityData): void {
+    this.selectedItem = item;
+    this.rejectComment = '';
+    this.showRejectModal = true;
+  }
+
+  closeRejectModal(): void {
+    this.showRejectModal = false;
+    this.selectedItem = null;
+  }
+
+  confirmReject(): void {
+    if (!this.selectedItem || !this.rejectComment.trim()) return;
+    this.processingAction = true;
+    this.activityDataService.reject(this.selectedItem.id!, this.rejectComment).subscribe({
+      next: (updated) => {
+        const idx = this.existingData.findIndex(d => d.id === this.selectedItem!.id);
+        if (idx >= 0) this.existingData[idx] = updated;
+        this.toastrService.warning('Données rejetées', 'Rejet');
+        this.processingAction = false;
+        this.closeRejectModal();
+      },
+      error: (err) => {
+        this.toastrService.danger(err.error?.message || 'Erreur lors du rejet', 'Erreur');
+        this.processingAction = false;
+      }
+    });
+  }
+
+  submitCurrentData(): void {
+    if (!this.activityData.id) {
+      this.toastrService.warning('Sauvegardez d\'abord le brouillon avant de soumettre', 'Attention');
+      return;
+    }
+    if (this.activityData.status !== DataStatus.DRAFT) {
+      this.toastrService.warning('Seules les données en brouillon peuvent être soumises', 'Attention');
+      return;
+    }
+    this.submitItem(this.activityData as ActivityData);
+  }
+
+  getStatusLabel(status: DataStatus | undefined): string {
+    const labels: Record<string, string> = {
+      DRAFT: 'Brouillon',
+      SUBMITTED: 'Soumis',
+      VALIDATED: 'Validé',
+      REJECTED: 'Rejeté'
+    };
+    return labels[status as string] || (status as string);
   }
 
   // --- SOUMISSION GLOBALE ---
@@ -281,7 +408,6 @@ export class ActivityDataFormComponent implements OnInit {
       ...this.l2Lines,
       ...this.l3Lines
     ];
-    this.activityData.installationBilan = this.l4Lines;
     this.activityData.status = status;
 
     const saveRequest = this.activityData.id
@@ -310,12 +436,6 @@ export class ActivityDataFormComponent implements OnInit {
            ops.push(this.activityDataService.addVentilations(savedData.id, VentilationDimension.TECHNOLOGY, this.l3Lines));
         } else {
            ops.push(this.activityDataService.addVentilations(savedData.id, VentilationDimension.TECHNOLOGY, []));
-        }
-
-        if (this.l4Lines.length > 0) {
-           ops.push(this.activityDataService.replaceInstallationBilan(savedData.id, this.l4Lines));
-        } else {
-           ops.push(this.activityDataService.replaceInstallationBilan(savedData.id, []));
         }
 
         return forkJoin(ops).pipe(map(() => savedData));

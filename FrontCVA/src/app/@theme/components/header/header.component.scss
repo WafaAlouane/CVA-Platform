@@ -23,10 +23,6 @@
     cursor: pointer;
   }
 
-  ::ng-deep nb-search button {
-    padding: 0!important;
-  }
-
   .header-container {
     display: flex;
     align-items: center;
@@ -39,6 +35,28 @@
       color: nb-theme(text-hint-color);
       nb-icon {
         font-size: 1.75rem;
+      }
+    }
+
+    .back-button {
+      position: absolute;
+      top: 56px;
+      // left is set dynamically via [style.left]="sidebarLeftOffset" in the
+      // template — it must track the sidebar's current width (expanded,
+      // compacted, or collapsed off-canvas on small screens).
+      z-index: 1041;
+      color: #004577;
+      font-size: 1.1rem;
+      text-decoration: none;
+      cursor: pointer;
+
+      nb-icon {
+        font-size: 1.1rem;
+        // Overrides the global `nb-layout-header nav nb-icon { color: #fff !important }`
+        // rule in _cva-custom.scss: Angular's emulated encapsulation adds a
+        // scoping attribute to both selector segments here, giving this rule
+        // higher specificity than that global (unscoped) 3-type-selector rule.
+        color: #004577 !important;
       }
     }
 
@@ -57,6 +75,129 @@
       }
     }
   }
+
+  // ── Notifications ──────────────────────────────────────────────────────────
+  .notif-action {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .notif-bell {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .notif-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
+      border-radius: 8px;
+      background: nb-theme(color-danger-default);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 16px;
+      text-align: center;
+    }
+  }
+
+  .notif-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 340px;
+    max-height: 420px;
+    border-radius: nb-theme(border-radius);
+    background: nb-theme(background-basic-color-1);
+    box-shadow: nb-theme(shadow);
+    border: 1px solid nb-theme(border-basic-color-3);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .notif-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid nb-theme(border-basic-color-3);
+      background: nb-theme(background-basic-color-2);
+
+      strong {
+        font-size: 0.875rem;
+      }
+    }
+
+    .notif-list {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid nb-theme(border-basic-color-2);
+      transition: background 0.15s;
+      cursor: pointer;
+
+      &:last-child { border-bottom: none; }
+      &.unread { background: nb-theme(background-basic-color-2); }
+      &:hover { background: nb-theme(background-basic-color-3); }
+
+      .notif-dot {
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-top: 5px;
+
+        &.dot-SUCCESS { background: nb-theme(color-success-default); }
+        &.dot-WARNING { background: nb-theme(color-warning-default); }
+        &.dot-DANGER  { background: nb-theme(color-danger-default);  }
+        &.dot-INFO    { background: nb-theme(color-info-default);    }
+      }
+
+      .notif-body {
+        flex: 1;
+        min-width: 0;
+
+        .notif-title {
+          margin: 0 0 2px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: nb-theme(text-basic-color);
+        }
+
+        .notif-msg {
+          margin: 0 0 4px;
+          font-size: 0.78rem;
+          color: nb-theme(text-hint-color);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .notif-time {
+          font-size: 0.72rem;
+          color: nb-theme(text-disabled-color);
+        }
+      }
+    }
+
+    .notif-empty {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: nb-theme(text-hint-color);
+      font-size: 0.875rem;
+    }
+  }
+  // ── /Notifications ─────────────────────────────────────────────────────────
 
   @include media-breakpoint-down(sm) {
     .control-item {

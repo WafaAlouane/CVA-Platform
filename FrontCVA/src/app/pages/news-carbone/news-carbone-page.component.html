@@ -1,0 +1,139 @@
+<div class="news-page">
+
+  <!-- En-tête -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Actualité carbone</h1>
+      <p class="page-subtitle">Veille réglementaire, marché et scientifique liée au carbone</p>
+    </div>
+    <span class="last-updated" *ngIf="lastUpdated">Dernière mise à jour : {{ lastUpdated }}</span>
+  </div>
+
+  <!-- Filtres par catégorie -->
+  <div class="filter-bar">
+    <button
+      *ngFor="let f of filters"
+      type="button"
+      class="filter-chip"
+      [class.active]="activeFilter === f.key"
+      (click)="setFilter(f.key)"
+    >
+      {{ f.label }}
+    </button>
+  </div>
+
+  <ng-container *ngIf="allItems.length > 0; else emptyState">
+    <div class="news-page-body">
+
+      <!-- Colonne principale -->
+      <div class="main-column">
+        <div class="news-full-item" *ngFor="let item of visibleItems">
+          <span class="news-icon-badge" [ngClass]="'cat-' + item.category.toLowerCase()">
+            <nb-icon [icon]="categoryIcon[item.category]"></nb-icon>
+            <span
+              class="signal-dot"
+              *ngIf="item.is_significant"
+              nbTooltip="Signal fort — variation significative détectée"
+            >
+              <nb-icon icon="trending-up-outline"></nb-icon>
+            </span>
+          </span>
+
+          <div class="news-full-text">
+            <div class="news-full-top">
+              <span class="category-tag" [ngClass]="'cat-' + item.category.toLowerCase()">
+                {{ categoryLabel[item.category] }}
+              </span>
+              <span class="signal-tag" *ngIf="item.is_significant">
+                <nb-icon icon="trending-up-outline"></nb-icon>
+                Signal fort
+              </span>
+            </div>
+
+            <a
+              *ngIf="item.url; else plainTitleFull"
+              [href]="item.url"
+              target="_blank"
+              rel="noopener"
+              class="news-full-title"
+            >
+              {{ item.title }}
+            </a>
+            <ng-template #plainTitleFull>
+              <span class="news-full-title news-full-title--plain">{{ item.title }}</span>
+            </ng-template>
+
+            <span class="news-full-sub">{{ item.source }} · {{ timeAgo(item.published_at) }}</span>
+
+            <p class="news-full-summary" *ngIf="item.summary">{{ item.summary }}</p>
+
+            <a *ngIf="item.url" [href]="item.url" target="_blank" rel="noopener" class="read-source-link">
+              Lire la source
+              <nb-icon icon="arrow-forward-outline"></nb-icon>
+            </a>
+          </div>
+        </div>
+
+        <div class="empty-filtered" *ngIf="filteredItems.length === 0">
+          <nb-icon icon="info-outline"></nb-icon>
+          <span>{{ emptyFilterMessage }}</span>
+        </div>
+
+        <div class="load-more-row" *ngIf="hasMore">
+          <button nbButton status="basic" size="small" (click)="loadMore()">
+            Charger plus
+          </button>
+        </div>
+      </div>
+
+      <!-- Colonne latérale -->
+      <div class="side-column">
+        <nb-card class="spotlight-card">
+          <nb-card-header>
+            <nb-icon icon="star-outline"></nb-icon>
+            {{ hasSignificantSpotlight ? 'Signaux forts' : 'À la une' }}
+          </nb-card-header>
+          <nb-card-body>
+            <a
+              *ngFor="let item of spotlightItems"
+              [attr.href]="item.url || null"
+              [attr.target]="item.url ? '_blank' : null"
+              rel="noopener"
+              class="spotlight-item"
+              [class.spotlight-item--plain]="!item.url"
+            >
+              <span class="spotlight-badge" [ngClass]="'cat-' + item.category.toLowerCase()">
+                <nb-icon [icon]="categoryIcon[item.category]"></nb-icon>
+              </span>
+              <span class="spotlight-text">
+                <span class="spotlight-title">{{ item.title }}</span>
+                <span class="spotlight-sub">{{ item.source }} · {{ timeAgo(item.published_at) }}</span>
+              </span>
+            </a>
+          </nb-card-body>
+        </nb-card>
+
+        <nb-card class="counts-card">
+          <nb-card-header>
+            <nb-icon icon="pie-chart-outline"></nb-icon>
+            Répartition
+          </nb-card-header>
+          <nb-card-body>
+            <div class="count-row" *ngFor="let c of categoryCounts">
+              <span class="count-dot" [ngClass]="'cat-' + c.category.toLowerCase()"></span>
+              <span class="count-label">{{ c.label }}</span>
+              <span class="count-value">{{ c.count }}</span>
+            </div>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="empty-page">
+      <nb-icon icon="globe-outline"></nb-icon>
+      <p>Aucune actualité disponible pour le moment.</p>
+    </div>
+  </ng-template>
+</div>

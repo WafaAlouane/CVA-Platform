@@ -50,27 +50,4 @@ public class FluxDto {
      */
     private String ipccSectorName;
 
-    /**
-     * Whether territorial breakdown (L1) is required.
-     * When true, data must include TERRITORY ventilation lines summing to L0.
-     */
-    private boolean requiresL1;
-
-    /**
-     * Whether economic sector breakdown (L2) is required.
-     * When true, data must include SECTOR ventilation lines summing to L0.
-     */
-    private boolean requiresL2;
-
-    /**
-     * Whether technology breakdown (L3) is required.
-     * When true, data must include TECHNOLOGY ventilation lines summing to L0.
-     */
-    private boolean requiresL3;
-
-    /**
-     * Whether installation/site breakdown (L4) is required.
-     * Reserved for future use.
-     */
-    private boolean requiresL4;
 }

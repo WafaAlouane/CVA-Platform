@@ -59,9 +59,9 @@ export class RegisterComponent implements OnInit {
     this.isLoading = true;
     this.errorMessage = '';
 
-    const { firstName, lastName, email, password, phone } = this.registerForm.value;
+    const { firstName, lastName, email, phone } = this.registerForm.value;
 
-    this.authService.register({ firstName, lastName, email, password, phone: phone || undefined }).subscribe({
+    this.authService.register({ firstName, lastName, email, phone: phone || undefined }).subscribe({
       next: () => {
         this.router.navigate(['/pages/dashboard']);
       },

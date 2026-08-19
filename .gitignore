@@ -3,3 +3,6 @@
 .env.local
 !.env.example
 DEPLOYMENT.md
+
+# Claude Code local settings (peut contenir des commandes avec mots de passe/tokens locaux)
+.claude/settings.local.json

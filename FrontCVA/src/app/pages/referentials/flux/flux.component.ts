@@ -80,10 +80,6 @@ export class FluxComponent implements OnInit {
       unit: '',
       description: '',
       ipccSectorId: undefined,
-      requiresL1: false,
-      requiresL2: false,
-      requiresL3: false,
-      requiresL4: false
     };
   }
 

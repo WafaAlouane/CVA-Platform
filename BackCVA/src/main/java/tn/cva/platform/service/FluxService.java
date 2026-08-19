@@ -54,11 +54,10 @@ public class FluxService {
         flux.setDescription(dto.getDescription());
         flux.setIpccSector(ipccSector);
         
-        // Set ventilation requirements
-        flux.setRequiresL1(dto.isRequiresL1());
-        flux.setRequiresL2(dto.isRequiresL2());
-        flux.setRequiresL3(dto.isRequiresL3());
-        flux.setRequiresL4(dto.isRequiresL4());
+        // All flows must have all three ventilations
+        flux.setRequiresL1(true);
+        flux.setRequiresL2(true);
+        flux.setRequiresL3(true);
 
         Flux saved = fluxRepository.save(flux);
         return toDto(saved);
@@ -83,11 +82,10 @@ public class FluxService {
         flux.setDescription(dto.getDescription());
         flux.setIpccSector(ipccSector);
         
-        // Update ventilation requirements
-        flux.setRequiresL1(dto.isRequiresL1());
-        flux.setRequiresL2(dto.isRequiresL2());
-        flux.setRequiresL3(dto.isRequiresL3());
-        flux.setRequiresL4(dto.isRequiresL4());
+        // All flows must have all three ventilations
+        flux.setRequiresL1(true);
+        flux.setRequiresL2(true);
+        flux.setRequiresL3(true);
 
         Flux updated = fluxRepository.save(flux);
         return toDto(updated);
@@ -116,11 +114,6 @@ public class FluxService {
             dto.setIpccSectorName(entity.getIpccSector().getName());
         }
         
-        // Map ventilation requirements
-        dto.setRequiresL1(entity.isRequiresL1());
-        dto.setRequiresL2(entity.isRequiresL2());
-        dto.setRequiresL3(entity.isRequiresL3());
-        dto.setRequiresL4(entity.isRequiresL4());
         
         return dto;
     }

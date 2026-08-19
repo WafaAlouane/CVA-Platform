@@ -363,20 +363,21 @@ ON CONFLICT (code) DO UPDATE SET
 -- Mot de passe: test123 pour tous les utilisateurs de test
 -- Hash BCrypt: $2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK
 
-INSERT INTO users (email, password, first_name, last_name, role, active, organization_id) VALUES
-('admin@cva.tn', '$2a$10$Z3Gjc/epXL8BXKegPYYd2OvLAe/vBRFu9SkEM9.HJgKzOfuKobu1y', 'Admin', 'CVA', 'ADMIN', true, NULL),
-('pfn@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'National', 'PFN', true, 
-    (SELECT id FROM organizations WHERE code = 'MIN-ENV')),
-('pfs.energie@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Énergie', 'PFS', true, 
-    (SELECT id FROM organizations WHERE code = 'ANME')),
-('pfs.dechets@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Déchets', 'PFS', true, 
-    (SELECT id FROM organizations WHERE code = 'ANGED')),
-('acteur.steg@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Acteur', 'STEG', 'ACTOR', true, 
-    (SELECT id FROM organizations WHERE code = 'STEG'))
+INSERT INTO users (email, password, first_name, last_name, role, active, organization_id, ipcc_sector_id) VALUES
+('admin@cva.tn', '$2a$10$Z3Gjc/epXL8BXKegPYYd2OvLAe/vBRFu9SkEM9.HJgKzOfuKobu1y', 'Admin', 'CVA', 'SUPERADMIN', true, NULL, NULL),
+('pfn@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'National', 'PFN', true,
+    (SELECT id FROM organizations WHERE code = 'MIN-ENV'), NULL),
+('pfs.energie@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Énergie', 'PFS', true,
+    (SELECT id FROM organizations WHERE code = 'ANME'), (SELECT id FROM ipcc_sectors WHERE code = '1')),
+('pfs.dechets@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Déchets', 'PFS', true,
+    (SELECT id FROM organizations WHERE code = 'ANGED'), (SELECT id FROM ipcc_sectors WHERE code = '5')),
+('acteur.steg@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Acteur', 'STEG', 'ACTOR_A', true,
+    (SELECT id FROM organizations WHERE code = 'STEG'), NULL)
 ON CONFLICT (email) DO UPDATE SET
     first_name = EXCLUDED.first_name,
     last_name = EXCLUDED.last_name,
-    role = EXCLUDED.role;
+    role = EXCLUDED.role,
+    ipcc_sector_id = EXCLUDED.ipcc_sector_id;
 
 -- =====================================================
 -- 10. AUDIT LOGS DE TEST (optionnel)
