@@ -6,12 +6,8 @@
 
 // This file is required by karma.conf.js and loads recursively all the .spec and framework files
 
-import 'zone.js/dist/long-stack-trace-zone';
-import 'zone.js/dist/proxy.js';
-import 'zone.js/dist/sync-test';
-import 'zone.js/dist/jasmine-patch';
-import 'zone.js/dist/async-test';
-import 'zone.js/dist/fake-async-test';
+import 'zone.js';
+import 'zone.js/testing';
 import { getTestBed } from '@angular/core/testing';
 import {
   BrowserDynamicTestingModule,
@@ -31,5 +27,17 @@ getTestBed().initTestEnvironment(
     teardown: { destroyAfterEach: false },
 },
 );
+// Charge explicitement les fichiers de test : la détection automatique par
+// "include" (glob **/*.spec.ts) ne fonctionne pas dans cette configuration
+// (bug/incompatibilité du builder karma avec Angular 16 sur ce projet).
+// À retirer si la détection automatique est un jour réparée.
+import './app/sanity.spec';
+import './app/@core/guards/auth.guard.spec';
+import './app/@core/guards/must-change-password.guard.spec';
+import './app/@core/guards/role.guard.spec';
+import './app/@core/interceptors/error.interceptor.spec';
+import './app/@core/interceptors/jwt.interceptor.spec';
+import './app/@core/services/technical/auth.service.spec';
+
 // Finally, start Karma to run the tests.
 __karma__.start();
