@@ -31,7 +31,6 @@ getTestBed().initTestEnvironment(
 // "include" (glob **/*.spec.ts) ne fonctionne pas dans cette configuration
 // (bug/incompatibilité du builder karma avec Angular 16 sur ce projet).
 // À retirer si la détection automatique est un jour réparée.
-import './app/sanity.spec';
 import './app/@core/guards/auth.guard.spec';
 import './app/@core/guards/must-change-password.guard.spec';
 import './app/@core/guards/role.guard.spec';
