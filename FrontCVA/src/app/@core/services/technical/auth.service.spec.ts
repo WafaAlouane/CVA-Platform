@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { AuthService } from './auth.service';
 import { NotificationService } from '../domain/notification.service';
 import { LoginResponse, UserRole } from '../../models/user.model';
 import { environment } from '../../../../environments/environment';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 /** Construit un faux JWT (header.payload.signature) avec l'expiration voulue,
  * suffisant pour tester la logique de décodage côté client (pas de vérif de signature ici). */
@@ -26,12 +27,14 @@ describe('AuthService', () => {
     notificationServiceSpy = jasmine.createSpyObj('NotificationService', ['startPolling', 'stopPolling']);
 
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [
+    imports: [],
+    providers: [
         AuthService,
         { provide: NotificationService, useValue: notificationServiceSpy },
-      ],
-    });
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+    ]
+});
 
     httpMock = TestBed.inject(HttpTestingController);
   });
