@@ -22,6 +22,7 @@ import {
   NbToastrModule,
   NbWindowModule,
 } from '@nebular/theme';
+import { NgxEchartsModule } from 'ngx-echarts';
 
 @NgModule({
   declarations: [AppComponent],
@@ -41,6 +42,12 @@ import {
     }),
     CoreModule.forRoot(),
     ThemeModule.forRoot(),
+    // Depuis ngx-echarts v5+/16, il faut fournir la config (echarts) une fois
+    // à la racine pour que le token NGX_ECHARTS_CONFIG soit disponible
+    // partout (modules classiques ET composants standalone).
+    NgxEchartsModule.forRoot({
+      echarts: () => import('echarts'),
+    }),
   ],
   bootstrap: [AppComponent],
   providers: [
