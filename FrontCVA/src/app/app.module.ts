@@ -5,10 +5,11 @@
  */
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { JwtInterceptor } from './@core/interceptors/jwt.interceptor';
 import { ErrorInterceptor } from './@core/interceptors/error.interceptor';
+import { GlobalErrorHandler } from './@core/services/technical/global-error-handler';
 import { CoreModule } from './@core/core.module';
 import { ThemeModule } from './@theme/theme.module';
 import { AppComponent } from './app.component';
@@ -47,6 +48,7 @@ import { NgxEchartsModule } from 'ngx-echarts';
         })], providers: [
         { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
         { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+        { provide: ErrorHandler, useClass: GlobalErrorHandler },
         provideHttpClient(withInterceptorsFromDi()),
     ] })
 export class AppModule {

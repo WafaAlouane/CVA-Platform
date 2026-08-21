@@ -54,6 +54,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/api-docs/**", "/api/swagger-ui/**", "/api/swagger-ui.html").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        // Verification de sante (utilisee par Docker/monitoring) : accessible sans authentification
+                        .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
 
                         // Création de compte : SUPERADMIN seulement
                         // (doublon avec @PreAuthorize sur AuthController — défense en profondeur)
