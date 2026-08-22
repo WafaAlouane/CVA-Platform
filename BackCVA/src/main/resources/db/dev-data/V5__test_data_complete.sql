@@ -1,5 +1,14 @@
--- V4: Données de test complètes pour CVA Platform
--- Ce script insère des données réalistes pour tester la plateforme
+-- ============================================================
+-- DONNEES DE DEMO/TEST - JAMAIS APPLIQUEES EN PRODUCTION
+-- Ce fichier est charge uniquement quand spring.flyway.locations
+-- inclut classpath:db/dev-data (profil dev, voir application.yml).
+-- application-prod.yml ne reference PAS ce dossier : en production
+-- (SPRING_PROFILES_ACTIVE=prod), ce script n'est jamais execute.
+-- Contient notamment un compte SUPERADMIN de test (admin@cva.tn) -
+-- NE DOIT JAMAIS exister sur un environnement reel.
+-- ============================================================
+-- V4: DonnÃ©es de test complÃ¨tes pour CVA Platform
+-- Ce script insÃ¨re des donnÃ©es rÃ©alistes pour tester la plateforme
 -- Compatible avec schema.sql (tables sectors) et V3 (tables ipcc_sectors/activity_sectors)
 
 -- =====================================================
@@ -7,27 +16,27 @@
 -- =====================================================
 INSERT INTO sectors (code, name, description) VALUES
 ('INDUSTRY', 'Industrie', 'Secteur industriel manufacturier et extractif'),
-('TRANSPORT', 'Transport', 'Transport routier, ferroviaire, maritime et aérien'),
-('BUILDINGS', 'Bâtiment', 'Bâtiments résidentiels et tertiaires'),
-('AGRICULTURE', 'Agriculture', 'Activités agricoles et élevage'),
-('WASTE', 'Déchets', 'Gestion et traitement des déchets'),
+('TRANSPORT', 'Transport', 'Transport routier, ferroviaire, maritime et aÃ©rien'),
+('BUILDINGS', 'BÃ¢timent', 'BÃ¢timents rÃ©sidentiels et tertiaires'),
+('AGRICULTURE', 'Agriculture', 'ActivitÃ©s agricoles et Ã©levage'),
+('WASTE', 'DÃ©chets', 'Gestion et traitement des dÃ©chets'),
 ('SERVICES', 'Services', 'Secteur tertiaire et services')
 ON CONFLICT (code) DO UPDATE SET
     name = EXCLUDED.name,
     description = EXCLUDED.description;
 
 -- =====================================================
--- 2. SECTEURS IPCC (si table existe - créée par V3)
+-- 2. SECTEURS IPCC (si table existe - crÃ©Ã©e par V3)
 -- =====================================================
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'ipcc_sectors') THEN
         INSERT INTO ipcc_sectors (code, name, name_fr, description, active) VALUES
-        ('1', 'Energy', 'Énergie', 'Combustion de carburants et émissions fugitives', true),
-        ('2', 'IPPU', 'PIUP', 'Procédés industriels et utilisation des produits', true),
-        ('3', 'Agriculture', 'Agriculture', 'Émissions agricoles (élevage, cultures, sols)', true),
+        ('1', 'Energy', 'Ã‰nergie', 'Combustion de carburants et Ã©missions fugitives', true),
+        ('2', 'IPPU', 'PIUP', 'ProcÃ©dÃ©s industriels et utilisation des produits', true),
+        ('3', 'Agriculture', 'Agriculture', 'Ã‰missions agricoles (Ã©levage, cultures, sols)', true),
         ('4', 'LULUCF', 'UTCATF', 'Utilisation des terres et foresterie', true),
-        ('5', 'Waste', 'Déchets', 'Traitement et élimination des déchets', true)
+        ('5', 'Waste', 'DÃ©chets', 'Traitement et Ã©limination des dÃ©chets', true)
         ON CONFLICT (code) DO UPDATE SET
             name = EXCLUDED.name,
             name_fr = EXCLUDED.name_fr,
@@ -36,17 +45,17 @@ BEGIN
 END $$;
 
 -- =====================================================
--- 3. SECTEURS D'ACTIVITÉ (si table existe - créée par V3)
+-- 3. SECTEURS D'ACTIVITÃ‰ (si table existe - crÃ©Ã©e par V3)
 -- =====================================================
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'activity_sectors') THEN
         INSERT INTO activity_sectors (code, name, description, active) VALUES
         ('INDUSTRY', 'Industrie', 'Secteur industriel manufacturier et extractif', true),
-        ('TRANSPORT', 'Transport', 'Transport routier, ferroviaire, maritime et aérien', true),
-        ('BUILDINGS', 'Bâtiment', 'Bâtiments résidentiels et tertiaires', true),
-        ('AGRICULTURE', 'Agriculture', 'Activités agricoles et élevage', true),
-        ('WASTE', 'Déchets', 'Gestion et traitement des déchets', true),
+        ('TRANSPORT', 'Transport', 'Transport routier, ferroviaire, maritime et aÃ©rien', true),
+        ('BUILDINGS', 'BÃ¢timent', 'BÃ¢timents rÃ©sidentiels et tertiaires', true),
+        ('AGRICULTURE', 'Agriculture', 'ActivitÃ©s agricoles et Ã©levage', true),
+        ('WASTE', 'DÃ©chets', 'Gestion et traitement des dÃ©chets', true),
         ('SERVICES', 'Services', 'Secteur tertiaire et services', true)
         ON CONFLICT (code) DO UPDATE SET
             name = EXCLUDED.name,
@@ -58,10 +67,10 @@ END $$;
 -- 3. PAYS ET TERRITOIRES (Tunisie)
 -- =====================================================
 INSERT INTO territories (code, name, type, description, superficie, population) 
-VALUES ('TN', 'Tunisie', 'COUNTRY', 'République Tunisienne', 163610, 11800000) 
+VALUES ('TN', 'Tunisie', 'COUNTRY', 'RÃ©publique Tunisienne', 163610, 11800000) 
 ON CONFLICT (code) DO NOTHING;
 
--- Régions (24 Gouvernorats)
+-- RÃ©gions (24 Gouvernorats)
 INSERT INTO territories (code, name, type, parent_id, superficie, population, nb_communes) VALUES
 ('TN-11', 'Tunis', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 288, 1056000, 4),
 ('TN-12', 'Ariana', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 482, 576000, 7),
@@ -70,7 +79,7 @@ INSERT INTO territories (code, name, type, parent_id, superficie, population, nb
 ('TN-21', 'Nabeul', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 2788, 787000, 16),
 ('TN-22', 'Zaghouan', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 2768, 176000, 6),
 ('TN-23', 'Bizerte', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 3685, 568000, 14),
-('TN-31', 'Béja', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 3558, 303000, 9),
+('TN-31', 'BÃ©ja', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 3558, 303000, 9),
 ('TN-32', 'Jendouba', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 3102, 401000, 9),
 ('TN-33', 'Le Kef', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 4965, 243000, 11),
 ('TN-34', 'Siliana', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 4631, 223000, 11),
@@ -84,8 +93,8 @@ INSERT INTO territories (code, name, type, parent_id, superficie, population, nb
 ('TN-71', 'Gafsa', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 8990, 337000, 11),
 ('TN-72', 'Tozeur', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 4719, 107000, 5),
 ('TN-73', 'Kebili', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 22084, 156000, 6),
-('TN-81', 'Gabès', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 7166, 374000, 10),
-('TN-82', 'Médenine', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 8588, 479000, 9),
+('TN-81', 'GabÃ¨s', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 7166, 374000, 10),
+('TN-82', 'MÃ©denine', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 8588, 479000, 9),
 ('TN-83', 'Tataouine', 'REGION', (SELECT id FROM territories WHERE code = 'TN'), 38889, 149000, 7)
 ON CONFLICT (code) DO UPDATE SET
     superficie = EXCLUDED.superficie,
@@ -93,33 +102,33 @@ ON CONFLICT (code) DO UPDATE SET
     nb_communes = EXCLUDED.nb_communes;
 
 -- =====================================================
--- 4. TECHNOLOGIES (ventilation L3) - référence sectors
+-- 4. TECHNOLOGIES (ventilation L3) - rÃ©fÃ©rence sectors
 -- =====================================================
 INSERT INTO technologies (code, name, sector_id, description) VALUES
--- Technologies Énergie/Industrie
-('TEC-CC', 'Cycle Combiné Gaz', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale à cycle combiné gaz naturel'),
-('TEC-TG', 'Turbine à Gaz', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Turbine à gaz simple cycle'),
-('TEC-TV', 'Turbine à Vapeur', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale thermique vapeur'),
-('TEC-PV', 'Solaire Photovoltaïque', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale solaire PV'),
-('TEC-EOL', 'Éolien', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Parc éolien terrestre'),
+-- Technologies Ã‰nergie/Industrie
+('TEC-CC', 'Cycle CombinÃ© Gaz', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale Ã  cycle combinÃ© gaz naturel'),
+('TEC-TG', 'Turbine Ã  Gaz', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Turbine Ã  gaz simple cycle'),
+('TEC-TV', 'Turbine Ã  Vapeur', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale thermique vapeur'),
+('TEC-PV', 'Solaire PhotovoltaÃ¯que', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale solaire PV'),
+('TEC-EOL', 'Ã‰olien', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Parc Ã©olien terrestre'),
 ('TEC-HYD', 'Hydraulique', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Centrale hydraulique'),
-('TEC-COG', 'Cogénération', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Installation de cogénération'),
+('TEC-COG', 'CogÃ©nÃ©ration', (SELECT id FROM sectors WHERE code = 'INDUSTRY'), 'Installation de cogÃ©nÃ©ration'),
 -- Technologies Transport
-('TEC-VP', 'Véhicules Particuliers', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Voitures particulières essence/diesel'),
+('TEC-VP', 'VÃ©hicules Particuliers', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Voitures particuliÃ¨res essence/diesel'),
 ('TEC-PL', 'Poids Lourds', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Camions et poids lourds'),
 ('TEC-BUS', 'Bus et Autocars', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Transport collectif routier'),
 ('TEC-RAIL', 'Ferroviaire', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Transport ferroviaire'),
 ('TEC-MAR', 'Maritime', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Transport maritime et ports'),
-('TEC-AER', 'Aérien', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Transport aérien domestique'),
--- Technologies Bâtiment
-('TEC-RES', 'Résidentiel', (SELECT id FROM sectors WHERE code = 'BUILDINGS'), 'Bâtiments résidentiels'),
-('TEC-TER', 'Tertiaire', (SELECT id FROM sectors WHERE code = 'BUILDINGS'), 'Bâtiments tertiaires et commerciaux'),
-('TEC-CLI', 'Climatisation', (SELECT id FROM sectors WHERE code = 'BUILDINGS'), 'Systèmes de climatisation'),
--- Technologies Déchets
-('TEC-DEP', 'Décharge', (SELECT id FROM sectors WHERE code = 'WASTE'), 'Mise en décharge contrôlée'),
-('TEC-INC', 'Incinération', (SELECT id FROM sectors WHERE code = 'WASTE'), 'Incinération des déchets'),
-('TEC-MET', 'Méthanisation', (SELECT id FROM sectors WHERE code = 'WASTE'), 'Méthanisation et biogaz'),
-('TEC-COM', 'Compostage', (SELECT id FROM sectors WHERE code = 'WASTE'), 'Compostage déchets organiques')
+('TEC-AER', 'AÃ©rien', (SELECT id FROM sectors WHERE code = 'TRANSPORT'), 'Transport aÃ©rien domestique'),
+-- Technologies BÃ¢timent
+('TEC-RES', 'RÃ©sidentiel', (SELECT id FROM sectors WHERE code = 'BUILDINGS'), 'BÃ¢timents rÃ©sidentiels'),
+('TEC-TER', 'Tertiaire', (SELECT id FROM sectors WHERE code = 'BUILDINGS'), 'BÃ¢timents tertiaires et commerciaux'),
+('TEC-CLI', 'Climatisation', (SELECT id FROM sectors WHERE code = 'BUILDINGS'), 'SystÃ¨mes de climatisation'),
+-- Technologies DÃ©chets
+('TEC-DEP', 'DÃ©charge', (SELECT id FROM sectors WHERE code = 'WASTE'), 'Mise en dÃ©charge contrÃ´lÃ©e'),
+('TEC-INC', 'IncinÃ©ration', (SELECT id FROM sectors WHERE code = 'WASTE'), 'IncinÃ©ration des dÃ©chets'),
+('TEC-MET', 'MÃ©thanisation', (SELECT id FROM sectors WHERE code = 'WASTE'), 'MÃ©thanisation et biogaz'),
+('TEC-COM', 'Compostage', (SELECT id FROM sectors WHERE code = 'WASTE'), 'Compostage dÃ©chets organiques')
 ON CONFLICT (code) DO UPDATE SET
     name = EXCLUDED.name,
     description = EXCLUDED.description;
@@ -128,14 +137,14 @@ ON CONFLICT (code) DO UPDATE SET
 -- 5. FLUX (avec ipcc_sector_id obligatoire)
 -- =====================================================
 
--- Insérer les flux avec ipcc_sector_id
+-- InsÃ©rer les flux avec ipcc_sector_id
 INSERT INTO flux (code, name, unit, description, ipcc_sector_id, requires_l1, requires_l2, requires_l3, requires_l4) VALUES
--- Flux Énergie (secteur IPCC 1)
-('FLUX-ELEC', 'Production Électricité', 'GWh', 'Production électrique nationale', 
+-- Flux Ã‰nergie (secteur IPCC 1)
+('FLUX-ELEC', 'Production Ã‰lectricitÃ©', 'GWh', 'Production Ã©lectrique nationale', 
     (SELECT id FROM ipcc_sectors WHERE code = '1'), true, true, true, false),
 ('FLUX-GAZ', 'Consommation Gaz Naturel', 'TJ', 'Consommation de gaz naturel', 
     (SELECT id FROM ipcc_sectors WHERE code = '1'), true, true, false, false),
-('FLUX-FUEL', 'Consommation Fuel', 'tonnes', 'Consommation de fuel lourd et léger', 
+('FLUX-FUEL', 'Consommation Fuel', 'tonnes', 'Consommation de fuel lourd et lÃ©ger', 
     (SELECT id FROM ipcc_sectors WHERE code = '1'), true, true, false, false),
 ('FLUX-GPL', 'Consommation GPL', 'tonnes', 'Consommation de GPL', 
     (SELECT id FROM ipcc_sectors WHERE code = '1'), true, true, false, false),
@@ -148,23 +157,23 @@ INSERT INTO flux (code, name, unit, description, ipcc_sector_id, requires_l1, re
     (SELECT id FROM ipcc_sectors WHERE code = '2'), true, false, false, false),
 ('FLUX-CHX', 'Production Chaux', 'tonnes', 'Production de chite vive et chaux', 
     (SELECT id FROM ipcc_sectors WHERE code = '2'), false, false, false, false),
-('FLUX-ACR', 'Production Acier', 'tonnes', 'Production sidérurgique', 
+('FLUX-ACR', 'Production Acier', 'tonnes', 'Production sidÃ©rurgique', 
     (SELECT id FROM ipcc_sectors WHERE code = '2'), true, false, false, false),
 -- Flux Agriculture (secteur IPCC 3)
-('FLUX-ENT', 'Fermentation Entérique', 'têtes', 'Cheptel bovin, ovin, caprin', 
+('FLUX-ENT', 'Fermentation EntÃ©rique', 'tÃªtes', 'Cheptel bovin, ovin, caprin', 
     (SELECT id FROM ipcc_sectors WHERE code = '3'), true, false, false, false),
 ('FLUX-FUM', 'Gestion Fumier', 'tonnes', 'Gestion des dejections animales', 
     (SELECT id FROM ipcc_sectors WHERE code = '3'), true, false, false, false),
-('FLUX-RIZ', 'Culture Riz', 'hectares', 'Superficie rizicole inondée', 
+('FLUX-RIZ', 'Culture Riz', 'hectares', 'Superficie rizicole inondÃ©e', 
     (SELECT id FROM ipcc_sectors WHERE code = '3'), true, false, false, false),
-('FLUX-ENG', 'Engrais Azotés', 'tonnes N', 'Utilisation engrais azotés synthétiques', 
+('FLUX-ENG', 'Engrais AzotÃ©s', 'tonnes N', 'Utilisation engrais azotÃ©s synthÃ©tiques', 
     (SELECT id FROM ipcc_sectors WHERE code = '3'), true, false, false, false),
--- Flux Déchets (secteur IPCC 5)
-('FLUX-DSM', 'Déchets Solides Municipaux', 'tonnes', 'Déchets ménagers et assimilés en décharge', 
+-- Flux DÃ©chets (secteur IPCC 5)
+('FLUX-DSM', 'DÃ©chets Solides Municipaux', 'tonnes', 'DÃ©chets mÃ©nagers et assimilÃ©s en dÃ©charge', 
     (SELECT id FROM ipcc_sectors WHERE code = '5'), true, false, true, false),
-('FLUX-EAU', 'Eaux Usées Domestiques', 'm³', 'Volume eaux usées traitées/non traitées', 
+('FLUX-EAU', 'Eaux UsÃ©es Domestiques', 'mÂ³', 'Volume eaux usÃ©es traitÃ©es/non traitÃ©es', 
     (SELECT id FROM ipcc_sectors WHERE code = '5'), true, false, false, false),
-('FLUX-BOU', 'Boues de STEP', 'tonnes MS', 'Boues de stations d épuration', 
+('FLUX-BOU', 'Boues de STEP', 'tonnes MS', 'Boues de stations d Ã©puration', 
     (SELECT id FROM ipcc_sectors WHERE code = '5'), true, false, false, false)
 ON CONFLICT (code) DO UPDATE SET
     name = EXCLUDED.name,
@@ -180,17 +189,17 @@ ON CONFLICT (code) DO UPDATE SET
 -- 6. CAMPAGNES
 -- =====================================================
 INSERT INTO campaigns (year, name, status, description) VALUES
-(2022, 'Campagne 2022', 'VALIDATED', 'Inventaire GES année 2022 - Validé'),
-(2023, 'Campagne 2023', 'SUBMITTED', 'Inventaire GES année 2023 - En cours de validation'),
-(2024, 'Campagne 2024', 'DRAFT', 'Inventaire GES année 2024 - En cours de saisie'),
-(2025, 'Campagne 2025', 'DRAFT', 'Inventaire GES année 2025 - Préparation')
+(2022, 'Campagne 2022', 'VALIDATED', 'Inventaire GES annÃ©e 2022 - ValidÃ©'),
+(2023, 'Campagne 2023', 'SUBMITTED', 'Inventaire GES annÃ©e 2023 - En cours de validation'),
+(2024, 'Campagne 2024', 'DRAFT', 'Inventaire GES annÃ©e 2024 - En cours de saisie'),
+(2025, 'Campagne 2025', 'DRAFT', 'Inventaire GES annÃ©e 2025 - PrÃ©paration')
 ON CONFLICT (year) DO UPDATE SET
     name = EXCLUDED.name,
     status = EXCLUDED.status,
     description = EXCLUDED.description;
 
 -- =====================================================
--- 7. DONNÉES D'ACTIVITÉ (L0) pour campagne 2024
+-- 7. DONNÃ‰ES D'ACTIVITÃ‰ (L0) pour campagne 2024
 -- =====================================================
 DO $$
 DECLARE
@@ -211,14 +220,14 @@ BEGIN
     SELECT id INTO v_flux_dsm_id FROM flux WHERE code = 'FLUX-DSM';
     SELECT id INTO v_flux_ess_id FROM flux WHERE code = 'FLUX-ESS';
 
-    -- ===== Donnée 1: Production Électricité =====
+    -- ===== DonnÃ©e 1: Production Ã‰lectricitÃ© =====
     INSERT INTO activity_data (campaign_id, flux_id, value_l0, unit, status, comment)
     VALUES (v_campaign_id, v_flux_elec_id, 21500.00, 'GWh', 'DRAFT', 
-            'Production électrique nationale 2024 - Source: STEG')
+            'Production Ã©lectrique nationale 2024 - Source: STEG')
     ON CONFLICT (campaign_id, flux_id) DO UPDATE SET value_l0 = 21500.00
     RETURNING id INTO v_ad_elec_id;
 
-    -- Ventilation L1 (Territoriale) pour Électricité
+    -- Ventilation L1 (Territoriale) pour Ã‰lectricitÃ©
     INSERT INTO ventilation_lines (activity_data_id, dimension, value, percentage, territory_id) VALUES
     (v_ad_elec_id, 'TERRITORY', 4300.00, 20.00, (SELECT id FROM territories WHERE code = 'TN-11')),
     (v_ad_elec_id, 'TERRITORY', 2580.00, 12.00, (SELECT id FROM territories WHERE code = 'TN-12')),
@@ -232,7 +241,7 @@ BEGIN
     (v_ad_elec_id, 'TERRITORY', 1505.00, 7.00, (SELECT id FROM territories WHERE code = 'TN-52'))
     ON CONFLICT DO NOTHING;
 
-    -- Ventilation L2 (Sectorielle) pour Électricité
+    -- Ventilation L2 (Sectorielle) pour Ã‰lectricitÃ©
     INSERT INTO ventilation_lines (activity_data_id, dimension, value, percentage, sector_id) VALUES
     (v_ad_elec_id, 'SECTOR', 8600.00, 40.00, (SELECT id FROM sectors WHERE code = 'INDUSTRY')),
     (v_ad_elec_id, 'SECTOR', 6450.00, 30.00, (SELECT id FROM sectors WHERE code = 'BUILDINGS')),
@@ -241,7 +250,7 @@ BEGIN
     (v_ad_elec_id, 'SECTOR', 1075.00, 5.00, (SELECT id FROM sectors WHERE code = 'AGRICULTURE'))
     ON CONFLICT DO NOTHING;
 
-    -- Ventilation L3 (Technologique) pour Électricité
+    -- Ventilation L3 (Technologique) pour Ã‰lectricitÃ©
     INSERT INTO ventilation_lines (activity_data_id, dimension, value, percentage, technology_id) VALUES
     (v_ad_elec_id, 'TECHNOLOGY', 10750.00, 50.00, (SELECT id FROM technologies WHERE code = 'TEC-CC')),
     (v_ad_elec_id, 'TECHNOLOGY', 6450.00, 30.00, (SELECT id FROM technologies WHERE code = 'TEC-TG')),
@@ -250,7 +259,7 @@ BEGIN
     (v_ad_elec_id, 'TECHNOLOGY', 860.00, 4.00, (SELECT id FROM technologies WHERE code = 'TEC-HYD'))
     ON CONFLICT DO NOTHING;
 
-    -- ===== Donnée 2: Consommation Gaz Naturel =====
+    -- ===== DonnÃ©e 2: Consommation Gaz Naturel =====
     INSERT INTO activity_data (campaign_id, flux_id, value_l0, unit, status, comment)
     VALUES (v_campaign_id, v_flux_gaz_id, 185000.00, 'TJ', 'DRAFT', 
             'Consommation gaz naturel nationale 2024 - Source: STEG')
@@ -278,14 +287,14 @@ BEGIN
     (v_ad_gaz_id, 'SECTOR', 18500.00, 10.00, (SELECT id FROM sectors WHERE code = 'AGRICULTURE'))
     ON CONFLICT DO NOTHING;
 
-    -- ===== Donnée 3: Déchets Solides Municipaux =====
+    -- ===== DonnÃ©e 3: DÃ©chets Solides Municipaux =====
     INSERT INTO activity_data (campaign_id, flux_id, value_l0, unit, status, comment)
     VALUES (v_campaign_id, v_flux_dsm_id, 2800000.00, 'tonnes', 'SUBMITTED', 
-            'Déchets ménagers collectés 2024 - Source: ANGED')
+            'DÃ©chets mÃ©nagers collectÃ©s 2024 - Source: ANGED')
     ON CONFLICT (campaign_id, flux_id) DO UPDATE SET value_l0 = 2800000.00
     RETURNING id INTO v_ad_dsm_id;
 
-    -- Ventilation L1 pour Déchets
+    -- Ventilation L1 pour DÃ©chets
     INSERT INTO ventilation_lines (activity_data_id, dimension, value, percentage, territory_id) VALUES
     (v_ad_dsm_id, 'TERRITORY', 560000.00, 20.00, (SELECT id FROM territories WHERE code = 'TN-11')),
     (v_ad_dsm_id, 'TERRITORY', 392000.00, 14.00, (SELECT id FROM territories WHERE code = 'TN-61')),
@@ -299,7 +308,7 @@ BEGIN
     (v_ad_dsm_id, 'TERRITORY', 224000.00, 8.00, (SELECT id FROM territories WHERE code = 'TN-81'))
     ON CONFLICT DO NOTHING;
 
-    -- Ventilation L3 (Technologique) pour Déchets
+    -- Ventilation L3 (Technologique) pour DÃ©chets
     INSERT INTO ventilation_lines (activity_data_id, dimension, value, percentage, technology_id) VALUES
     (v_ad_dsm_id, 'TECHNOLOGY', 2240000.00, 80.00, (SELECT id FROM technologies WHERE code = 'TEC-DEP')),
     (v_ad_dsm_id, 'TECHNOLOGY', 280000.00, 10.00, (SELECT id FROM technologies WHERE code = 'TEC-COM')),
@@ -307,14 +316,14 @@ BEGIN
     (v_ad_dsm_id, 'TECHNOLOGY', 112000.00, 4.00, (SELECT id FROM technologies WHERE code = 'TEC-INC'))
     ON CONFLICT DO NOTHING;
 
-    -- ===== Donnée 4: Consommation Essence (avec erreur volontaire pour test QA) =====
+    -- ===== DonnÃ©e 4: Consommation Essence (avec erreur volontaire pour test QA) =====
     INSERT INTO activity_data (campaign_id, flux_id, value_l0, unit, status, comment)
     VALUES (v_campaign_id, v_flux_ess_id, 850000.00, 'tonnes', 'DRAFT', 
-            'Consommation essence transport 2024 - Source: Min. Énergie')
+            'Consommation essence transport 2024 - Source: Min. Ã‰nergie')
     ON CONFLICT (campaign_id, flux_id) DO UPDATE SET value_l0 = 850000.00
     RETURNING id INTO v_ad_ess_id;
 
-    -- Ventilation L1 pour Essence (somme = 800000, pas 850000 → erreur QA)
+    -- Ventilation L1 pour Essence (somme = 800000, pas 850000 â†’ erreur QA)
     INSERT INTO ventilation_lines (activity_data_id, dimension, value, percentage, territory_id) VALUES
     (v_ad_ess_id, 'TERRITORY', 200000.00, 25.00, (SELECT id FROM territories WHERE code = 'TN-11')),
     (v_ad_ess_id, 'TERRITORY', 120000.00, 15.00, (SELECT id FROM territories WHERE code = 'TN-61')),
@@ -347,10 +356,10 @@ END $$;
 -- 8. ORGANISATIONS
 -- =====================================================
 INSERT INTO organizations (code, name, acronym, type, email) VALUES
-('ANME', 'Agence Nationale pour la Maîtrise de l''Énergie', 'ANME', 'Agence Publique', 'contact@anme.tn'),
-('STEG', 'Société Tunisienne de l''Électricité et du Gaz', 'STEG', 'Entreprise Publique', 'contact@steg.tn'),
-('ANGED', 'Agence Nationale de Gestion des Déchets', 'ANGED', 'Agence Publique', 'contact@anged.tn'),
-('MIN-ENV', 'Ministère de l''Environnement', 'MENV', 'Ministère', 'contact@environnement.gov.tn'),
+('ANME', 'Agence Nationale pour la MaÃ®trise de l''Ã‰nergie', 'ANME', 'Agence Publique', 'contact@anme.tn'),
+('STEG', 'SociÃ©tÃ© Tunisienne de l''Ã‰lectricitÃ© et du Gaz', 'STEG', 'Entreprise Publique', 'contact@steg.tn'),
+('ANGED', 'Agence Nationale de Gestion des DÃ©chets', 'ANGED', 'Agence Publique', 'contact@anged.tn'),
+('MIN-ENV', 'MinistÃ¨re de l''Environnement', 'MENV', 'MinistÃ¨re', 'contact@environnement.gov.tn'),
 ('INS', 'Institut National de la Statistique', 'INS', 'Institut Public', 'contact@ins.tn')
 ON CONFLICT (code) DO UPDATE SET
     name = EXCLUDED.name,
@@ -367,9 +376,9 @@ INSERT INTO users (email, password, first_name, last_name, role, active, organiz
 ('admin@cva.tn', '$2a$10$Z3Gjc/epXL8BXKegPYYd2OvLAe/vBRFu9SkEM9.HJgKzOfuKobu1y', 'Admin', 'CVA', 'SUPERADMIN', true, NULL, NULL),
 ('pfn@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'National', 'PFN', true,
     (SELECT id FROM organizations WHERE code = 'MIN-ENV'), NULL),
-('pfs.energie@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Énergie', 'PFS', true,
+('pfs.energie@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Ã‰nergie', 'PFS', true,
     (SELECT id FROM organizations WHERE code = 'ANME'), (SELECT id FROM ipcc_sectors WHERE code = '1')),
-('pfs.dechets@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'Déchets', 'PFS', true,
+('pfs.dechets@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Point Focal', 'DÃ©chets', 'PFS', true,
     (SELECT id FROM organizations WHERE code = 'ANGED'), (SELECT id FROM ipcc_sectors WHERE code = '5')),
 ('acteur.steg@cva.tn', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZRGdjGj/A4lyAH.HH3GbXYPPR.KmK', 'Acteur', 'STEG', 'ACTOR_A', true,
     (SELECT id FROM organizations WHERE code = 'STEG'), NULL)
@@ -382,22 +391,22 @@ ON CONFLICT (email) DO UPDATE SET
 -- =====================================================
 -- 10. AUDIT LOGS DE TEST (optionnel)
 -- =====================================================
--- Les audit logs seront générés automatiquement lors des opérations
--- Cette section peut être activée si la structure de table le permet
+-- Les audit logs seront gÃ©nÃ©rÃ©s automatiquement lors des opÃ©rations
+-- Cette section peut Ãªtre activÃ©e si la structure de table le permet
 -- INSERT INTO audit_logs ...
 
 -- =====================================================
--- RÉSUMÉ DES DONNÉES DE TEST
+-- RÃ‰SUMÃ‰ DES DONNÃ‰ES DE TEST
 -- =====================================================
 -- Secteurs IPCC: 5
--- Secteurs d'activité: 6
--- Territoires: 1 pays + 24 régions
+-- Secteurs d'activitÃ©: 6
+-- Territoires: 1 pays + 24 rÃ©gions
 -- Technologies: 20
 -- Flux: 16
 -- Campagnes: 4 (2022-2025)
--- Données d'activité: 4 (avec ventilations complètes)
+-- DonnÃ©es d'activitÃ©: 4 (avec ventilations complÃ¨tes)
 -- Organisations: 5
 -- Utilisateurs: 5 (admin, PFN, 2 PFS, 1 acteur)
 
--- Note: La donnée "Essence" a une erreur volontaire dans la ventilation L1
--- (somme = 800000 au lieu de 850000) pour tester le rapport qualité (QA/QC)
+-- Note: La donnÃ©e "Essence" a une erreur volontaire dans la ventilation L1
+-- (somme = 800000 au lieu de 850000) pour tester le rapport qualitÃ© (QA/QC)

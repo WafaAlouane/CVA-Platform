@@ -18,9 +18,9 @@ spring:
       maximum-pool-size: 10
       minimum-idle: 2
       connection-timeout: 30000
-      idle-timeout: 600000        # 10 min — évicte les connexions inactives avant que PG les ferme
-      max-lifetime: 1800000       # 30 min — recycle avant la fermeture côté serveur PG
-      keepalive-time: 300000      # 5 min — envoie un SELECT 1 sur les connexions idle (HikariCP 5+)
+      idle-timeout: 600000        # 10 min â€” Ã©victe les connexions inactives avant que PG les ferme
+      max-lifetime: 1800000       # 30 min â€” recycle avant la fermeture cÃ´tÃ© serveur PG
+      keepalive-time: 300000      # 5 min â€” envoie un SELECT 1 sur les connexions idle (HikariCP 5+)
       connection-test-query: SELECT 1
   
   jpa:
@@ -41,7 +41,7 @@ spring:
     enabled: true
     baseline-on-migrate: true
     validate-on-migrate: false
-    locations: classpath:db/migration
+    locations: classpath:db/migration,classpath:db/dev-data
     schemas: public
   
   servlet:
@@ -62,7 +62,7 @@ spring:
           starttls:
             enable: true
 
-# Front-end : utilisé pour construire le lien de connexion dans l'e-mail d'identifiants
+# Front-end : utilisÃ© pour construire le lien de connexion dans l'e-mail d'identifiants
 app:
   frontend-url: ${FRONTEND_URL:http://localhost:4200}
 
