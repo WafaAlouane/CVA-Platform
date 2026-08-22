@@ -22,6 +22,7 @@ import tn.cva.platform.exception.DuplicateResourceException;
 import tn.cva.platform.repository.IpccSectorRepository;
 import tn.cva.platform.repository.UserRepository;
 import tn.cva.platform.security.JwtUtil;
+import tn.cva.platform.security.LoginAttemptService;
 import tn.cva.platform.security.PasswordGenerator;
 
 import java.util.Collections;
@@ -59,6 +60,8 @@ class AuthServiceTest {
     private PasswordGenerator passwordGenerator;
     @Mock
     private EmailService emailService;
+    @Mock
+    private LoginAttemptService loginAttemptService;
 
     @InjectMocks
     private AuthService authService;
@@ -88,6 +91,7 @@ class AuthServiceTest {
         UserDetails principal = new User("admin@cva.tn", "irrelevant", Collections.emptyList());
         Authentication authentication = new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());
 
+        when(loginAttemptService.isBlocked("admin@cva.tn")).thenReturn(false);
         when(authenticationManager.authenticate(any())).thenReturn(authentication);
         when(userRepository.findByEmail("admin@cva.tn")).thenReturn(Optional.of(existingUser));
         when(jwtUtil.generateToken(principal)).thenReturn("fake-jwt-token");
@@ -106,6 +110,7 @@ class AuthServiceTest {
         UserDetails principal = new User("ghost@cva.tn", "irrelevant", Collections.emptyList());
         Authentication authentication = new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities());
 
+        when(loginAttemptService.isBlocked("ghost@cva.tn")).thenReturn(false);
         when(authenticationManager.authenticate(any())).thenReturn(authentication);
         when(userRepository.findByEmail("ghost@cva.tn")).thenReturn(Optional.empty());
 

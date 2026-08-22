@@ -3,6 +3,7 @@ package tn.cva.platform.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,10 +18,12 @@ import tn.cva.platform.dto.auth.ChangePasswordRequest;
 import tn.cva.platform.dto.auth.LoginRequest;
 import tn.cva.platform.dto.auth.LoginResponse;
 import tn.cva.platform.dto.auth.RegisterRequest;
+import tn.cva.platform.exception.AccountLockedException;
 import tn.cva.platform.exception.DuplicateResourceException;
 import tn.cva.platform.repository.IpccSectorRepository;
 import tn.cva.platform.repository.UserRepository;
 import tn.cva.platform.security.JwtUtil;
+import tn.cva.platform.security.LoginAttemptService;
 import tn.cva.platform.security.PasswordGenerator;
 
 @Slf4j
@@ -35,14 +38,31 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final PasswordGenerator passwordGenerator;
     private final EmailService emailService;
+    private final LoginAttemptService loginAttemptService;
 
     @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest request) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-        );
+        String key = request.getEmail();
 
-        // Le principal est déjà chargé par CustomUserDetailsService — pas besoin d'un 2e appel DB
+        if (loginAttemptService.isBlocked(key)) {
+            throw new AccountLockedException(
+                    "Trop de tentatives de connexion echouees. Reessayez dans "
+                            + loginAttemptService.getLockoutMinutes() + " minutes.");
+        }
+
+        Authentication authentication;
+        try {
+            authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+            );
+        } catch (BadCredentialsException ex) {
+            loginAttemptService.loginFailed(key);
+            throw ex;
+        }
+
+        loginAttemptService.loginSucceeded(key);
+
+        // Le principal est deja charge par CustomUserDetailsService — pas besoin d'un 2e appel DB
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         User user = userRepository.findByEmail(userDetails.getUsername())
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
