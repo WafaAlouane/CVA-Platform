@@ -8,6 +8,7 @@ Ne tourne jamais a la volee dans une requete HTTP. A relancer manuellement
 import argparse
 import logging
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
@@ -122,6 +123,11 @@ def train_temporal_models(history: pd.DataFrame) -> tuple[dict, dict]:
         "sector_means": {
             int(k): float(v) for k, v in history.groupby("ipcc_sector_id")["value_l0"].mean().items()
         },
+        # Metadonnees utilisees par coherence/monitoring.py pour detecter un
+        # modele trop ancien (derive potentielle) ou entraine sur trop peu de
+        # donnees.
+        "trained_at": datetime.now(timezone.utc).isoformat(),
+        "n_training_samples": int(len(history)),
     }
     return artifacts, report
 
@@ -151,7 +157,12 @@ def train_distribution_model(history: pd.DataFrame) -> tuple[dict, dict]:
         1 for c in combo_sample_counts.values() if c < settings.distribution_min_samples_per_combo
     )
 
-    return {"model": model, "combo_sample_counts": combo_sample_counts}, report
+    return {
+        "model": model,
+        "combo_sample_counts": combo_sample_counts,
+        "trained_at": datetime.now(timezone.utc).isoformat(),
+        "n_training_samples": int(len(history)),
+    }, report
 
 
 def main() -> dict:

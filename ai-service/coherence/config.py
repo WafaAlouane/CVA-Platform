@@ -22,6 +22,16 @@ class Settings(BaseSettings):
     distribution_min_deviation_pct: float = 10.0
     isolation_forest_contamination: float = 0.15
 
+    # Suivi de derive du modele (monitoring) : au-dela de ce nombre de jours
+    # depuis le dernier entrainement, le modele est signale "a rafraichir"
+    # (pas une erreur bloquante, juste une alerte informative).
+    model_staleness_days: int = 90
+    # Taille de la fenetre glissante (nombre de derniers /coherence/check)
+    # utilisee pour calculer le taux d'anomalies observe en production et le
+    # comparer au taux attendu (isolation_forest_contamination). Reinitialisee
+    # a chaque redemarrage du service (compteur en memoire, pas persistant).
+    drift_monitoring_window_size: int = 200
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", protected_namespaces=())
 
     @property

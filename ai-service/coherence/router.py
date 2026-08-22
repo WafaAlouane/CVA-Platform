@@ -2,7 +2,7 @@ import logging
 
 from fastapi import APIRouter, HTTPException
 
-from . import data_loader, model_service
+from . import data_loader, model_service, monitoring
 from .schemas import (
     CoherenceCheckRequest,
     CoherenceCheckResponse,
@@ -47,12 +47,33 @@ def check_coherence(payload: CoherenceCheckRequest) -> CoherenceCheckResponse:
         )
         distribution = DistributionAnomalyResult(is_anomaly=False, details=[])
 
+    # Alimente le suivi de derive (taux d'anomalies observe vs attendu) - ne
+    # doit jamais faire echouer la reponse si ca plante pour une raison
+    # quelconque.
+    try:
+        monitoring.anomaly_rate_tracker.record(temporal.is_anomaly or distribution.is_anomaly)
+    except Exception:
+        logger.exception("Erreur inattendue lors de l'enregistrement du suivi de derive")
+
     return CoherenceCheckResponse(
         activity_data_id=payload.activity_data_id,
         temporal_anomaly=temporal,
         distribution_anomaly=distribution,
         message=_build_message(temporal, distribution),
     )
+
+
+@router.get("/monitoring")
+def get_monitoring() -> dict:
+    """Suivi de derive des modeles : fraicheur des artefacts entraines +
+    taux d'anomalies observe en production vs. taux attendu a l'entrainement.
+    Usage : tableau de bord admin / verification periodique, pas appele par
+    le flux de saisie normal.
+    """
+    return {
+        "models_health": monitoring.get_models_health(),
+        "anomaly_rate": monitoring.anomaly_rate_tracker.snapshot(),
+    }
 
 
 def _build_message(temporal: TemporalAnomalyResult, distribution: DistributionAnomalyResult) -> str:
