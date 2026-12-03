@@ -1,8 +1,10 @@
 export enum UserRole {
-  ADMIN = 'ADMIN',
+  SUPERADMIN = 'SUPERADMIN',
   PFN = 'PFN',
   PFS = 'PFS',
-  ACTOR = 'ACTOR'
+  ACTOR_A = 'ACTOR_A',
+  ACTOR_B = 'ACTOR_B',
+  ACTOR_C = 'ACTOR_C'
 }
 
 export interface User {
@@ -27,7 +29,6 @@ export interface RegisterRequest {
   firstName: string;
   lastName: string;
   email: string;
-  password: string;
   phone?: string;
 }
 
@@ -38,5 +39,6 @@ export interface LoginResponse {
   email: string;
   firstName: string;
   lastName: string;
-  role: string;
+  role: UserRole;
+  mustChangePassword: boolean;
 }

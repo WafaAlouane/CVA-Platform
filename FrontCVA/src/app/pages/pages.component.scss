@@ -15,4 +15,20 @@
       }
     }
   }
+
+  // Groupes de menu toujours dépliés (Référentiels, Administration) : ces
+  // items sont initialisés avec expanded: true (voir pages-menu.ts) et ne
+  // doivent plus jamais pouvoir se replier. Nebular ne fournit pas d'option
+  // "non collapsible" par item ; on neutralise donc le clic sur l'en-tête
+  // de bascule (repéré via [aria-expanded], attribut que Nebular ne pose que
+  // sur ces en-têtes de sous-menu) pour que item.expanded ne soit plus jamais
+  // remis à false. La flèche d'expand/collapse est masquée en cohérence.
+  ::ng-deep nb-menu a[aria-expanded] {
+    pointer-events: none;
+    cursor: default;
+
+    .expand-state {
+      display: none;
+    }
+  }
 }

@@ -1,0 +1,387 @@
+<nb-card [nbSpinner]="loading" nbSpinnerStatus="primary">
+  <nb-card-header class="card-header-row">
+    <span>Saisie des Données d'Activité</span>
+    <div class="header-actions">
+      <button nbButton status="basic" size="small" (click)="exportCsv()">
+        <nb-icon icon="download-outline"></nb-icon> Export CSV
+      </button>
+      <button nbButton status="basic" size="small" (click)="exportPdf()">
+        <nb-icon icon="file-text-outline"></nb-icon> Export PDF
+      </button>
+    </div>
+  </nb-card-header>
+
+  <nb-card-body *ngIf="campaign">
+
+    <!-- ── Données existantes avec workflow ─────────────────────────── -->
+    <div class="existing-data-section" *ngIf="existingData.length > 0">
+      <h6 class="section-title-sm">Données pour cette campagne</h6>
+      <div class="table-responsive">
+        <table class="workflow-table">
+          <thead>
+            <tr>
+              <th>Flux</th>
+              <th>Valeur L0</th>
+              <th>Statut</th>
+              <th>Cohérence</th>
+              <th>Validé par</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of existingData; trackBy: trackByActivityDataId"
+                [id]="'activity-data-row-' + item.id"
+                [class.row-highlighted]="item.id === highlightedId">
+              <td class="fw-600">{{ item.fluxName }}</td>
+              <td>{{ item.valueL0 | number:'1.2-2' }} {{ item.unit }}</td>
+              <td>
+                <span class="status-pill" [ngClass]="'status-' + item.status?.toLowerCase()">
+                  {{ getStatusLabel(item.status) }}
+                </span>
+              </td>
+              <td>
+                <cva-coherence-badge *ngIf="item.id" [activityDataId]="item.id" [declaredValue]="item.valueL0"></cva-coherence-badge>
+              </td>
+              <td class="text-muted">{{ item.validatedByName || '—' }}</td>
+              <td class="actions-cell">
+                <button nbButton size="tiny" status="warning"
+                        *ngIf="canSubmit(item)"
+                        [disabled]="processingAction"
+                        (click)="submitItem(item)">
+                  Soumettre
+                </button>
+                <button nbButton size="tiny" status="success"
+                        *ngIf="canValidate(item)"
+                        [disabled]="processingAction"
+                        (click)="openValidateModal(item)">
+                  ✔ Valider
+                </button>
+                <button nbButton size="tiny" status="danger"
+                        *ngIf="canValidate(item)"
+                        [disabled]="processingAction"
+                        (click)="openRejectModal(item)">
+                  ✖ Rejeter
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <hr *ngIf="existingData.length > 0" class="section-divider">
+
+    <!-- Campagne Information (Basé sur la spécification) -->
+    <div class="campagne-info">
+      <div class="campagne-field">
+        <span class="campagne-label">Campagne</span>
+        <span class="campagne-value">{{ campaign.year }} - {{ campaign.name }}</span>
+      </div>
+      <div class="campagne-field">
+        <span class="campagne-label">Secteur IGES</span>
+        <span class="campagne-value">Automatique (via Flux)</span>
+      </div>
+      <div class="campagne-field">
+        <span class="campagne-label">Statut</span>
+        <span class="campagne-value">
+           <span class="badge-inline badge-warning">{{ activityData.status }}</span>
+        </span>
+      </div>
+    </div>
+
+    <nb-tabset fullWidth>
+      
+      <!-- L0: DONNÉES NATIONALES -->
+      <nb-tab tabTitle="Données Nationales (L0)">
+        <div class="level-indicator">NIVEAU 0 - TOTAL NATIONAL</div>
+        <h3 class="section-title">Saisie des données nationales</h3>
+        
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="label">Flux *</label>
+              <nb-select fullWidth [(ngModel)]="activityData.fluxId" (ngModelChange)="onFluxChange()" placeholder="Sélectionner un flux">
+                <nb-option *ngFor="let f of fluxList" [value]="f.id">{{ f.name }}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label class="label">Méthode *</label>
+              <nb-select fullWidth [(ngModel)]="activityData.method" placeholder="Sélectionner une méthode">
+                <nb-option *ngFor="let m of methods" [value]="m.value">{{ m.label }}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-md-4">
+             <div class="form-group">
+              <label class="label">Description libre</label>
+              <input nbInput fullWidth [(ngModel)]="activityData.description" placeholder="Ex: Production de gaz...">
+            </div>
+          </div>
+        </div>
+        
+        <div class="row mt-3">
+          <div class="col-md-4">
+             <div class="form-group">
+               <label class="label">Quantité totale nationale *</label>
+               <input nbInput fullWidth type="number" [(ngModel)]="activityData.valueL0" placeholder="0.00" min="0">
+             </div>
+          </div>
+          <div class="col-md-2">
+            <div class="form-group">
+              <label class="label">Unité *</label>
+              <nb-select fullWidth [(ngModel)]="activityData.unit">
+                 <nb-option *ngFor="let u of units" [value]="u">{{ u }}</nb-option>
+              </nb-select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="label">Source des données (Doc référence)</label>
+              <input nbInput fullWidth [(ngModel)]="activityData.source" placeholder="Ex: Rapport annuel STEG">
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-bar mt-4">
+           <button nbButton outline status="basic" (click)="activityData.valueL0 = 0">Effacer</button>
+           <button nbButton status="primary" (click)="submitL0()">Valider L0 -> Créer Ventilations</button>
+        </div>
+      </nb-tab>
+
+      <!-- L1: VENTILATION REGIONALE -->
+      <nb-tab tabTitle="Régionale (L1)">
+        <div class="level-indicator">NIVEAU 1 - VENTILATION RÉGIONALE</div>
+        
+        <div class="ventilation-summary">
+           <div class="summary-grid">
+               <div class="summary-item">
+                 <span class="summary-label">Total L0</span>
+                 <span class="summary-value text-primary">{{ activityData.valueL0 | number:'1.2-2' }} {{ activityData.unit }}</span>
+               </div>
+               <div class="summary-item">
+                 <span class="summary-label">Total Ventilé</span>
+                 <span class="summary-value">{{ getTotalVentilated(l1Lines) | number:'1.2-2' }} {{ activityData.unit }}</span>
+               </div>
+               <div class="summary-item">
+                 <span class="summary-label">Complétion</span>
+                 <span class="summary-value">{{ getVentilatedPercentage(l1Lines) | number:'1.1-1' }}%</span>
+               </div>
+           </div>
+        </div>
+        
+        <button nbButton outline status="info" size="small" class="mb-3" (click)="addL1()">+ Ajouter Région</button>
+        
+        <table class="table full-width">
+           <thead>
+             <tr>
+               <th>Gouvernorat</th><th>Quantité</th><th>Pourcentage (%)</th><th>Actions</th>
+             </tr>
+           </thead>
+           <tbody>
+             <tr *ngFor="let line of l1Lines; let i = index">
+               <td>
+                 <nb-select fullWidth [(ngModel)]="line.territoryId" placeholder="Sélectionner">
+                   <nb-option *ngFor="let g of gouvernorats" [value]="g.id">{{ g.name }}</nb-option>
+                 </nb-select>
+               </td>
+               <td>
+                 <div class="d-flex align-items-center gap-2">
+                   <input nbInput type="number" [(ngModel)]="line.value" (ngModelChange)="updatePercentageFromQuantity(line)" min="0"> 
+                   <span class="text-hint">{{ activityData.unit }}</span>
+                 </div>
+               </td>
+               <td>
+                 <div class="d-flex align-items-center gap-2">
+                   <input nbInput type="number" [(ngModel)]="line.percentage" (ngModelChange)="updateQuantityFromPercentage(line)" min="0" max="100">
+                   <span class="text-hint">%</span>
+                 </div>
+               </td>
+               <td>
+                 <button nbButton ghost status="danger" (click)="removeLine(l1Lines, i)"><nb-icon icon="trash-2-outline"></nb-icon></button>
+               </td>
+             </tr>
+           </tbody>
+        </table>
+        
+        <div class="d-flex justify-content-between mt-3">
+          <button nbButton outline status="warning" (click)="autoBalance(l1Lines)">Équilibrer autom.</button>
+        </div>
+      </nb-tab>
+
+      <!-- L2: VENTILATION SECTORIELLE -->
+      <nb-tab tabTitle="Secteurs (L2)">
+        <div class="level-indicator">NIVEAU 2 - VENTILATION SECTORIELLE</div>
+        
+         <div class="ventilation-summary">
+           <div class="summary-grid">
+               <div class="summary-item">
+                 <span class="summary-label">Total L0</span>
+                 <span class="summary-value text-primary">{{ activityData.valueL0 | number:'1.2-2' }} {{ activityData.unit }}</span>
+               </div>
+               <div class="summary-item">
+                 <span class="summary-label">Total Ventilé</span>
+                 <span class="summary-value">{{ getTotalVentilated(l2Lines) | number:'1.2-2' }} {{ activityData.unit }}</span>
+               </div>
+               <div class="summary-item">
+                 <span class="summary-label">Complétion</span>
+                 <span class="summary-value">{{ getVentilatedPercentage(l2Lines) | number:'1.1-1' }}%</span>
+               </div>
+           </div>
+        </div>
+
+        <button nbButton outline status="info" size="small" class="mb-3" (click)="addL2()">+ Ajouter Secteur</button>
+        
+        <table class="table full-width">
+           <thead>
+             <tr>
+               <th>Secteur (CNA)</th><th>Quantité</th><th>Pourcentage (%)</th><th>Actions</th>
+             </tr>
+           </thead>
+           <tbody>
+             <tr *ngFor="let line of l2Lines; let i = index">
+               <td>
+                 <nb-select fullWidth [(ngModel)]="line.activitySectorId" placeholder="Sélectionner">
+                   <nb-option *ngFor="let s of secteursActivite" [value]="s.id">{{ s.name }}</nb-option>
+                 </nb-select>
+               </td>
+               <td>
+                 <div class="d-flex align-items-center gap-2">
+                   <input nbInput type="number" [(ngModel)]="line.value" (ngModelChange)="updatePercentageFromQuantity(line)" min="0"> 
+                 </div>
+               </td>
+               <td>
+                 <div class="d-flex align-items-center gap-2">
+                   <input nbInput type="number" [(ngModel)]="line.percentage" (ngModelChange)="updateQuantityFromPercentage(line)" min="0" max="100">
+                 </div>
+               </td>
+               <td>
+                 <button nbButton ghost status="danger" (click)="removeLine(l2Lines, i)"><nb-icon icon="trash-2-outline"></nb-icon></button>
+               </td>
+             </tr>
+           </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between mt-3">
+          <button nbButton outline status="warning" (click)="autoBalance(l2Lines)">Équilibrer autom.</button>
+        </div>
+      </nb-tab>
+
+      <!-- L3: VENTILATION TECHNOLOGIQUE -->
+      <nb-tab tabTitle="Technologies (L3)">
+        <div class="level-indicator">NIVEAU 3 - VENTILATION TECHNOLOGIQUE</div>
+        
+         <div class="ventilation-summary">
+           <div class="summary-grid">
+               <div class="summary-item">
+                 <span class="summary-label">Total L0</span>
+                 <span class="summary-value text-primary">{{ activityData.valueL0 | number:'1.2-2' }} {{ activityData.unit }}</span>
+               </div>
+               <div class="summary-item">
+                 <span class="summary-label">Total Ventilé</span>
+                 <span class="summary-value">{{ getTotalVentilated(l3Lines) | number:'1.2-2' }} {{ activityData.unit }}</span>
+               </div>
+           </div>
+        </div>
+
+        <button nbButton outline status="info" size="small" class="mb-3" (click)="addL3()">+ Ajouter Technologie</button>
+        <table class="table full-width">
+           <thead>
+             <tr>
+               <th>Technologie</th><th>Quantité</th><th>Pourcentage (%)</th><th>Actions</th>
+             </tr>
+           </thead>
+           <tbody>
+             <tr *ngFor="let line of l3Lines; let i = index">
+               <td>
+                 <nb-select fullWidth [(ngModel)]="line.technologyId" placeholder="Sélectionner">
+                   <nb-option *ngFor="let t of technologies" [value]="t.id">{{ t.name }}</nb-option>
+                 </nb-select>
+               </td>
+               <td>
+                 <input nbInput type="number" [(ngModel)]="line.value" (ngModelChange)="updatePercentageFromQuantity(line)">
+               </td>
+               <td>
+                 <input nbInput type="number" [(ngModel)]="line.percentage" (ngModelChange)="updateQuantityFromPercentage(line)">
+               </td>
+               <td>
+                 <button nbButton ghost status="danger" (click)="removeLine(l3Lines, i)"><nb-icon icon="trash-2-outline"></nb-icon></button>
+               </td>
+             </tr>
+           </tbody>
+        </table>
+        <div class="d-flex justify-content-between mt-3">
+          <button nbButton outline status="warning" (click)="autoBalance(l3Lines)">Équilibrer autom.</button>
+        </div>
+      </nb-tab>
+
+
+    </nb-tabset>
+
+  </nb-card-body>
+
+  <nb-card-footer *ngIf="campaign">
+    <div class="d-flex gap-3 justify-content-end">
+      <button nbButton status="basic" routerLink="/pages/referentials/campaigns">Annuler</button>
+      <button nbButton status="info" outline [disabled]="loading" (click)="saveAll(DataStatus.DRAFT)">
+        Sauvegarder brouillon
+      </button>
+      <button nbButton status="primary" [disabled]="loading || processingAction" (click)="submitCurrentData()">
+        Soumettre
+      </button>
+    </div>
+  </nb-card-footer>
+</nb-card>
+
+<!-- ── Modal Validation ───────────────────────────────────────────── -->
+<div class="wf-modal-overlay" *ngIf="showValidateModal" (click)="closeValidateModal()">
+  <div class="wf-modal-box" (click)="$event.stopPropagation()">
+    <div class="wf-modal-header">
+      <h3>Valider les données</h3>
+      <button class="wf-modal-close" (click)="closeValidateModal()">✕</button>
+    </div>
+    <div class="wf-modal-body">
+      <p class="wf-flux-label">{{ selectedItem?.fluxName }} — {{ selectedItem?.valueL0 | number:'1.2-2' }} {{ selectedItem?.unit }}</p>
+      <div class="form-group">
+        <label>Commentaire (optionnel)</label>
+        <textarea class="wf-textarea" [(ngModel)]="validateComment"
+                  placeholder="Observations sur la validation..."
+                  rows="3"></textarea>
+      </div>
+    </div>
+    <div class="wf-modal-footer">
+      <button nbButton status="basic" (click)="closeValidateModal()">Annuler</button>
+      <button nbButton status="success" [disabled]="processingAction" (click)="confirmValidate()">
+        <nb-spinner *ngIf="processingAction" size="tiny"></nb-spinner>
+        <span *ngIf="!processingAction">✔ Confirmer la validation</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal Rejet ────────────────────────────────────────────────── -->
+<div class="wf-modal-overlay" *ngIf="showRejectModal" (click)="closeRejectModal()">
+  <div class="wf-modal-box" (click)="$event.stopPropagation()">
+    <div class="wf-modal-header">
+      <h3>Motif de rejet</h3>
+      <button class="wf-modal-close" (click)="closeRejectModal()">✕</button>
+    </div>
+    <div class="wf-modal-body">
+      <p class="wf-flux-label">{{ selectedItem?.fluxName }} — {{ selectedItem?.valueL0 | number:'1.2-2' }} {{ selectedItem?.unit }}</p>
+      <div class="form-group">
+        <label>Motif <span class="required">*</span></label>
+        <textarea class="wf-textarea" [(ngModel)]="rejectComment"
+                  placeholder="Expliquez pourquoi ces données sont rejetées..."
+                  rows="4"></textarea>
+        <span class="field-hint" *ngIf="!rejectComment.trim()">Le motif est obligatoire.</span>
+      </div>
+    </div>
+    <div class="wf-modal-footer">
+      <button nbButton status="basic" (click)="closeRejectModal()">Annuler</button>
+      <button nbButton status="danger" [disabled]="!rejectComment.trim() || processingAction" (click)="confirmReject()">
+        <nb-spinner *ngIf="processingAction" size="tiny"></nb-spinner>
+        <span *ngIf="!processingAction">✖ Confirmer le rejet</span>
+      </button>
+    </div>
+  </div>
+</div>

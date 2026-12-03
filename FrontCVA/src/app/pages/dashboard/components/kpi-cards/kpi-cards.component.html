@@ -1,0 +1,56 @@
+<div class="kpi-grid" *ngIf="summary">
+  <nb-card class="kpi-card">
+    <nb-card-body>
+      <div class="kpi-label">Déclarations totales</div>
+      <div class="kpi-value">{{ summary.totalDeclarations }}</div>
+    </nb-card-body>
+  </nb-card>
+
+  <nb-card class="kpi-card">
+    <nb-card-body>
+      <div class="kpi-label">Taux de validation</div>
+      <div class="kpi-value">{{ summary.validationRate | number: '1.0-1' }}%</div>
+      <div class="kpi-sub">{{ summary.validatedDeclarations }} validées</div>
+    </nb-card-body>
+  </nb-card>
+
+  <nb-card class="kpi-card">
+    <nb-card-body>
+      <div class="kpi-label">
+        Secteurs actifs<ng-container *ngIf="totalIpccSectorsInReferential"> (sur {{ totalIpccSectorsInReferential }} au référentiel)</ng-container>
+      </div>
+      <div class="kpi-value">{{ summary.distinctIpccSectors }}</div>
+      <div class="kpi-sub">Secteurs IPCC avec au moins une déclaration</div>
+    </nb-card-body>
+  </nb-card>
+
+  <nb-card class="kpi-card">
+    <nb-card-body>
+      <div class="kpi-label">Évolution vs {{ summary.currentYear - 1 }}</div>
+      <div class="kpi-value" *ngIf="summary.yearOverYearChangePercent !== null; else noData">
+        <nb-icon
+          [icon]="summary.yearOverYearChangePercent >= 0 ? 'trending-up-outline' : 'trending-down-outline'"
+          [status]="summary.yearOverYearChangePercent >= 0 ? 'success' : 'danger'">
+        </nb-icon>
+        {{ summary.yearOverYearChangePercent | number: '1.0-1' }}%
+      </div>
+      <ng-template #noData>
+        <div class="kpi-value kpi-value--muted">N/A</div>
+      </ng-template>
+      <div class="kpi-sub">{{ summary.currentYearDeclarations }} en {{ summary.currentYear }}</div>
+    </nb-card-body>
+  </nb-card>
+
+  <nb-card class="kpi-card">
+    <nb-card-body>
+      <div class="kpi-label">Délai moyen de validation</div>
+      <div class="kpi-value" *ngIf="summary.averageValidationDelayDays !== null; else noDelayData">
+        {{ summary.averageValidationDelayDays | number: '1.0-1' }} j
+      </div>
+      <ng-template #noDelayData>
+        <div class="kpi-value kpi-value--muted">N/A</div>
+      </ng-template>
+      <div class="kpi-sub">Estimation : création → validation</div>
+    </nb-card-body>
+  </nb-card>
+</div>

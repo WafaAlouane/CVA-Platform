@@ -116,11 +116,11 @@ La base de données a été peuplée avec des données réalistes pour tester to
 
 | Email | Mot de passe | Prénom | Nom | Rôle | Organisation |
 |-------|--------------|--------|-----|------|--------------|
-| admin@cva.tn | admin123 | Admin | CVA | ADMIN | - |
+| admin@cva.tn | admin123 | Admin | CVA | SUPERADMIN | - |
 | pfn@cva.tn | test123 | Point Focal | National | PFN | MIN-ENV |
 | pfs.energie@cva.tn | test123 | Point Focal | Énergie | PFS | ANME |
 | pfs.dechets@cva.tn | test123 | Point Focal | Déchets | PFS | ANGED |
-| acteur.steg@cva.tn | test123 | Acteur | STEG | ACTOR | STEG |
+| acteur.steg@cva.tn | test123 | Acteur | STEG | ACTOR_A | STEG |
 
 ### 7. Organisations
 
@@ -205,10 +205,12 @@ La base de données a été peuplée avec des données réalistes pour tester to
 
 ### Test 8: Rôles et Permissions
 1. Se connecter avec différents rôles:
-   - **ADMIN**: Accès total
+   - **SUPERADMIN**: Accès total, création d'utilisateurs
    - **PFN**: Validation, consultation
    - **PFS**: Saisie secteur, validation niveau 1
-   - **ACTOR**: Saisie données
+   - **ACTOR_A**: Saisie données (fournisseur de données)
+   - **ACTOR_B**: Répartition des données
+   - **ACTOR_C**: Contrôle qualité
 
 ## 🚀 Démarrage rapide
 

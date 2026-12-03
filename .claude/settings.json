@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(node -e \"console.log\\(require.resolve\\('playwright'\\)\\)\")",
+      "Bash(npx --yes playwright --version)",
+      "Bash(node -e \"console.log\\(process.platform\\)\")",
+      "Bash(npx --yes playwright install chromium)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(npx playwright *)",
+      "Bash(node /c/Users/wafaa/AppData/Local/Temp/claude/c--cva-platform/b6c28638-1b6c-4e68-ae34-af63da8bf21f/scratchpad/shot.js)",
+      "Bash(curl -s http://localhost:8082/api/activity-data/24/coherence -H 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbkBjdmEudG4iLCJpYXQiOjE3ODMyNzQ2NjQsImV4cCI6MTc4MzM2MTA2NCwiaXNzIjoiY3ZhLXBsYXRmb3JtIn0.B5fxgZ47LoXOapRK3EupoF4MTChh1-VLs6RLU-jjWGQPNRTGNT60tmkOumIe47UGBaTaBxizFad35yTjKMc7oQ')",
+      "Bash(pkill -f \"platform-backend-1.0.0-SNAPSHOT.jar\")",
+      "Bash(mvn -q -DskipTests package)",
+      "PowerShell(Stop-Process -Id 9500 -Force)",
+      "Bash(node /c/Users/wafaa/AppData/Local/Temp/claude/c--cva-platform/b6c28638-1b6c-4e68-ae34-af63da8bf21f/scratchpad/shot2.js)"
+    ]
+  }
+}

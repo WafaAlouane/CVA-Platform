@@ -1,0 +1,130 @@
+.audit-page {
+  padding: 1.5rem;
+
+  .page-header {
+    margin-bottom: 1.5rem;
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+
+    .page-subtitle {
+      color: nb-theme(text-hint-color);
+      margin: 0;
+      font-size: 0.875rem;
+    }
+  }
+
+  .filter-card {
+    margin-bottom: 1.25rem;
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      nb-select {
+        min-width: 180px;
+      }
+    }
+  }
+
+  .loading-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2rem;
+    color: nb-theme(text-hint-color);
+  }
+
+  .table-body {
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    thead tr {
+      background: nb-theme(background-basic-color-2);
+
+      th {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: nb-theme(text-hint-color);
+        border-bottom: 1px solid nb-theme(border-basic-color-3);
+        white-space: nowrap;
+      }
+    }
+
+    tbody tr {
+      border-bottom: 1px solid nb-theme(border-basic-color-2);
+      transition: background 0.15s;
+
+      &:hover {
+        background: nb-theme(background-basic-color-2);
+      }
+
+      td {
+        padding: 0.7rem 1rem;
+        vertical-align: middle;
+      }
+    }
+
+    .date-cell {
+      white-space: nowrap;
+      color: nb-theme(text-hint-color);
+      font-size: 0.8rem;
+    }
+
+    .id-cell {
+      font-family: monospace;
+      color: nb-theme(text-hint-color);
+    }
+
+    .user-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+
+      .user-name {
+        font-weight: 500;
+      }
+
+      .user-email {
+        color: nb-theme(text-hint-color);
+        font-size: 0.78rem;
+      }
+    }
+
+    .ip-cell {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: nb-theme(text-hint-color);
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: 2rem;
+      color: nb-theme(text-hint-color);
+    }
+  }
+
+  .pagination-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    .page-info {
+      font-size: 0.875rem;
+      color: nb-theme(text-hint-color);
+    }
+  }
+}

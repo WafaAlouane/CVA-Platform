@@ -44,6 +44,6 @@ public class AuditLog {
     private String ipAddress;
 
     @CreatedDate
-    @Column(nullable = false, updatable = false)
+    @Column(name = "timestamp", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 }

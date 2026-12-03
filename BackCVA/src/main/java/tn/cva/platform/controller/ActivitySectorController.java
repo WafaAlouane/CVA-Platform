@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import tn.cva.platform.dto.ActivitySectorDto;
 import tn.cva.platform.service.ActivitySectorService;
@@ -12,10 +13,10 @@ import java.util.List;
 
 /**
  * REST Controller for Activity Sectors.
- * 
+ *
  * Activity sectors represent economic/usage categories for L2 ventilation:
  * Industry, Transport, Buildings, Agriculture, Waste.
- * 
+ *
  * These sectors are used in VentilationLine (dimension=SECTOR), NOT for Flux classification.
  * For Flux classification, see IpccSectorController.
  */
@@ -27,48 +28,36 @@ public class ActivitySectorController {
 
     private final ActivitySectorService activitySectorService;
 
-    /**
-     * Get all activity sectors.
-     */
     @GetMapping
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<ActivitySectorDto>> findAll() {
         List<ActivitySectorDto> sectors = activitySectorService.findAll();
         return ResponseEntity.ok(sectors);
     }
 
-    /**
-     * Get only active activity sectors (for dropdowns).
-     */
     @GetMapping("/active")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<ActivitySectorDto>> findActive() {
         List<ActivitySectorDto> sectors = activitySectorService.findActive();
         return ResponseEntity.ok(sectors);
     }
 
-    /**
-     * Get a specific activity sector by ID.
-     */
     @GetMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ActivitySectorDto> findById(@PathVariable Long id) {
         ActivitySectorDto sector = activitySectorService.findById(id);
         return ResponseEntity.ok(sector);
     }
 
-    /**
-     * Create a new activity sector.
-     * Admin only.
-     */
     @PostMapping
+    @PreAuthorize("hasRole('SUPERADMIN')")
     public ResponseEntity<ActivitySectorDto> create(@Valid @RequestBody ActivitySectorDto dto) {
         ActivitySectorDto created = activitySectorService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    /**
-     * Update an existing activity sector.
-     * Admin only.
-     */
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('SUPERADMIN')")
     public ResponseEntity<ActivitySectorDto> update(
             @PathVariable Long id,
             @Valid @RequestBody ActivitySectorDto dto
@@ -77,11 +66,8 @@ public class ActivitySectorController {
         return ResponseEntity.ok(updated);
     }
 
-    /**
-     * Delete an activity sector.
-     * Admin only.
-     */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('SUPERADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         activitySectorService.delete(id);
         return ResponseEntity.noContent().build();

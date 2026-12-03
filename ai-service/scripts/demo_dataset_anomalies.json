@@ -1,0 +1,52 @@
+{
+  "generated_with_seed": 42,
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "flux": [
+    "FLUX_ENERGIE_INDUSTRIE",
+    "FLUX_TRANSPORT_ROUTIER",
+    "FLUX_BATIMENT_RESIDENTIEL",
+    "FLUX_AGRICULTURE_ELEVAGE"
+  ],
+  "injected_anomalies": [
+    {
+      "type": "VALUE_DEVIATION",
+      "flux_code": "FLUX_ENERGIE_INDUSTRIE",
+      "year": 2019,
+      "description": "Valeur totale declaree en hausse de +80% par rapport a la tendance"
+    },
+    {
+      "type": "SECTOR_DISTRIBUTION_INVERSION",
+      "flux_code": "FLUX_TRANSPORT_ROUTIER",
+      "year": 2017,
+      "description": "Repartition sectorielle inversee (INDUSTRY <-> BUILDINGS)"
+    },
+    {
+      "type": "VALUE_DEVIATION",
+      "flux_code": "FLUX_BATIMENT_RESIDENTIEL",
+      "year": 2021,
+      "description": "Valeur totale declaree en hausse de +80% par rapport a la tendance"
+    },
+    {
+      "type": "VALUE_DEVIATION",
+      "flux_code": "FLUX_BATIMENT_RESIDENTIEL",
+      "year": 2023,
+      "description": "Valeur totale declaree en hausse de +100% par rapport a la tendance (ajoutee via add_demo_anomaly.py)"
+    },
+    {
+      "type": "SECTOR_DISTRIBUTION_INVERSION",
+      "flux_code": "FLUX_BATIMENT_RESIDENTIEL",
+      "year": 2023,
+      "description": "Part du secteur BUILDINGS passant de ~15% (historique) a ~70% declaree (ajoutee via add_demo_anomaly.py)"
+    }
+  ],
+  "note": "Jeu de donnees SYNTHETIQUE - voir README_DEMO.md"
+}

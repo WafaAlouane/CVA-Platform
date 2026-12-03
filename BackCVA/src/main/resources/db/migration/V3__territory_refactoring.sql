@@ -21,6 +21,23 @@ ALTER TABLE territories ADD COLUMN IF NOT EXISTS nb_communes INTEGER;
 -- Add country_id column to users table
 ALTER TABLE users ADD COLUMN IF NOT EXISTS country_id BIGINT;
 
+-- Ensure Tunisia country exists BEFORE any FK is added
+INSERT INTO territories (code, name, type, description, created_at, updated_at)
+SELECT 'TN', 'Tunisie', 'COUNTRY', 'Republic of Tunisia', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+WHERE NOT EXISTS (SELECT 1 FROM territories WHERE code = 'TN');
+
+-- If users.country_id has legacy values that don't match territories(id), fix them
+-- Prefer mapping legacy "1" to the Tunisia row when possible, otherwise set to NULL.
+UPDATE users
+SET country_id = (SELECT id FROM territories WHERE code = 'TN')
+WHERE country_id = 1
+    AND EXISTS (SELECT 1 FROM territories WHERE code = 'TN');
+
+UPDATE users
+SET country_id = NULL
+WHERE country_id IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM territories t WHERE t.id = users.country_id);
+
 -- Add foreign key constraint (territories table must exist)
 DO $$ 
 BEGIN
@@ -72,6 +89,4 @@ WHERE t1.id > t2.id AND t1.code = t2.code;
 -- 6. Seed initial Tunisia country (idempotent)
 -- =====================================================
 
-INSERT INTO territories (code, name, type, description, created_at, updated_at)
-SELECT 'TN', 'Tunisie', 'COUNTRY', 'Republic of Tunisia', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
-WHERE NOT EXISTS (SELECT 1 FROM territories WHERE code = 'TN');
+-- (Moved earlier) Ensure Tunisia exists before FK creation

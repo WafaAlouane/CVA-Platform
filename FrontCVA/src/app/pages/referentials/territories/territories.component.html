@@ -36,7 +36,7 @@
     </div>
 
     <!-- Tableau -->
-    <table *ngIf="!loading && territories.length > 0" class="territories-table">
+    <table *ngIf="!loading && (filteredTerritories.length > 0 || isCountryVisible())" class="territories-table">
       <thead>
         <tr>
           <th>Code</th>
@@ -48,43 +48,82 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let territory of territories"
-            [class.country-row]="territory.type === 'COUNTRY'"
-            [class.region-row]="territory.type === 'REGION'">
-
+        <!-- Country Row (Static) -->
+        <tr *ngIf="isCountryVisible()" class="country-row" style="cursor: default;">
           <td>
-            <span class="code-badge"
-              [class.code-country]="territory.type === 'COUNTRY'"
-              [class.code-region]="territory.type === 'REGION'"
-              [class.code-commune]="territory.type === 'COMMUNE'">
-              {{ territory.code }}
-            </span>
+            <span class="code-badge code-country">TN</span>
           </td>
 
           <td class="name-cell">
-            <strong *ngIf="territory.type === 'COUNTRY'">{{ territory.name }}</strong>
-            <span *ngIf="territory.type !== 'COUNTRY'">{{ territory.name }}</span>
+            <strong>Tunisie</strong>
           </td>
 
           <td>
-            <span class="type-pill"
-              [class.type-country]="territory.type === 'COUNTRY'"
-              [class.type-region]="territory.type === 'REGION'"
-              [class.type-commune]="territory.type === 'COMMUNE'">
+            <span class="type-pill type-country">
               <span class="type-dot"></span>
-              {{ getTypeLabel(territory.type) }}
+              Pays
             </span>
           </td>
 
-          <td class="parent-cell">{{ territory.parentCode || '—' }}</td>
-          <td class="text-right">{{ formatNumber(territory.population) }}</td>
-          <td class="text-right">{{ formatSuperficie(territory.superficie) }}</td>
+          <td class="parent-cell">—</td>
+          <td class="text-right">-</td>
+          <td class="text-right">-</td>
         </tr>
+
+
+        <ng-container *ngFor="let region of filteredTerritories">
+          <!-- Region Row -->
+          <tr class="region-row" [class.expanded-row]="region.expanded" (click)="toggleRegion(region)" style="cursor: pointer;">
+            <td>
+              <span class="code-badge code-region">{{ region.code }}</span>
+            </td>
+
+            <td class="name-cell">
+              <nb-icon [icon]="region.expanded ? 'chevron-down-outline' : 'chevron-right-outline'" class="expand-icon"></nb-icon>
+              <span>{{ region.nom }}</span>
+            </td>
+
+            <td>
+              <span class="type-pill type-region">
+                <span class="type-dot"></span>
+                {{ getTypeLabel(region.type) }}
+              </span>
+            </td>
+
+            <td class="parent-cell">{{ region.parent }}</td>
+            <td class="text-right">{{ formatNumber(region.population) }}</td>
+            <td class="text-right">{{ formatSuperficie(region.superficie, 'km2') }}</td>
+          </tr>
+
+          <!-- Communes Rows -->
+          <ng-container *ngIf="region.expanded">
+            <tr *ngFor="let commune of region.children" class="commune-row">
+              <td>
+                <span class="code-badge code-commune commune-indent">{{ commune.code }}</span>
+              </td>
+
+              <td class="name-cell">
+                <span class="commune-name-indent">{{ commune.nom }}</span>
+              </td>
+
+              <td>
+                <span class="type-pill type-commune">
+                  <span class="type-dot"></span>
+                  {{ getTypeLabel(commune.type) }}
+                </span>
+              </td>
+
+              <td class="parent-cell">{{ commune.parent }}</td>
+              <td class="text-right">{{ formatNumber(commune.population) }}</td>
+              <td class="text-right">{{ formatSuperficie(commune.superficie, commune.unite_superficie) }}</td>
+            </tr>
+          </ng-container>
+        </ng-container>
       </tbody>
     </table>
 
     <!-- Vide -->
-    <div *ngIf="!loading && territories.length === 0" class="no-data">
+    <div *ngIf="!loading && filteredTerritories.length === 0 && !isCountryVisible()" class="no-data">
       <nb-icon icon="map-outline" class="no-data-icon"></nb-icon>
       <p>Aucun territoire trouvé</p>
       <small>Les territoires sont chargés automatiquement au démarrage de l'application</small>

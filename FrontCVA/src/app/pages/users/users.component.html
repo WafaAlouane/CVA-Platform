@@ -15,7 +15,10 @@
   <!-- Table -->
   <nb-card *ngIf="!loading" class="table-card">
     <nb-card-header class="card-header-row">
-      <span>{{ users.length }} utilisateur(s) enregistré(s)</span>
+      <span>{{ totalElements }} utilisateur(s) enregistré(s)</span>
+      <button nbButton status="primary" size="small" (click)="openCreate()">
+        + Nouvel utilisateur
+      </button>
     </nb-card-header>
     <nb-card-body>
       <div class="table-responsive">
@@ -43,7 +46,7 @@
               <td class="col-phone">{{ user.phone || '—' }}</td>
               <td class="col-role">
                 <span class="role-badge" [ngClass]="getRoleBadgeClass(user.role)">
-                  {{ user.role }}
+                  {{ user.role | roleLabel }}
                 </span>
               </td>
               <td class="col-status">
@@ -56,7 +59,7 @@
               </td>
               <td class="col-actions">
                 <button class="btn-action btn-edit" (click)="openEdit(user)" nbTooltip="Modifier">
-                  ✏️
+                  <nb-icon icon="edit-2-outline"></nb-icon>
                 </button>
                 <button
                   class="btn-action"
@@ -64,7 +67,24 @@
                   (click)="toggleActive(user)"
                   [nbTooltip]="user.active ? 'Désactiver' : 'Activer'"
                 >
-                  {{ user.active ? '🔴' : '🟢' }}
+                  <nb-icon [icon]="user.active ? 'checkmark-circle-2-outline' : 'slash-outline'"
+                           [status]="user.active ? 'success' : 'danger'"></nb-icon>
+                </button>
+                <button
+                  *ngIf="canResetCredentials(user)"
+                  class="btn-action btn-reset-credentials"
+                  (click)="resetCredentials(user)"
+                  nbTooltip="Réinitialiser les identifiants"
+                >
+                  <nb-icon icon="sync-outline"></nb-icon>
+                </button>
+                <button
+                  *ngIf="canDelete(user)"
+                  class="btn-action btn-delete"
+                  (click)="deleteUser(user)"
+                  nbTooltip="Supprimer"
+                >
+                  <nb-icon icon="trash-2-outline" status="danger"></nb-icon>
                 </button>
               </td>
             </tr>
@@ -75,46 +95,67 @@
         </table>
       </div>
     </nb-card-body>
+    <nb-card-footer *ngIf="totalPages > 1">
+      <div class="pagination-row">
+        <button nbButton size="small" status="basic"
+                [disabled]="currentPage === 0"
+                (click)="goToPage(currentPage - 1)">
+          ← Précédent
+        </button>
+        <span>Page {{ currentPage + 1 }} / {{ totalPages }}</span>
+        <button nbButton size="small" status="basic"
+                [disabled]="currentPage >= totalPages - 1"
+                (click)="goToPage(currentPage + 1)">
+          Suivant →
+        </button>
+      </div>
+    </nb-card-footer>
   </nb-card>
 </div>
 
 <!-- Modal Édition -->
 <div class="modal-overlay" *ngIf="showEditModal" (click)="closeEdit()">
-  <div class="modal-box" (click)="$event.stopPropagation()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-labelledby="edit-modal-title">
     <div class="modal-header">
-      <h3>Modifier l'utilisateur</h3>
-      <button class="modal-close" (click)="closeEdit()">✕</button>
+      <h3 id="edit-modal-title">Modifier l'utilisateur</h3>
+      <button class="modal-close" (click)="closeEdit()" aria-label="Fermer">✕</button>
     </div>
     <div class="modal-body">
 
       <div class="form-group">
-        <label>Prénom</label>
-        <input nbInput fullWidth [(ngModel)]="editingUser.firstName" placeholder="Prénom" />
+        <label for="edit-firstname">Prénom</label>
+        <input nbInput fullWidth
+               id="edit-firstname" name="edit-firstname"
+               [(ngModel)]="editFirstName" placeholder="Prénom" />
       </div>
 
       <div class="form-group">
-        <label>Nom</label>
-        <input nbInput fullWidth [(ngModel)]="editingUser.lastName" placeholder="Nom" />
+        <label for="edit-lastname">Nom</label>
+        <input nbInput fullWidth
+               id="edit-lastname" name="edit-lastname"
+               [(ngModel)]="editLastName" placeholder="Nom" />
       </div>
 
       <div class="form-group">
-        <label>Téléphone</label>
-        <input nbInput fullWidth [(ngModel)]="editingUser.phone" placeholder="Téléphone" />
+        <label for="edit-phone">Téléphone</label>
+        <input nbInput fullWidth
+               id="edit-phone" name="edit-phone"
+               [(ngModel)]="editPhone" placeholder="Téléphone" />
       </div>
 
       <div class="form-group">
-        <label>Rôle</label>
-        <nb-select [(ngModel)]="editingUser.role" fullWidth>
-          <nb-option *ngFor="let r of roles" [value]="r">{{ r }}</nb-option>
-        </nb-select>
+        <label for="edit-role">Rôle</label>
+        <select id="edit-role" class="role-select" [(ngModel)]="editRole">
+          <option *ngFor="let r of roles" [value]="r">{{ r | roleLabel }}</option>
+        </select>
       </div>
 
       <div class="form-group">
-        <label>Statut</label>
-        <nb-select [(ngModel)]="editingUser.active" fullWidth>
-          <nb-option [value]="true">Actif</nb-option>
-          <nb-option [value]="false">Inactif</nb-option>
-        </nb-select>
+        <label for="edit-active">Statut</label>
+        <select id="edit-active" class="role-select" [(ngModel)]="editActive">
+          <option [ngValue]="true">Actif</option>
+          <option [ngValue]="false">Inactif</option>
+        </select>
       </div>
 
     </div>
@@ -123,6 +164,78 @@
       <button nbButton status="success" [disabled]="savingUser" (click)="saveUser()">
         <nb-spinner *ngIf="savingUser" size="tiny"></nb-spinner>
         <span *ngIf="!savingUser">Enregistrer</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Création -->
+<div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreate()">
+  <div class="modal-box" (click)="$event.stopPropagation()" role="dialog" aria-labelledby="create-modal-title">
+    <div class="modal-header">
+      <h3 id="create-modal-title">Créer un utilisateur</h3>
+      <button class="modal-close" (click)="closeCreate()" aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label for="create-firstname">Prénom <span aria-hidden="true">*</span></label>
+        <input nbInput fullWidth
+               id="create-firstname" name="create-firstname"
+               [(ngModel)]="newUser.firstName" placeholder="Prénom"
+               autocomplete="given-name" />
+      </div>
+
+      <div class="form-group">
+        <label for="create-lastname">Nom <span aria-hidden="true">*</span></label>
+        <input nbInput fullWidth
+               id="create-lastname" name="create-lastname"
+               [(ngModel)]="newUser.lastName" placeholder="Nom"
+               autocomplete="family-name" />
+      </div>
+
+      <div class="form-group">
+        <label for="create-email">E-mail <span aria-hidden="true">*</span></label>
+        <input nbInput fullWidth
+               id="create-email" name="create-email"
+               type="email" [(ngModel)]="newUser.email"
+               placeholder="email@exemple.tn"
+               autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="create-phone">Téléphone</label>
+        <input nbInput fullWidth
+               id="create-phone" name="create-phone"
+               [(ngModel)]="newUser.phone"
+               placeholder="+216 XX XXX XXX"
+               autocomplete="tel" />
+      </div>
+
+      <div class="form-group">
+        <label for="create-role">Rôle <span aria-hidden="true">*</span></label>
+        <select id="create-role" class="role-select" [(ngModel)]="newUserRole">
+          <option *ngFor="let r of availableRoles" [value]="r">{{ r | roleLabel }}</option>
+        </select>
+      </div>
+
+      <!-- Secteur IPCC — visible uniquement si rôle = PFS -->
+      <div class="form-group" *ngIf="newUserRole === 'PFS'">
+        <span class="form-label" id="label-create-ipcc">Secteur IPCC <span aria-hidden="true">*</span></span>
+        <nb-select aria-labelledby="label-create-ipcc" [(ngModel)]="newUser.ipccSectorId" fullWidth>
+          <nb-option *ngFor="let s of ipccSectors" [value]="s.id">
+            {{ s.code }} — {{ s.name }}
+          </nb-option>
+        </nb-select>
+        <span class="field-hint">Le PFS ne verra que les données de ce secteur.</span>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button nbButton status="basic" (click)="closeCreate()">Annuler</button>
+      <button nbButton status="primary" [disabled]="creatingUser" (click)="createUser()">
+        <nb-spinner *ngIf="creatingUser" size="tiny"></nb-spinner>
+        <span *ngIf="!creatingUser">Créer</span>
       </button>
     </div>
   </div>

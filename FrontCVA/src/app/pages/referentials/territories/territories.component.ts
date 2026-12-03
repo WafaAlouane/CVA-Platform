@@ -14,13 +14,14 @@ import { NbToastrService } from '@nebular/theme';
   styleUrls: ['./territories.component.scss']
 })
 export class TerritoriesComponent implements OnInit {
-  territories: Territory[] = [];
+  territories: any[] = [];
+  filteredTerritories: any[] = [];
   loading = false;
   selectedType: TerritoryType | null = null;
   territoryTypes = Object.values(TerritoryType);
   
   // Statistics
-  totalCountries = 0;
+  totalCountries = 1;
   totalRegions = 0;
   totalCommunes = 0;
 
@@ -35,15 +36,17 @@ export class TerritoriesComponent implements OnInit {
 
   loadTerritories(): void {
     this.loading = true;
-    this.territoryService.findAll(this.selectedType).subscribe({
+    this.territoryService.getTerritoriesFromCsv().subscribe({
       next: (data) => {
-        this.territories = data;
+        // Mapped CSV regions with their children (communes)
+        this.territories = data.map(region => ({ ...region, expanded: false }));
+        this.applyFilter();
         this.calculateStats();
         this.loading = false;
       },
       error: (error) => {
-        console.error('Error loading territories:', error);
-        this.toastrService.danger('Erreur lors du chargement des territoires', 'Erreur');
+        console.error('Error loading territories from CSV:', error);
+        this.toastrService.danger('Erreur lors du chargement des territoires CSV', 'Erreur');
         this.loading = false;
       }
     });
@@ -51,39 +54,66 @@ export class TerritoriesComponent implements OnInit {
 
   onTypeChange(type: TerritoryType | null): void {
     this.selectedType = type;
-    this.loadTerritories();
+    this.applyFilter();
   }
 
-  calculateStats(): void {
-    this.totalCountries = this.territories.filter(t => t.type === TerritoryType.COUNTRY).length;
-    this.totalRegions = this.territories.filter(t => t.type === TerritoryType.REGION).length;
-    this.totalCommunes = this.territories.filter(t => t.type === TerritoryType.COMMUNE).length;
-  }
-
-  formatNumber(value: number | undefined): string {
-    if (value === undefined || value === null) return '-';
-    return value.toLocaleString('fr-FR');
-  }
-
-  formatSuperficie(value: number | undefined): string {
-    if (value === undefined || value === null) return '-';
-    return value.toLocaleString('fr-FR') + ' km²';
-  }
-
-  getTypeLabel(type: TerritoryType): string {
-    switch (type) {
-      case TerritoryType.COUNTRY: return 'Pays';
-      case TerritoryType.REGION: return 'Région';
-      case TerritoryType.COMMUNE: return 'Commune';
-      default: return type;
+  applyFilter(): void {
+    if (!this.selectedType || this.selectedType === TerritoryType.REGION) {
+      this.filteredTerritories = this.territories;
+    } else if (this.selectedType === TerritoryType.COMMUNE) {
+      this.filteredTerritories = this.territories.filter(r => r.children && r.children.length > 0);
+    } else {
+      this.filteredTerritories = []; 
     }
   }
 
-  getTypeStatus(type: TerritoryType): string {
+  isCountryVisible(): boolean {
+    return !this.selectedType || this.selectedType === TerritoryType.COUNTRY;
+  }
+
+  toggleRegion(region: any): void {
+    region.expanded = !region.expanded;
+  }
+
+  calculateStats(): void {
+    this.totalRegions = this.territories.length;
+    this.totalCommunes = this.territories.reduce((sum, r) => sum + (r.children ? r.children.length : 0), 0);
+  }
+
+  formatNumber(value: number | string | undefined): string {
+    if (value === undefined || value === null) return '-';
+    const num = Number(value);
+    if (isNaN(num)) return '-';
+    return num.toLocaleString('fr-FR');
+  }
+
+  formatSuperficie(value: number | string | undefined, unite: string = 'km²'): string {
+    if (value === undefined || value === null) return '-';
+    const num = Number(value);
+    if (isNaN(num)) return '-';
+    return `${num.toLocaleString('fr-FR')} ${unite === 'km2' ? 'km²' : unite}`;
+  }
+
+  getTypeLabel(type: string | TerritoryType): string {
     switch (type) {
-      case TerritoryType.COUNTRY: return 'primary';
-      case TerritoryType.REGION: return 'info';
-      case TerritoryType.COMMUNE: return 'success';
+      case TerritoryType.COUNTRY:
+      case 'Pays': return 'Pays';
+      case TerritoryType.REGION: 
+      case 'Région': return 'Région';
+      case TerritoryType.COMMUNE:
+      case 'Commune': return 'Commune';
+      default: return type as string;
+    }
+  }
+
+  getTypeStatus(type: string | TerritoryType): string {
+    switch (type) {
+      case TerritoryType.COUNTRY:
+      case 'Pays': return 'primary';
+      case TerritoryType.REGION:
+      case 'Région': return 'info';
+      case TerritoryType.COMMUNE:
+      case 'Commune': return 'success';
       default: return 'basic';
     }
   }

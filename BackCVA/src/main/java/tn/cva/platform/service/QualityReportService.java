@@ -56,34 +56,19 @@ public class QualityReportService {
         report.setValueL0(activityData.getValueL0());
         report.setIssues(new ArrayList<>());
 
-        // Validate each dimension
+        // Validate each dimension (Always required for all fluxes)
         report.setL1Validation(validateDimension(
                 activityData, VentilationDimension.TERRITORY, "L1", 
-                flux.isRequiresL1(), tolerance, report.getIssues()));
+                true, tolerance, report.getIssues()));
         
         report.setL2Validation(validateDimension(
                 activityData, VentilationDimension.SECTOR, "L2", 
-                flux.isRequiresL2(), tolerance, report.getIssues()));
+                true, tolerance, report.getIssues()));
         
         report.setL3Validation(validateDimension(
                 activityData, VentilationDimension.TECHNOLOGY, "L3", 
-                flux.isRequiresL3(), tolerance, report.getIssues()));
+                true, tolerance, report.getIssues()));
         
-        // L4 not yet implemented
-        DimensionValidation l4 = new DimensionValidation();
-        l4.setDimension("L4");
-        l4.setRequired(flux.isRequiresL4());
-        l4.setHasData(false);
-        l4.setLineCount(0);
-        l4.setSumValid(!flux.isRequiresL4()); // Valid if not required
-        l4.setStatus(flux.isRequiresL4() ? QualityStatus.WARNING : QualityStatus.OK);
-        if (flux.isRequiresL4()) {
-            report.getIssues().add(new ValidationIssue(
-                    "L4_NOT_IMPLEMENTED", "WARNING", "L4",
-                    "L4 (Installation) ventilation is required but not yet implemented",
-                    "La ventilation L4 (Installation) est requise mais pas encore implémentée"));
-        }
-        report.setL4Validation(l4);
 
         // Calculate overall status
         report.setOverallStatus(calculateOverallStatus(report));
@@ -212,7 +197,6 @@ public class QualityReportService {
         statuses.add(report.getL1Validation().getStatus());
         statuses.add(report.getL2Validation().getStatus());
         statuses.add(report.getL3Validation().getStatus());
-        statuses.add(report.getL4Validation().getStatus());
 
         if (statuses.contains(QualityStatus.ERROR)) {
             return QualityStatus.ERROR;

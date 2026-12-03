@@ -3,241 +3,6 @@
 // @nebular out of the box themes
 @import '@nebular/theme/styles/themes';
 
-// CVA Platform Color Palette - Green Nature & Blue Ocean
-// Green palette
-$cva-forest-dark: #1A6439;
-$cva-forest: #218713;
-$cva-green: #269D02;
-$cva-lime: #37AD00;
-$cva-lime-bright: #4EBB00;
-$cva-lime-light: #5AC000;
-$cva-lime-vibrant: #65CA00;
-
-// Blue palette
-$cva-navy-dark: #251A63;
-$cva-navy: #132D87;
-$cva-blue-dark: #02329E;
-$cva-blue: #0040AD;
-$cva-blue-medium: #0052BA;
-$cva-blue-light: #005ABF;
-$cva-blue-bright: #0064C9;
-
-// Light backgrounds
-$cva-bg-light: #F0F7FA;
-
-$nb-themes: nb-register-theme((
-  layout-padding-top: 2.25rem,
-  
-  // Light layout background
-  layout-background-color: $cva-bg-light,
-  layout-text-color: #1A2E35,
-
-  menu-item-icon-margin: 0 0.5rem 0 0,
-
-  card-height-tiny: 13.5rem,
-  card-height-small: 21.1875rem,
-  card-height-medium: 28.875rem,
-  card-height-large: 36.5625rem,
-  card-height-giant: 44.25rem,
-  card-margin-bottom: 1.875rem,
-  card-header-with-select-padding-top: 0.5rem,
-  card-header-with-select-padding-bottom: 0.5rem,
-
-  select-min-width: 6rem,
-
-  slide-out-background: #ffffff,
-  slide-out-shadow-color: 0 4px 14px 0 rgba($cva-blue, 0.15),
-  slide-out-shadow-color-rtl: 0 4px 14px 0 rgba($cva-blue, 0.15),
-
-  // CVA Primary Colors (Blue)
-  color-primary-100: #cce0f5,
-  color-primary-200: #99c1eb,
-  color-primary-300: #66a1e0,
-  color-primary-400: #3382d6,
-  color-primary-500: $cva-blue,
-  color-primary-600: #00338a,
-  color-primary-700: #002668,
-  color-primary-800: #001a45,
-  color-primary-900: #000d23,
-
-  // CVA Success Colors (Green)
-  color-success-100: #d4f0d9,
-  color-success-200: #a9e1b3,
-  color-success-300: #7dd18c,
-  color-success-400: #52c266,
-  color-success-500: $cva-green,
-  color-success-600: #1e7d02,
-  color-success-700: #175e01,
-  color-success-800: #0f3e01,
-  color-success-900: #081f00,
-
-  // CVA Info Colors (Lime)
-  color-info-100: #e6f7d9,
-  color-info-200: #ccefb3,
-  color-info-300: #b3e78d,
-  color-info-400: #99df66,
-  color-info-500: $cva-lime-bright,
-  color-info-600: #3e9600,
-  color-info-700: #2f7100,
-  color-info-800: #1f4b00,
-  color-info-900: #102600,
-
-  color-warning-100: #fef3dc,
-  color-warning-200: #fde7b9,
-  color-warning-300: #fbda95,
-  color-warning-400: #f9cd72,
-  color-warning-500: #f7c04a,
-  color-warning-600: #d9a33b,
-  color-warning-700: #b5862d,
-  color-warning-800: #91691f,
-  color-warning-900: #6d4c13,
-
-  // Sidebar colors - Light theme
-  sidebar-background-color: #ffffff,
-  sidebar-text-color: #1A2E35,
-  menu-text-color: #1A2E35,
-  menu-item-active-text-color: $cva-green,
-  menu-item-icon-active-color: $cva-green,
-  menu-item-active-background-color: rgba($cva-green, 0.12),
-  menu-item-hover-background-color: rgba($cva-green, 0.08),
-  menu-item-hover-text-color: $cva-green,
-
-  // Header - Light with gradient
-  header-background-color: #ffffff,
-  header-text-color: #1A2E35,
-
-), default, default);
-
-$nb-themes: nb-register-theme((
-  layout-padding-top: 2.25rem,
-
-  menu-item-icon-margin: 0 0.5rem 0 0,
-
-  card-height-tiny: 13.5rem,
-  card-height-small: 21.1875rem,
-  card-height-medium: 28.875rem,
-  card-height-large: 36.5625rem,
-  card-height-giant: 44.25rem,
-  card-margin-bottom: 1.875rem,
-  card-header-with-select-padding-top: 0.5rem,
-  card-header-with-select-padding-bottom: 0.5rem,
-
-  select-min-width: 6rem,
-
-  slide-out-background: #252547,
-  slide-out-shadow-color: 2px 0 3px #29157a,
-  slide-out-shadow-color-rtl: -2px 0 3px #29157a,
-), cosmic, cosmic);
-
-$nb-themes: nb-register-theme((
-  layout-padding-top: 2.25rem,
-
-  menu-item-icon-margin: 0 0.5rem 0 0,
-
-  card-height-tiny: 13.5rem,
-  card-height-small: 21.1875rem,
-  card-height-medium: 28.875rem,
-  card-height-large: 36.5625rem,
-  card-height-giant: 44.25rem,
-  card-margin-bottom: 1.875rem,
-  card-header-with-select-padding-top: 0.5rem,
-  card-header-with-select-padding-bottom: 0.5rem,
-
-  select-min-width: 6rem,
-
-  slide-out-background: linear-gradient(270deg, #edf1f7 0%, #e4e9f2 100%),
-  slide-out-shadow-color: 0 4px 14px 0 #8f9bb3,
-  slide-out-shadow-color-rtl: 0 4px 14px 0 #8f9bb3,
-), corporate, corporate);
-
-$nb-themes: nb-register-theme((
-  layout-padding-top: 2.25rem,
-
-  menu-item-icon-margin: 0 0.5rem 0 0,
-
-  card-height-tiny: 13.5rem,
-  card-height-small: 21.1875rem,
-  card-height-medium: 28.875rem,
-  card-height-large: 36.5625rem,
-  card-height-giant: 44.25rem,
-  card-margin-bottom: 1.875rem,
-  card-header-with-select-padding-top: 0.5rem,
-  card-header-with-select-padding-bottom: 0.5rem,
-
-  select-min-width: 6rem,
-
-  slide-out-background: linear-gradient(270deg, #222b45 0%, #151a30 100%),
-  slide-out-shadow-color: 0 4px 14px 0 #8f9bb3,
-  slide-out-shadow-color-rtl: 0 4px 14px 0 #8f9bb3,
-), dark, dark);
-
-// CVA Dark Green Theme - Custom dark theme with green accents
-$nb-themes: nb-register-theme((
-  layout-padding-top: 2.25rem,
-  
-  // Dark green background (not pure black)
-  layout-background-color: #000b05,
-  layout-text-color: #ffffff,
-
-  menu-item-icon-margin: 0 0.5rem 0 0,
-
-  card-height-tiny: 13.5rem,
-  card-height-small: 21.1875rem,
-  card-height-medium: 28.875rem,
-  card-height-large: 36.5625rem,
-  card-height-giant: 44.25rem,
-  card-margin-bottom: 1.875rem,
-  card-header-with-select-padding-top: 0.5rem,
-  card-header-with-select-padding-bottom: 0.5rem,
-
-  select-min-width: 6rem,
-
-  slide-out-background: #0a1612,
-  slide-out-shadow-color: 0 4px 14px 0 rgba(0, 255, 136, 0.2),
-  slide-out-shadow-color-rtl: 0 4px 14px 0 rgba(0, 255, 136, 0.2),
-
-  // CVA Dark Green Colors
-  color-primary-100: #e6fff4,
-  color-primary-200: #b3ffe0,
-  color-primary-300: #80ffcc,
-  color-primary-400: #4dffb8,
-  color-primary-500: #00ff88,   // Green Neon
-  color-primary-600: #00cc6a,
-  color-primary-700: #00994f,
-  color-primary-800: #006635,
-  color-primary-900: #00331a,
-
-  // Success colors (same as primary)
-  color-success-100: #e6fff4,
-  color-success-200: #b3ffe0,
-  color-success-300: #80ffcc,
-  color-success-400: #4dffb8,
-  color-success-500: #00ff88,
-  color-success-600: #00cc6a,
-  color-success-700: #00994f,
-  color-success-800: #006635,
-  color-success-900: #00331a,
-
-  // Sidebar & Menu colors
-  sidebar-background-color: #0a1612,
-  sidebar-text-color: #ffffff,
-  menu-text-color: #94a3b8,
-  menu-item-active-text-color: #00ff88,
-  menu-item-icon-active-color: #00ff88,
-  menu-item-active-background-color: rgba(0, 255, 136, 0.1),
-  menu-item-hover-background-color: rgba(0, 255, 136, 0.05),
-  menu-item-hover-text-color: #00ff88,
-
-  // Header colors
-  header-background-color: #0a1612,
-  header-text-color: #ffffff,
-
-  // Card colors
-  card-background-color: #1e293b,
-  card-text-color: #ffffff,
-  card-border-color: rgba(255, 255, 255, 0.1),
-
-), cva-dark, dark);
 // CVA Light Theme - Clear & Calm for users
 $nb-themes: nb-register-theme((
   layout-padding-top: 2.25rem,
@@ -246,6 +11,16 @@ $nb-themes: nb-register-theme((
   layout-background-color: #ffffff,
   layout-text-color: #0f172a,
 
+  // Basic backgrounds & borders (WISE mapping)
+  background-basic-color-2: #f9fafb,
+  background-basic-color-3: #f9f9f9,
+  border-basic-color-3: #e5e7eb,
+  text-basic-color: #004577,
+
+  // Compact header sizing
+  header-height: 3.5rem,
+  header-padding: 0 1rem,
+
   menu-item-icon-margin: 0 0.5rem 0 0,
 
   card-height-tiny: 13.5rem,
@@ -260,71 +35,87 @@ $nb-themes: nb-register-theme((
   select-min-width: 6rem,
 
   slide-out-background: #ffffff,
-  slide-out-shadow-color: 0 4px 20px rgba(22, 163, 74, 0.10),
-  slide-out-shadow-color-rtl: 0 4px 20px rgba(22, 163, 74, 0.10),
+  slide-out-shadow-color: 0 4px 20px rgba(0, 102, 153, 0.10),
+  slide-out-shadow-color-rtl: 0 4px 20px rgba(0, 102, 153, 0.10),
 
-  // CVA Light Colors - Natural Blue & Green
-  color-primary-100: #f0fdf4,
-  color-primary-200: #dcfce7,
-  color-primary-300: #bbf7d0,
-  color-primary-400: #86efac,
-  color-primary-500: #16a34a,   // Green natural
-  color-primary-600: #166534,
-  color-primary-700: #15803d,
-  color-primary-800: #166534,
-  color-primary-900: #0d3818,
+  // CVA Light Colors - Base Palette
+  color-primary-100: #e6f0f7,
+  color-primary-200: #b3cce2,
+  color-primary-300: #80a8cc,
+  color-primary-400: #4d85b8,
+  color-primary-500: #006699,   // Medium blue
+  color-primary-600: #004577,   // Dark blue (WISE primary foncé)
+  color-primary-700: #003a63,
+  color-primary-800: #002d4d,
+  color-primary-900: #001f38,
 
-  // Success colors (natural green)
-  color-success-100: #f0fdf4,
-  color-success-200: #dcfce7,
-  color-success-300: #bbf7d0,
-  color-success-400: #86efac,
-  color-success-500: #10b981,
-  color-success-600: #059669,
-  color-success-700: #047857,
-  color-success-800: #065f46,
-  color-success-900: #064e3b,
+  // Success colors (WISE emerald green)
+  color-success-100: #e0f7ee,
+  color-success-200: #b3ecd6,
+  color-success-300: #80e0bc,
+  color-success-400: #4dd4a1,
+  color-success-500: #00a86b,
+  color-success-600: #009660,
+  color-success-700: #008554,
+  color-success-800: #006b44,
+  color-success-900: #2e7d32,
 
-  // Info colors (blue)
-  color-info-100: #f0f9ff,
-  color-info-200: #e0f2fe,
-  color-info-300: #bae6fd,
-  color-info-400: #7dd3fc,
-  color-info-500: #38bdf8,
-  color-info-600: #1d6fa4,
-  color-info-700: #0369a1,
-  color-info-800: #075985,
-  color-info-900: #0c2340,
+  // Danger colors (WISE)
+  color-danger-100: #fdeceb,
+  color-danger-200: #fbc6c2,
+  color-danger-300: #f79b93,
+  color-danger-400: #f76f6a,
+  color-danger-500: #f44336,
+  color-danger-600: #e0362b,
+  color-danger-700: #c62b23,
+  color-danger-800: #a3211a,
+  color-danger-900: #7a1712,
 
-  color-warning-100: #fef3c7,
-  color-warning-200: #fde68a,
-  color-warning-300: #fcd34d,
-  color-warning-400: #fbbf24,
-  color-warning-500: #f59e0b,
-  color-warning-600: #d97706,
-  color-warning-700: #b45309,
-  color-warning-800: #92400e,
-  color-warning-900: #78350f,
+  // Info colors (Functional)
+  color-info-100: #e3f2fd,
+  color-info-200: #bbdefb,
+  color-info-300: #90caf9,
+  color-info-400: #64b5f6,
+  color-info-500: #2196f3,
+  color-info-600: #1e88e5,
+  color-info-700: #1976d2,
+  color-info-800: #1565c0,
+  color-info-900: #0d47a1,
+
+  // Warning colors (WISE)
+  color-warning-100: #fff3e0,
+  color-warning-200: #ffdfb3,
+  color-warning-300: #ffcb80,
+  color-warning-400: #ffb64d,
+  color-warning-500: #ff9933,
+  color-warning-600: #f28c1f,
+  color-warning-700: #d9791a,
+  color-warning-800: #b8650f,
+  color-warning-900: #8f4e0c,
 
   // Sidebar & Menu colors - light theme
   sidebar-background-color: #ffffff,
   sidebar-text-color: #475569,
-  sidebar-border-color: #e2e8f0,
+  sidebar-border-color: #e5e7eb,
+  // Default (3.5rem) is too tight for our 1.15rem menu icons + compact-mode
+  // padding (10px each side) and item margin (6px each side); widened so
+  // icons render fully without clipping in compacted state.
+  sidebar-width-compact: 4.5rem,
   menu-text-color: #475569,
-  menu-item-active-text-color: #0c2340,
-  menu-item-icon-active-color: #0c2340,
-  menu-item-active-background-color: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%),
-  menu-item-hover-background-color: #f0f9ff,
-  menu-item-hover-text-color: #1d6fa4,
+  menu-item-active-text-color: #ffffff,
+  menu-item-icon-active-color: #ffffff,
+  menu-item-active-background-color: linear-gradient(135deg, #1f5f8b 0%, #1e6f8f 35%, #1f7f8a 60%, #2a8f83 80%, #3aa08a 100%),
+  menu-item-hover-background-color: #f9fafb,
+  menu-item-hover-text-color: #006699,
 
   // Header colors - light theme
-  header-background-color: #ffffff,
-  header-text-color: #0f172a,
-  header-border-color: #e2e8f0,
+  header-background-color: linear-gradient(135deg, #1f5f8b 0%, #1e6f8f 35%, #1f7f8a 60%, #2a8f83 80%, #3aa08a 100%),
+  header-text-color: #ffffff,
+  header-border-color: #e5e7eb,
 
   // Card colors
   card-background-color: #ffffff,
   card-text-color: #0f172a,
-  card-border-color: #e2e8f0,
+  card-border-color: #e5e7eb,
 
 ), cva-light, default);

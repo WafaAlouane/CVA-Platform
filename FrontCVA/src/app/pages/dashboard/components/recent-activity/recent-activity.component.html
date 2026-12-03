@@ -1,0 +1,20 @@
+<nb-card class="recent-activity-card">
+  <nb-card-header>
+    <nb-icon icon="clock-outline"></nb-icon>
+    Activité récente
+  </nb-card-header>
+  <nb-card-body>
+    <div class="empty" *ngIf="items.length === 0">Aucune activité récente.</div>
+    <ul class="activity-list" *ngIf="items.length > 0">
+      <li class="activity-item" *ngFor="let item of items">
+        <nb-icon [icon]="statusIcon[item.status]" [status]="statusColor[item.status]"></nb-icon>
+        <div class="activity-text">
+          <span class="activity-main">
+            <strong>{{ item.fluxName }}</strong> — {{ statusLabel[item.status] }}
+          </span>
+          <span class="activity-sub">{{ item.actorName }} · {{ item.occurredAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+      </li>
+    </ul>
+  </nb-card-body>
+</nb-card>

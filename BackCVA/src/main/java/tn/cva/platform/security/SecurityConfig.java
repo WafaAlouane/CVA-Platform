@@ -35,6 +35,7 @@ public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
+
     @Value("${cors.allowed-origins:http://localhost:4200,http://localhost:4201}")
     private String allowedOrigins;
 
@@ -48,15 +49,29 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
-                        .requestMatchers("/api/auth/**").permitAll()
+                        // Endpoints publics
+                        .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers("/api/api-docs/**", "/api/swagger-ui/**", "/api/swagger-ui.html").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        
-                        // Protected endpoints - MVP: all authenticated users
+                        // Verification de sante (utilisee par Docker/monitoring) : accessible sans authentification
+                        .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
+
+                        // Création de compte : SUPERADMIN seulement
+                        // (doublon avec @PreAuthorize sur AuthController — défense en profondeur)
+                        .requestMatchers("/api/auth/register").hasRole("SUPERADMIN")
+
+                        // Profil de l'utilisateur connecté : accessible à tout utilisateur authentifié,
+                        // quel que soit son rôle (doit être évalué AVANT la règle /api/users/** ci-dessous)
+                        .requestMatchers("/api/users/me").authenticated()
+
+                        // Gestion des utilisateurs : SUPERADMIN et PFN seulement
+                        // (doublon avec @PreAuthorize sur UserController — défense en profondeur)
+                        .requestMatchers("/api/users/**").hasAnyRole("SUPERADMIN", "PFN")
+
+                        // Tous les autres endpoints nécessitent une authentification
                         .requestMatchers("/api/**").authenticated()
-                        
+
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())

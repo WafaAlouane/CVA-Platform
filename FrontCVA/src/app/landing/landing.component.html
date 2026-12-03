@@ -1,16 +1,18 @@
+<nb-layout>
+<nb-layout-column>
 <!-- ════ NAV ════ -->
-<nav id="topnav">
+<nav id="topnav" [class.scrolled]="isScrolled">
   <a (click)="navigateToDashboard()" class="nav-logo" style="cursor: pointer;">
     <img src="assets/images/logocva.png" alt="CVA Logo" class="logo-img">
   </a>
   <ul class="nav-links">
     <li><a href="#" class="active">ACCUEIL</a></li>
-    <li><a href="#features">FONCTIONNALITÉS</a></li>
-    <li><a href="#standards">STANDARDS</a></li>
-    <li><a href="#contact">CONTACT</a></li>
+    <li><a href="#features" (click)="scrollTo('features', $event)">FONCTIONNALITÉS</a></li>
+    <li><a href="#standards" (click)="scrollTo('standards', $event)">STANDARDS</a></li>
+    <li><a href="#contact" (click)="scrollTo('contact', $event)">CONTACT</a></li>
   </ul>
   <div class="nav-right">
-    <a href="https://docs.anme.tn" target="_blank" class="btn-sm btn-ghost">Documentation</a>
+    <button (click)="openDocumentation()" class="btn-sm btn-ghost">Documentation</button>
     <a (click)="navigateToLogin()" class="btn-sm btn-green" style="cursor: pointer;">Connexion →</a>
   </div>
 </nav>
@@ -26,7 +28,7 @@
   <div class="hero-social">
     <a href="https://twitter.com/anme_tn" target="_blank" class="social-icon">𝕏</a>
     <a href="https://linkedin.com" target="_blank" class="social-icon">in</a>
-    <a href="mailto:contact@anme.tn" class="social-icon">@</a>
+    <a href="mailto:contact@anme.tn" class="social-icon">&#64;</a>
     <a href="https://youtube.com" target="_blank" class="social-icon">▶</a>
   </div>
 
@@ -39,7 +41,7 @@
       </div>
 
       <h1 class="hero-title">
-        <span class="t-white">Plateforme</span>
+        <span class="t-dark-blue">Plateforme</span>
         <span class="t-outline">d'Inventaire</span>
         <span class="t-neon">Carbone</span>
       </h1>
@@ -147,7 +149,7 @@
     <div class="features-grid">
       <div class="feat-card rv">
         <div class="feat-icon">
-          <img src="assets/images/landing/molecule.png" alt="Molecule" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22%3E%3Ctext y=%2230%22 font-size=%2230%22%3E🧬%3C/text%3E%3C/svg%3E'">
+          🗂️
         </div>
         <h3 class="feat-title">Collecte Multi-Sectorielle</h3>
         <p class="feat-desc">
@@ -157,7 +159,7 @@
 
       <div class="feat-card rv">
         <div class="feat-icon">
-          <img src="assets/images/landing/dna.png" alt="DNA" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22%3E%3Ctext y=%2230%22 font-size=%2230%22%3E🔬%3C/text%3E%3C/svg%3E'">
+          📐
         </div>
         <h3 class="feat-title">Ventilation Multi-Dimensionnelle</h3>
         <p class="feat-desc">
@@ -231,7 +233,7 @@
           CVA Platform est conçue en conformité totale avec les cadres méthodologiques internationaux pour l'inventaire des GES et le reporting climatique national.
         </p>
         <div class="std-btns">
-          <a href="https://docs.anme.tn" target="_blank" class="btn-std btn-std-primary">Documentation →</a>
+          <button (click)="openDocumentation()" class="btn-std btn-std-primary">Documentation →</button>
         </div>
       </div>
       <div class="std-right">
@@ -289,3 +291,5 @@
     </div>
   </div>
 </div>
+</nb-layout-column>
+</nb-layout>

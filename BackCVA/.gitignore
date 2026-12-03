@@ -45,3 +45,6 @@ application-*.yml.local
 *.bak
 *.swp
 *~
+
+# Registre local des donnees de seed demo (jamais commite)
+scripts/seed_demo_scenarios_manifest.json

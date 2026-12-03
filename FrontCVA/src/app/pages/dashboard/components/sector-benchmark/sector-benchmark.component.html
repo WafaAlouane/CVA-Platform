@@ -1,0 +1,21 @@
+<nb-card>
+  <nb-card-header>Benchmark sectoriel</nb-card-header>
+  <nb-card-body>
+    <nb-alert outline="warning" *ngIf="benchmark">
+      {{ benchmark.meta.note }}
+      <br />
+      Source référence : {{ benchmark.meta.source }} ({{ benchmark.meta.year }}).
+    </nb-alert>
+
+    <div class="benchmark-grid">
+      <div class="benchmark-panel">
+        <div class="panel-title">{{ userSeriesLabel }}</div>
+        <div echarts [options]="userOptions" class="benchmark-chart"></div>
+      </div>
+      <div class="benchmark-panel">
+        <div class="panel-title" *ngIf="benchmark">{{ benchmark.meta.seriesLabel }}</div>
+        <div echarts [options]="referenceOptions" class="benchmark-chart"></div>
+      </div>
+    </div>
+  </nb-card-body>
+</nb-card>

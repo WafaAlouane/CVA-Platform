@@ -26,6 +26,10 @@ export class IpccSectorService {
     return this.http.get<IpccSector[]>(this.apiUrl);
   }
 
+  getAll(): Observable<IpccSector[]> {
+    return this.findAll();
+  }
+
   findActive(): Observable<IpccSector[]> {
     return this.http.get<IpccSector[]>(`${this.apiUrl}/active`);
   }

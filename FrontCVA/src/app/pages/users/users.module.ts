@@ -6,12 +6,13 @@ import {
   NbButtonModule,
   NbSpinnerModule,
   NbTooltipModule,
-  NbSelectModule,
   NbInputModule,
+  NbIconModule,
 } from '@nebular/theme';
 
 import { UsersRoutingModule } from './users-routing.module';
 import { UsersComponent } from './users.component';
+import { PipesModule } from '../../@core/pipes/pipes.module';
 
 @NgModule({
   declarations: [UsersComponent],
@@ -23,8 +24,9 @@ import { UsersComponent } from './users.component';
     NbButtonModule,
     NbSpinnerModule,
     NbTooltipModule,
-    NbSelectModule,
     NbInputModule,
+    NbIconModule,
+    PipesModule,
   ],
 })
 export class UsersModule {}

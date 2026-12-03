@@ -8,7 +8,7 @@
         <nb-icon icon="globe-outline" class="mr-2"></nb-icon>
         Secteurs IPCC (GIEC)
       </span>
-      <nb-badge text="CCNUCC / BTR" status="success"></nb-badge>
+      <span class="badge-inline badge-success">CCNUCC / BTR</span>
     </div>
   </nb-card-header>
   <nb-card-body>
@@ -26,13 +26,13 @@
       </thead>
       <tbody>
         <tr *ngFor="let sector of ipccSectors">
-          <td><nb-badge text="{{ sector.code }}" status="primary"></nb-badge></td>
+          <td><span class="badge-inline badge-primary">{{ sector.code }}</span></td>
           <td><strong>{{ sector.name }}</strong></td>
           <td>{{ sector.nameFr || '-' }}</td>
           <td class="text-muted">{{ sector.description || '-' }}</td>
           <td>
-            <nb-badge *ngIf="sector.active" text="Actif" status="success"></nb-badge>
-            <nb-badge *ngIf="!sector.active" text="Inactif" status="warning"></nb-badge>
+            <span *ngIf="sector.active" class="badge-inline badge-success">Actif</span>
+            <span *ngIf="!sector.active" class="badge-inline badge-warning">Inactif</span>
           </td>
         </tr>
       </tbody>
@@ -69,7 +69,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let sector of activitySectors">
-          <td><nb-badge text="{{ sector.code }}" status="info"></nb-badge></td>
+          <td><span class="badge-inline badge-info">{{ sector.code }}</span></td>
           <td><strong>{{ sector.name }}</strong></td>
           <td class="text-muted">{{ sector.description || '-' }}</td>
           <td class="text-right">

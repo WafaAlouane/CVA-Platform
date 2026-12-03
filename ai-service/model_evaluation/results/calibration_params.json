@@ -1,0 +1,208 @@
+{
+  "seed": 42,
+  "n_real_rows_total": 26,
+  "min_points_for_direct_calibration": 3,
+  "cascade": [
+    "flux_level",
+    "secteur_fallback",
+    "global_fallback"
+  ],
+  "flux": {
+    "FLUX-ELEC": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-ELEC",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-GAZ": {
+      "mean": 99228.57142857143,
+      "std": 4871.114359367969,
+      "growth": 0.027692818023504723,
+      "n_real_points": 7,
+      "source": "flux_level",
+      "flux_code": "FLUX-GAZ",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-FUEL": {
+      "mean": 22257.14285714286,
+      "std": 5888.392247915056,
+      "growth": 0.09042325632181565,
+      "n_real_points": 7,
+      "source": "flux_level",
+      "flux_code": "FLUX-FUEL",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-GPL": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 1,
+      "flux_code": "FLUX-GPL",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-CHARBON": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-CHARBON",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-BIOMASSE": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-BIOMASSE",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-ESS": {
+      "mean": 844428.5714285715,
+      "std": 38898.612325073074,
+      "growth": 0.025203149352333382,
+      "n_real_points": 7,
+      "source": "flux_level",
+      "flux_code": "FLUX-ESS",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-GAS": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-GAS",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-CIM": {
+      "mean": 646733.3333333334,
+      "std": 457459.6618525203,
+      "growth": -0.4788463583200426,
+      "n_real_points": 3,
+      "source": "flux_level",
+      "flux_code": "FLUX-CIM",
+      "ipcc_sector_id": 2
+    },
+    "FLUX-CHX": {
+      "mean": 646733.3333333334,
+      "std": 457459.6618525203,
+      "growth": -0.4788463583200426,
+      "n_real_points": 3,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-CHX",
+      "ipcc_sector_id": 2
+    },
+    "FLUX-ACR": {
+      "mean": 646733.3333333334,
+      "std": 457459.6618525203,
+      "growth": -0.4788463583200426,
+      "n_real_points": 3,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-ACR",
+      "ipcc_sector_id": 2
+    },
+    "FLUX-ENT": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-ENT",
+      "ipcc_sector_id": 3
+    },
+    "FLUX-FUM": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-FUM",
+      "ipcc_sector_id": 3
+    },
+    "FLUX-RIZ": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-RIZ",
+      "ipcc_sector_id": 3
+    },
+    "FLUX-ENG": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-ENG",
+      "ipcc_sector_id": 3
+    },
+    "FLUX-DSM": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-DSM",
+      "ipcc_sector_id": 5
+    },
+    "FLUX-BOU": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-BOU",
+      "ipcc_sector_id": 5
+    },
+    "FLUX-EELEC": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "FLUX-EELEC",
+      "ipcc_sector_id": 1
+    },
+    "FLUX-EAU": {
+      "mean": 442370.3846153846,
+      "std": 611097.0333719563,
+      "growth": -0.004888868722708129,
+      "n_real_points": 26,
+      "source": "global_fallback",
+      "note": "Secteur IPCC sans donnees reelles exploitables (aucune ligne VALIDATED).",
+      "flux_code": "FLUX-EAU",
+      "ipcc_sector_id": 5
+    },
+    "fl elec": {
+      "mean": 307337.7272727273,
+      "std": 369075.44846957317,
+      "growth": 0.04777307456588459,
+      "n_real_points": 22,
+      "source": "secteur_fallback",
+      "n_real_points_flux_direct": 0,
+      "flux_code": "fl elec",
+      "ipcc_sector_id": 1
+    }
+  }
+}

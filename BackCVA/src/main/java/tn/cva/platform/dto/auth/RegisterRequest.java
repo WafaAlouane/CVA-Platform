@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import tn.cva.platform.domain.enums.UserRole;
 
 @Data
 @NoArgsConstructor
@@ -24,10 +25,10 @@ public class RegisterRequest {
     @Email(message = "Format d'e-mail invalide")
     private String email;
 
-    @NotBlank(message = "Le mot de passe est requis")
-    @Size(min = 6, message = "Le mot de passe doit contenir au moins 6 caractères")
-    private String password;
-
     @Size(max = 20)
     private String phone;
+
+    private UserRole role;
+
+    private Long ipccSectorId;
 }

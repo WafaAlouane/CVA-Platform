@@ -11,7 +11,7 @@ export interface Campaign {
   id: number;
   year: number;
   name: string;
-  status: CampaignStatus;
+  status?: CampaignStatus;
   description?: string;
   createdById?: number;
   createdByName?: string;

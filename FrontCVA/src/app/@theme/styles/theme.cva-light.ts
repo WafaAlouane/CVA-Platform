@@ -4,36 +4,41 @@ const baseThemeVariables = baseTheme.variables;
 
 // CVA Light Theme - Clear & Calm for Older Users
 const CVA_LIGHT_COLORS = {
-  // Primary Blue (Navy)
-  blueDark: '#0c2340',
-  blue: '#1d6fa4',
-  blueLight: '#38bdf8',
+  // Primary Blue
+  blueDark: '#004577',
+  blue: '#006699',
+  blueLight: '#4e8bcc',
   
   // Natural Green
-  greenDark: '#166534',
-  green: '#16a34a',
-  greenLight: '#22c55e',
+  greenDark: '#008554',
+  green: '#00a86b',
+  greenLight: '#2a8f83',
+  
+  // Accents & Secondary
+  accent: '#19497c',
+  accentAlt: '#ff9933',
+  secondaryGray: 'rgba(234, 181, 116, 0.79)',
   
   // Light Backgrounds
   bgPrimary: '#ffffff',
-  bgSecondary: '#f8fafc',
+  bgSecondary: '#f9f9f9',
   bgTertiary: '#f1f5f9',
   
   // Text colors for light theme
-  textPrimary: '#0f172a',
+  textPrimary: '#004577',
   textSecondary: '#475569',
   textMuted: '#94a3b8',
-  
+
   // Status colors
-  statusSuccess: '#10b981',
-  statusInfo: '#3b82f6',
-  statusWarning: '#f59e0b',
-  statusDanger: '#ef4444',
+  statusSuccess: '#00a86b',
+  statusInfo: '#2196f3',
+  statusWarning: '#ff9933',
+  statusDanger: '#f44336',
   
   // Borders & effects
-  border: '#e2e8f0',
-  borderLight: '#cbd5e1',
-  shadowCard: '0 4px 20px rgba(22, 163, 74, 0.10)',
+  border: '#e0e0e0',
+  borderLight: '#e0e0e0',
+  shadowCard: '0 4px 20px rgba(0, 69, 119, 0.10)',
   shadowHeader: '0 1px 4px rgba(0, 0, 0, 0.07)',
 };
 
@@ -41,60 +46,60 @@ export const CVA_LIGHT_THEME = {
   name: 'cva-light',
   base: 'default',
   variables: {
-    // Primary colors
-    colorPrimary100: '#f0fdf4',
-    colorPrimary200: '#dcfce7',
-    colorPrimary300: '#bbf7d0',
-    colorPrimary400: '#86efac',
-    colorPrimary500: CVA_LIGHT_COLORS.green,
-    colorPrimary600: CVA_LIGHT_COLORS.greenDark,
-    colorPrimary700: '#15803d',
-    colorPrimary800: '#166534',
-    colorPrimary900: '#0d3818',
+    // Primary colors (Blue)
+    colorPrimary100: '#e6f0f7',
+    colorPrimary200: '#b3cce2',
+    colorPrimary300: '#80a8cc',
+    colorPrimary400: '#4d85b8',
+    colorPrimary500: CVA_LIGHT_COLORS.blue,
+    colorPrimary600: CVA_LIGHT_COLORS.blueDark,
+    colorPrimary700: '#003a63',
+    colorPrimary800: '#002d4d',
+    colorPrimary900: '#001f38',
     
     // Success color
-    colorSuccess100: '#f0fdf4',
-    colorSuccess200: '#dcfce7',
-    colorSuccess300: '#bbf7d0',
-    colorSuccess400: '#86efac',
+    colorSuccess100: '#e8f5e9',
+    colorSuccess200: '#c8e6c9',
+    colorSuccess300: '#a5d6a7',
+    colorSuccess400: '#81c784',
     colorSuccess500: CVA_LIGHT_COLORS.statusSuccess,
-    colorSuccess600: '#059669',
-    colorSuccess700: '#047857',
-    colorSuccess800: '#065f46',
-    colorSuccess900: '#064e3b',
+    colorSuccess600: '#43a047',
+    colorSuccess700: '#388e3c',
+    colorSuccess800: '#2e7d32',
+    colorSuccess900: '#1b5e20',
     
     // Info color (Blue)
-    colorInfo100: '#f0f9ff',
-    colorInfo200: '#e0f2fe',
-    colorInfo300: '#bae6fd',
-    colorInfo400: '#7dd3fc',
-    colorInfo500: CVA_LIGHT_COLORS.blueLight,
-    colorInfo600: CVA_LIGHT_COLORS.blue,
-    colorInfo700: '#0369a1',
-    colorInfo800: '#075985',
-    colorInfo900: '#0c2340',
+    colorInfo100: '#e3f2fd',
+    colorInfo200: '#bbdefb',
+    colorInfo300: '#90caf9',
+    colorInfo400: '#64b5f6',
+    colorInfo500: CVA_LIGHT_COLORS.statusInfo,
+    colorInfo600: '#1e88e5',
+    colorInfo700: '#1976d2',
+    colorInfo800: '#1565c0',
+    colorInfo900: '#0d47a1',
     
     // Warning color (Amber/Yellow)
-    colorWarning100: '#fef3c7',
-    colorWarning200: '#fde68a',
-    colorWarning300: '#fcd34d',
-    colorWarning400: '#fbbf24',
+    colorWarning100: '#fff8e1',
+    colorWarning200: '#ffecb3',
+    colorWarning300: '#ffe082',
+    colorWarning400: '#ffd54f',
     colorWarning500: CVA_LIGHT_COLORS.statusWarning,
-    colorWarning600: '#d97706',
-    colorWarning700: '#b45309',
-    colorWarning800: '#92400e',
-    colorWarning900: '#78350f',
+    colorWarning600: '#fb8c00',
+    colorWarning700: '#f57c00',
+    colorWarning800: '#ef6c00',
+    colorWarning900: '#e65100',
     
     // Danger color (Red)
-    colorDanger100: '#fee2e2',
-    colorDanger200: '#fecaca',
-    colorDanger300: '#fca5a5',
-    colorDanger400: '#f87171',
+    colorDanger100: '#ffebee',
+    colorDanger200: '#ffcdd2',
+    colorDanger300: '#ef9a9a',
+    colorDanger400: '#e57373',
     colorDanger500: CVA_LIGHT_COLORS.statusDanger,
-    colorDanger600: '#dc2626',
-    colorDanger700: '#b91c1c',
-    colorDanger800: '#991b1b',
-    colorDanger900: '#7f1d1d',
+    colorDanger600: '#e53935',
+    colorDanger700: '#d32f2f',
+    colorDanger800: '#c62828',
+    colorDanger900: '#b71c1c',
     
     // Background colors (Light)
     layoutBackgroundColor: CVA_LIGHT_COLORS.bgPrimary,
@@ -114,12 +119,12 @@ export const CVA_LIGHT_THEME = {
     // Menu
     menuBackgroundColor: CVA_LIGHT_COLORS.bgPrimary,
     menuTextColor: CVA_LIGHT_COLORS.textSecondary,
-    menuItemActiveBackgroundColor: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
-    menuItemActiveBg: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
-    menuItemActiveTextColor: CVA_LIGHT_COLORS.blueDark,
-    menuItemHoverBackgroundColor: '#f0f9ff',
+    menuItemActiveBackgroundColor: 'linear-gradient(135deg, #1f5f8b 0%, #1e6f8f 35%, #1f7f8a 60%, #2a8f83 80%, #3aa08a 100%)',
+    menuItemActiveBg: 'linear-gradient(135deg, #1f5f8b 0%, #1e6f8f 35%, #1f7f8a 60%, #2a8f83 80%, #3aa08a 100%)',
+    menuItemActiveTextColor: '#ffffff',
+    menuItemHoverBackgroundColor: CVA_LIGHT_COLORS.bgSecondary,
     menuItemHoverTextColor: CVA_LIGHT_COLORS.blue,
-    menuItemIconActiveColor: CVA_LIGHT_COLORS.blueDark,
+    menuItemIconActiveColor: '#ffffff',
     
     // Header
     headerBackgroundColor: CVA_LIGHT_COLORS.bgPrimary,
@@ -133,9 +138,9 @@ export const CVA_LIGHT_THEME = {
     inputPlaceholderTextColor: CVA_LIGHT_COLORS.textMuted,
     
     // Buttons
-    buttonPrimaryBackgroundColor: 'linear-gradient(135deg, #0c2340, #16a34a)',
+    buttonPrimaryBackgroundColor: 'linear-gradient(135deg, #004577, #006699)',
     buttonPrimaryTextColor: '#ffffff',
-    buttonPrimaryHoverBackgroundColor: 'linear-gradient(135deg, #1a3a5c, #22c55e)',
+    buttonPrimaryHoverBackgroundColor: 'linear-gradient(135deg, #19497c, #4e8bcc)',
     
     // Links
     linkTextColor: CVA_LIGHT_COLORS.blue,
@@ -162,7 +167,7 @@ export const CVA_LIGHT_THEME = {
     solar: {
       gradientLeft: CVA_LIGHT_COLORS.blueDark,
       gradientRight: CVA_LIGHT_COLORS.green,
-      shadowColor: 'rgba(22, 163, 74, 0.15)',
+      shadowColor: 'rgba(0, 102, 153, 0.15)',
       secondSeriesFill: CVA_LIGHT_COLORS.bgTertiary,
       radius: ['80%', '90%'],
     },
@@ -205,7 +210,7 @@ export const CVA_LIGHT_THEME = {
       lineWidth: '4',
       lineGradFrom: CVA_LIGHT_COLORS.blue,
       lineGradTo: CVA_LIGHT_COLORS.green,
-      lineShadow: 'rgba(22, 163, 74, 0.2)',
+      lineShadow: 'rgba(0, 102, 153, 0.2)',
 
       areaGradFrom: CVA_LIGHT_COLORS.bgTertiary,
       areaGradTo: CVA_LIGHT_COLORS.bgTertiary,
@@ -240,7 +245,7 @@ export const CVA_LIGHT_THEME = {
 
     trafficBarEchart: {
       gradientFrom: CVA_LIGHT_COLORS.statusWarning,
-      gradientTo: '#f59e0b',
+      gradientTo: '#ff9800',
       shadow: CVA_LIGHT_COLORS.statusWarning,
       shadowBlur: '0',
 
@@ -259,7 +264,7 @@ export const CVA_LIGHT_THEME = {
       countryFillColor: CVA_LIGHT_COLORS.bgTertiary,
       countryBorderWidth: '1',
       hoveredCountryBorderColor: CVA_LIGHT_COLORS.green,
-      hoveredCountryFillColor: 'rgba(22, 163, 74, 0.1)',
+      hoveredCountryFillColor: 'rgba(0, 102, 153, 0.1)',
       hoveredCountryBorderWidth: '1',
 
       chartAxisLineColor: CVA_LIGHT_COLORS.borderLight,
@@ -280,7 +285,7 @@ export const CVA_LIGHT_THEME = {
       textColor: CVA_LIGHT_COLORS.textPrimary,
       axisLineColor: CVA_LIGHT_COLORS.textPrimary,
       splitLineColor: CVA_LIGHT_COLORS.borderLight,
-      itemHoverShadowColor: 'rgba(22, 163, 74, 0.2)',
+      itemHoverShadowColor: 'rgba(0, 102, 153, 0.2)',
       tooltipBackgroundColor: CVA_LIGHT_COLORS.bgPrimary,
       areaOpacity: '0.7',
     },
@@ -316,12 +321,12 @@ export const CVA_LIGHT_THEME = {
       secondLineGradFrom: CVA_LIGHT_COLORS.green,
       secondLineGradTo: CVA_LIGHT_COLORS.greenLight,
 
-      secondAreaGradFrom: 'rgba(22, 163, 74, 0.1)',
-      secondAreaGradTo: 'rgba(22, 163, 74, 0)',
+      secondAreaGradFrom: 'rgba(0, 102, 153, 0.1)',
+      secondAreaGradTo: 'rgba(0, 102, 153, 0)',
       secondShadowLineDarkBg: 'rgba(0, 0, 0, 0)',
 
       thirdLineGradFrom: CVA_LIGHT_COLORS.statusSuccess,
-      thirdLineGradTo: '#10b981',
+      thirdLineGradTo: '#4caf50',
 
       thirdAreaGradFrom: 'rgba(16, 185, 129, 0.1)',
       thirdAreaGradTo: 'rgba(16, 185, 129, 0)',
@@ -344,11 +349,11 @@ export const CVA_LIGHT_THEME = {
 
       secondLineGradFrom: CVA_LIGHT_COLORS.blue,
       secondLineGradTo: CVA_LIGHT_COLORS.blue,
-      secondLineShadow: 'rgba(29, 111, 164, 0.15)',
+      secondLineShadow: 'rgba(25, 73, 124, 0.15)',
 
       thirdLineGradFrom: CVA_LIGHT_COLORS.green,
       thirdLineGradTo: CVA_LIGHT_COLORS.green,
-      thirdLineShadow: 'rgba(22, 163, 74, 0.15)',
+      thirdLineShadow: 'rgba(0, 102, 153, 0.15)',
     },
 
     orderProfitLegend: {
@@ -401,7 +406,7 @@ export const CVA_LIGHT_THEME = {
       firstPieRadius: ['70%', '90%'],
 
       secondPieGradientLeft: CVA_LIGHT_COLORS.statusWarning,
-      secondPieGradientRight: '#f59e0b',
+      secondPieGradientRight: '#ff9800',
       secondPieShadowColor: 'rgba(0, 0, 0, 0)',
       secondPieRadius: ['60%', '97%'],
       shadowOffsetX: '0',

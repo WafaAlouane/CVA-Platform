@@ -1,0 +1,53 @@
+<nb-card class="scenario-card" [nbSpinner]="loadingPrefill" nbSpinnerStatus="primary">
+  <nb-card-header>Simulateur de scénario</nb-card-header>
+  <nb-card-body>
+    <p class="scenario-explainer">
+      Ce simulateur relance le modèle LSTM réel avec vos valeurs — les 7 années précédentes
+      restent l'historique réel du pays, seule la dernière année change selon vos ajustements.
+    </p>
+
+    <p class="prefill-source" *ngIf="!loadingPrefill && sourceLabel">
+      {{ sourceLabel }}<ng-container *ngIf="sourceYear"> (année {{ sourceYear }})</ng-container>
+    </p>
+
+    <p class="error-message" *ngIf="!loadingPrefill && errorMessage && !hasResult">{{ errorMessage }}</p>
+
+    <ng-container *ngIf="!loadingPrefill">
+      <div class="slider-row" *ngFor="let slider of sliders">
+        <label [for]="slider.key">{{ slider.label }}</label>
+        <input
+          [id]="slider.key"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          [(ngModel)]="values[slider.key]"
+          [name]="slider.key"
+        >
+        <span class="slider-value">{{ values[slider.key] | number:'1.0-0' }}/100</span>
+      </div>
+
+      <button nbButton status="primary" [disabled]="running" (click)="runScenario()">
+        <nb-spinner *ngIf="running" size="tiny" status="control"></nb-spinner>
+        Recalculer
+      </button>
+
+      <div class="scenario-result" *ngIf="hasResult">
+        <nb-select [(selected)]="selectedSector" (selectedChange)="onSectorChange()" size="small">
+          <nb-option *ngFor="let sector of sectorOptions" [value]="sector.key">{{ sector.label }}</nb-option>
+        </nb-select>
+
+        <div echarts [options]="chartOptions" class="scenario-chart"></div>
+
+        <p class="delta-text">{{ deltaText }}</p>
+
+        <p class="overrides-note" *ngIf="scenarioResult?.overrides_applied && objectKeys(scenarioResult!.overrides_applied!).length">
+          Champs modifiés : {{ objectKeys(scenarioResult!.overrides_applied!).join(', ') }}
+        </p>
+        <p class="overrides-note" *ngIf="scenarioResult?.overrides_applied && !objectKeys(scenarioResult!.overrides_applied!).length">
+          Aucun curseur n'a été modifié par rapport aux valeurs de départ — résultat identique à la référence.
+        </p>
+      </div>
+    </ng-container>
+  </nb-card-body>
+</nb-card>

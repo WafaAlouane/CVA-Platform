@@ -8,19 +8,19 @@ export class SecurityCamerasService extends SecurityCamerasData {
   private cameras: Camera[] = [
     {
       title: 'Camera #1',
-      source: 'assets/images/camera1.jpg',
+      source: null,
     },
     {
       title: 'Camera #2',
-      source: 'assets/images/camera2.jpg',
+      source: null,
     },
     {
       title: 'Camera #3',
-      source: 'assets/images/camera3.jpg',
+      source: null,
     },
     {
       title: 'Camera #4',
-      source: 'assets/images/camera4.jpg',
+      source: null,
     },
   ];
 

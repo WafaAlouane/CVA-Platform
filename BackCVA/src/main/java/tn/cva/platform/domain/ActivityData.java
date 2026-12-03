@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import tn.cva.platform.domain.enums.DataMethod;
 import tn.cva.platform.domain.enums.DataStatus;
 
 import java.math.BigDecimal;
@@ -40,6 +41,19 @@ public class ActivityData {
     @Column(nullable = false, length = 50)
     private String unit;
 
+    /** Méthode de collecte (Production, Importation, Exportation...) */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 50)
+    private DataMethod method;
+
+    /** Description libre de la donnée saisie */
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    /** Source documentaire de référence */
+    @Column(columnDefinition = "TEXT")
+    private String source;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private DataStatus status = DataStatus.DRAFT;
@@ -49,6 +63,7 @@ public class ActivityData {
 
     @OneToMany(mappedBy = "activityData", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<VentilationLine> ventilations = new ArrayList<>();
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_id")

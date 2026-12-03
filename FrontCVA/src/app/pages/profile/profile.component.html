@@ -1,81 +1,81 @@
 <nb-card>
   <nb-card-header>
-    <div class="header-container">
-      <h5>Mon Profil</h5>
-      <button nbButton status="primary" size="small" (click)="toggleEditMode()" *ngIf="!editMode">
-        <nb-icon icon="edit-outline"></nb-icon> Modifier
-      </button>
-    </div>
+    <h5>Mon Profil</h5>
   </nb-card-header>
+
   <nb-card-body>
-    <div class="profile-container" *ngIf="user">
-      <div class="profile-avatar">
-        <img [src]="avatarUrl" alt="Avatar" class="avatar-image">
-        <div class="avatar-overlay" *ngIf="editMode" (click)="fileInput.click()">
-          <nb-icon icon="camera-outline"></nb-icon>
-          <span>Changer</span>
+    <ng-container *ngIf="user; else loading">
+
+      <!-- Header condensé -->
+      <div class="profile-header">
+        <div class="avatar-circle">{{ getInitials() }}</div>
+        <div class="identity">
+          <span class="identity-name">{{ user.firstName }} {{ user.lastName }}</span>
+          <span class="identity-email">{{ user.email }}</span>
         </div>
-        <input type="file" #fileInput hidden accept="image/*" (change)="onFileSelected($event)">
+        <span class="role-pill">{{ user.role | roleLabel }}</span>
       </div>
-      
-      <!-- Mode affichage -->
-      <div class="profile-info" *ngIf="!editMode">
-        <div class="info-row">
-          <label>Prénom:</label>
-          <span>{{ user.firstName }}</span>
+
+      <hr class="divider" />
+
+      <!-- Info grid -->
+      <div class="profile-grid">
+        <div class="field">
+          <span class="field-label">Prénom</span>
+          <span class="field-value">{{ user.firstName }}</span>
         </div>
-        
-        <div class="info-row">
-          <label>Nom:</label>
-          <span>{{ user.lastName }}</span>
+
+        <div class="field">
+          <span class="field-label">Nom</span>
+          <span class="field-value">{{ user.lastName }}</span>
         </div>
-        
-        <div class="info-row">
-          <label>Email:</label>
-          <span>{{ user.email }}</span>
+
+        <div class="field">
+          <span class="field-label">Statut</span>
+          <span class="status-inline">
+            <span [class]="'status-dot ' + (user.active ? 'status-dot-success' : 'status-dot-danger')"></span>
+            {{ user.active ? 'Actif' : 'Inactif' }}
+          </span>
         </div>
-        
-        <div class="info-row">
-          <label>Rôle:</label>
-          <nb-badge [text]="user.role" status="primary"></nb-badge>
-        </div>
-      </div>
-      
-      <!-- Mode édition -->
-      <div class="profile-edit" *ngIf="editMode">
-        <div class="form-group">
-          <label class="label">Prénom</label>
-          <input nbInput fullWidth [(ngModel)]="editUser.firstName" placeholder="Prénom">
-        </div>
-        
-        <div class="form-group">
-          <label class="label">Nom</label>
-          <input nbInput fullWidth [(ngModel)]="editUser.lastName" placeholder="Nom">
-        </div>
-        
-        <div class="form-group">
-          <label class="label">Email</label>
-          <input nbInput fullWidth [(ngModel)]="editUser.email" placeholder="Email" disabled>
-        </div>
-        
-        <div class="form-group">
-          <label class="label">Rôle</label>
-          <nb-badge [text]="user.role" status="primary"></nb-badge>
-        </div>
-        
-        <div class="button-group">
-          <button nbButton status="primary" (click)="saveProfile()">
-            <nb-icon icon="save-outline"></nb-icon> Enregistrer
-          </button>
-          <button nbButton status="basic" (click)="cancelEdit()">
-            Annuler
-          </button>
+
+        <div class="field" *ngIf="user.createdAt">
+          <span class="field-label">Membre depuis</span>
+          <span class="field-value">{{ user.createdAt | date:'dd/MM/yyyy' }}</span>
         </div>
       </div>
-    </div>
-    
-    <div *ngIf="!user" class="no-user">
-      <p>Aucun utilisateur connecté.</p>
-    </div>
+
+      <hr class="divider" />
+
+      <!-- Compte -->
+      <div class="account-section">
+        <h6 class="section-title">Compte</h6>
+        <ul class="action-list">
+          <li class="action-item" (click)="openEditDialog()">
+            <nb-icon icon="edit-outline"></nb-icon>
+            <span>Modifier mes informations</span>
+            <nb-icon icon="chevron-right-outline" class="chevron"></nb-icon>
+          </li>
+          <li class="action-item" (click)="goToChangePassword()">
+            <nb-icon icon="lock-outline"></nb-icon>
+            <span>Changer le mot de passe</span>
+            <nb-icon icon="chevron-right-outline" class="chevron"></nb-icon>
+          </li>
+        </ul>
+      </div>
+
+    </ng-container>
+
+    <!-- Loading state -->
+    <ng-template #loading>
+      <div class="loading-container">
+        <nb-spinner status="primary" size="large"></nb-spinner>
+      </div>
+    </ng-template>
   </nb-card-body>
+
+  <nb-card-footer *ngIf="user?.updatedAt">
+    <span class="footer-text">
+      Dernière mise à jour : {{ user!.updatedAt | date:'dd/MM/yyyy HH:mm' }}
+    </span>
+  </nb-card-footer>
 </nb-card>

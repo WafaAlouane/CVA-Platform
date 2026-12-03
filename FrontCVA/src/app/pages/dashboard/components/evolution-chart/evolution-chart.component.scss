@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+:host ::ng-deep nb-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep nb-card-header {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.evolution-chart {
+  height: 380px;
+}

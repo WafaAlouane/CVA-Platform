@@ -1,0 +1,54 @@
+<nb-card class="news-carbone-card">
+  <nb-card-header class="news-header">
+    <a class="header-title" routerLink="/pages/news-carbone">
+      <nb-icon icon="globe-2-outline"></nb-icon>
+      Actualité carbone
+    </a>
+    <span class="header-meta">
+      <span class="last-updated" *ngIf="lastUpdated">Dernière mise à jour : {{ lastUpdated }}</span>
+      <a class="see-all-link" routerLink="/pages/news-carbone">
+        Voir tout
+        <nb-icon icon="arrow-forward-outline"></nb-icon>
+      </a>
+    </span>
+  </nb-card-header>
+  <nb-card-body>
+    <div class="empty" *ngIf="items.length === 0">Aucune actualité disponible pour le moment.</div>
+    <ul class="news-list" *ngIf="items.length > 0">
+      <li class="news-item" *ngFor="let item of items">
+        <a
+          *ngIf="item.url; else plainRow"
+          [href]="item.url"
+          target="_blank"
+          rel="noopener"
+          class="news-row"
+        >
+          <ng-container *ngTemplateOutlet="rowContent; context: { item: item }"></ng-container>
+        </a>
+        <ng-template #plainRow>
+          <div class="news-row news-row--plain">
+            <ng-container *ngTemplateOutlet="rowContent; context: { item: item }"></ng-container>
+          </div>
+        </ng-template>
+      </li>
+    </ul>
+  </nb-card-body>
+</nb-card>
+
+<ng-template #rowContent let-item="item">
+  <span
+    class="news-icon-badge"
+    [ngClass]="'cat-' + item.category.toLowerCase()"
+    [nbTooltip]="categoryLabel[item.category]"
+  >
+    <nb-icon [icon]="categoryIcon[item.category]"></nb-icon>
+    <span class="signal-dot" *ngIf="item.is_significant" nbTooltip="Signal fort — variation significative détectée">
+      <nb-icon icon="trending-up-outline"></nb-icon>
+    </span>
+  </span>
+  <div class="news-text">
+    <span class="news-title">{{ item.title }}</span>
+    <span class="news-sub">{{ item.source }} · {{ timeAgo(item.published_at) }}</span>
+    <span class="news-summary" *ngIf="item.summary">{{ item.summary }}</span>
+  </div>
+</ng-template>

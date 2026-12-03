@@ -67,6 +67,30 @@ services:
     networks:
       - cva-internal
 
+  ai-service:
+    image: yahyamezzi/ozoneverif:cva-platform-ai-service
+    container_name: cva-ai-service
+    environment:
+      AI_DB_HOST: db
+      AI_DB_PORT: 5432
+      AI_DB_NAME: cva_platform
+      AI_DB_USER: ${AI_SERVICE_DB_USER:-ai_service_ro}
+      AI_DB_PASSWORD: ${AI_SERVICE_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+    networks:
+      - cva-internal
+    # Pas de port publie : reste interne au reseau cva-internal.
+    # Le gateway nginx pourra router /api/ai/ vers ce service plus tard si besoin.
+
 volumes:
   cva_postgres_data:
   backend_uploads:

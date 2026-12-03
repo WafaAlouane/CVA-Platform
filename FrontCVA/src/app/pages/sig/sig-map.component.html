@@ -1,0 +1,160 @@
+<nb-card>
+  <nb-card-header>
+    {{ title || "Carte territoriale — Déclarations d'activité par gouvernorat" }}
+  </nb-card-header>
+  <nb-card-body>
+    <div *ngIf="loading" class="sig-loading">
+      <nb-spinner size="large" status="info"></nb-spinner>
+      <p>Chargement de la carte…</p>
+    </div>
+
+    <div *ngIf="error" class="sig-error">
+      <nb-icon icon="alert-triangle-outline" status="danger"></nb-icon>
+      <p>Impossible de charger les données de la carte SIG.</p>
+    </div>
+
+    <div class="sig-methodology" *ngIf="!compact && !loading && !error">
+      <nb-icon icon="info-outline"></nb-icon>
+      <p>
+        Cette carte représente le nombre de déclarations d'activité par gouvernorat, tous
+        secteurs et flux confondus. Les couleurs vont du plus clair (aucune déclaration
+        visible) au plus foncé (nombre de déclarations le plus élevé), selon vos droits
+        d'accès actuels.
+      </p>
+    </div>
+
+    <div *ngIf="!loading && !error" class="sig-layout">
+      <div class="sig-map-container">
+        <div
+          class="sig-map"
+          [class.sig-map--compact]="compact"
+          leaflet
+          [leafletOptions]="mapOptions"
+          (leafletMapReady)="onMapReady($event)"
+        ></div>
+
+        <div class="sig-legend">
+          <div class="sig-legend-title">Nombre de déclarations visibles</div>
+          <div class="sig-legend-item" *ngFor="let step of legendSteps">
+            <span class="sig-legend-swatch" [style.background]="step.color"></span>
+            <span>{{ step.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sig-detail-panel" *ngIf="selected && !compact">
+        <div class="sig-detail-header">
+          <h6>{{ selected.name }}</h6>
+          <button nbButton ghost size="small" (click)="closeDetail()">
+            <nb-icon icon="close-outline"></nb-icon>
+          </button>
+        </div>
+
+        <p *ngIf="selected.aggregates.length === 0" class="sig-detail-empty">
+          Aucune déclaration visible pour ce territoire avec votre rôle actuel.
+        </p>
+
+        <table *ngIf="selected.aggregates.length > 0" class="sig-detail-table">
+          <thead>
+            <tr>
+              <th>Flux</th>
+              <th>Valeur cumulée</th>
+              <th>Déclarations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let agg of selected.aggregates">
+              <td>{{ agg.fluxName }}</td>
+              <td>{{ agg.totalValue | number:'1.0-2' }} {{ agg.unit }}</td>
+              <td>{{ agg.declarationCount }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sig-territory-table-section" *ngIf="!compact && !loading && !error">
+      <h6>Récapitulatif par territoire</h6>
+      <table class="sig-territory-table">
+        <thead>
+          <tr>
+            <th (click)="toggleSort('name')" [class.sig-sort-active]="sortColumn === 'name'">
+              <span class="sig-th-label">
+                Territoire
+                <nb-icon
+                  class="sig-sort-icon"
+                  [class.sig-sort-icon-visible]="sortColumn === 'name'"
+                  [icon]="sortColumn === 'name' && sortDirection === 'desc' ? 'arrow-down-outline' : 'arrow-up-outline'"
+                ></nb-icon>
+              </span>
+            </th>
+            <th
+              class="sig-th-numeric"
+              (click)="toggleSort('declarationCount')"
+              [class.sig-sort-active]="sortColumn === 'declarationCount'"
+            >
+              <span class="sig-th-label">
+                Déclarations
+                <nb-icon
+                  class="sig-sort-icon"
+                  [class.sig-sort-icon-visible]="sortColumn === 'declarationCount'"
+                  [icon]="sortColumn === 'declarationCount' && sortDirection === 'desc' ? 'arrow-down-outline' : 'arrow-up-outline'"
+                ></nb-icon>
+              </span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let territory of sortedTerritories"
+            (click)="selectTerritory(territory)"
+            [class.sig-row-selected]="selected === territory"
+          >
+            <td>{{ territory.name }}</td>
+            <td class="sig-td-numeric" [class.sig-count-zero]="territory.declarationCount === 0">
+              {{ territory.declarationCount }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sig-ranking" *ngIf="!compact && !loading && !error">
+      <nb-card class="sig-ranking-card sig-ranking-card--top">
+        <nb-card-header>
+          <nb-icon icon="trending-up-outline"></nb-icon>
+          Top 3 territoires
+        </nb-card-header>
+        <nb-card-body>
+          <p *ngIf="topTerritories.length === 0" class="sig-ranking-empty">Aucune donnée disponible.</p>
+          <ul class="sig-ranking-list" *ngIf="topTerritories.length > 0">
+            <li *ngFor="let territory of topTerritories; let i = index">
+              <span class="sig-rank-badge sig-rank-badge--top">{{ i + 1 }}</span>
+              <span class="sig-rank-name">{{ territory.name }}</span>
+              <span class="sig-rank-count">{{ territory.declarationCount }}</span>
+            </li>
+          </ul>
+        </nb-card-body>
+      </nb-card>
+
+      <nb-card class="sig-ranking-card sig-ranking-card--bottom">
+        <nb-card-header>
+          <nb-icon icon="layers-outline"></nb-icon>
+          3 territoires les moins couverts
+        </nb-card-header>
+        <nb-card-body>
+          <p *ngIf="bottomTerritories.length === 0" class="sig-ranking-empty">Aucune donnée disponible.</p>
+          <ul class="sig-ranking-list" *ngIf="bottomTerritories.length > 0">
+            <li *ngFor="let territory of bottomTerritories; let i = index">
+              <span class="sig-rank-badge sig-rank-badge--bottom">{{ i + 1 }}</span>
+              <span class="sig-rank-name">{{ territory.name }}</span>
+              <span class="sig-rank-count" [class.sig-count-zero]="territory.declarationCount === 0">
+                {{ territory.declarationCount }}
+              </span>
+            </li>
+          </ul>
+        </nb-card-body>
+      </nb-card>
+    </div>
+  </nb-card-body>
+</nb-card>
